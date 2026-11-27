@@ -5,12 +5,22 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function Contact() {
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const name = data.get("name");
-    const phone = data.get("phone");
+    const name = (data.get("name") || "").toString().trim();
+    const phone = (data.get("phone") || "").toString().trim();
+    const nextErrors: Record<string, string> = {};
+    if (name.length < 2) nextErrors.name = "נא למלא שם מלא.";
+    if (!/^0\d{8,9}$/.test(phone.replace(/[\s-]/g, "")))
+      nextErrors.phone = "מספר הטלפון לא תקין. לדוגמה: 052-1234567";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      event.currentTarget.querySelector<HTMLInputElement>(`[name="${Object.keys(nextErrors)[0]}"]`)?.focus();
+      return;
+    }
     const email = (data.get("email") || "").toString().trim();
     const message = (data.get("message") || "").toString().trim();
     const lines = [`שלום שי, שמי ${name}.`];
@@ -60,7 +70,7 @@ export function Contact() {
             />
 
             <div className="rounded-[1.5rem] border border-[color:var(--border)] bg-white p-6 shadow-soft">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[color:var(--brand)]">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[color:var(--brand)]">
                 <Clock className="h-4 w-4" /> שעות פעילות
               </div>
               <div className="mt-4 grid grid-cols-2 gap-y-2 text-sm text-[color:var(--ink)]/80">
@@ -74,21 +84,30 @@ export function Contact() {
 
           <form
             onSubmit={onSubmit}
+            noValidate
             className="grid gap-5 self-start rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-[color:var(--border)] sm:p-8 lg:col-span-7"
           >
-            <Field label="שם מלא" name="name" required placeholder="לדוגמה: דנה לוי" />
-            <Field label="טלפון" name="phone" type="tel" required placeholder="050-0000000" />
+            <Field label="שם מלא" name="name" required placeholder="לדוגמה: מיכל אברהמי" error={errors.name} />
+            <Field
+              label="טלפון"
+              name="phone"
+              type="tel"
+              required
+              placeholder="052-6143870"
+              error={errors.phone}
+            />
             <Field
               label="כתובת אימייל (אופציונלי)"
               name="email"
               type="email"
-              placeholder="you@email.com"
+              placeholder="michal.a@gmail.com"
             />
             <div>
-              <label className="mb-2 block text-sm font-medium text-[color:var(--ink)]/80">
+              <label htmlFor="field-message" className="mb-2 block text-sm font-medium text-[color:var(--ink)]/80">
                 פרויקט / הערות
               </label>
               <textarea
+                id="field-message"
                 name="message"
                 rows={5}
                 placeholder="ספרו לנו על הפרויקט: סוג הדלת, סגנון, לוחות זמנים..."
@@ -98,14 +117,14 @@ export function Contact() {
 
             <button
               type="submit"
-              className="mt-1 inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_25px_-10px_rgba(37,211,102,0.7)] transition hover:-translate-y-0.5 hover:brightness-110"
+              className="press mt-1 inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_25px_-10px_rgba(37,211,102,0.7)] transition hover:-translate-y-0.5 hover:brightness-110"
             >
               <WhatsAppIcon className="h-5 w-5" />
               שליחה ב-WhatsApp <ArrowLeft className="h-4 w-4" />
             </button>
 
             {sent && (
-              <p className="text-sm text-[color:var(--ink)]/70">
+              <p role="status" className="text-sm text-[color:var(--ink)]/70">
                 נפתח עבורכם חלון WhatsApp לשליחת ההודעה. נחזור אליכם בהקדם.
               </p>
             )}
@@ -126,23 +145,40 @@ function Field({
   type = "text",
   required,
   placeholder,
+  error,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   placeholder?: string;
+  error?: string;
 }) {
+  const id = `field-${name}`;
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-[color:var(--ink)]/80">{label}</label>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-[color:var(--ink)]/80">
+        {label}
+      </label>
       <input
+        id={id}
         name={name}
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-[color:var(--border)] bg-white px-4 py-3 outline-none transition focus:border-[color:var(--brand)] focus:ring-2 focus:ring-[color:var(--brand)]/20"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`w-full rounded-xl border bg-white px-4 py-3 outline-none transition focus:ring-2 ${
+          error
+            ? "border-[color:var(--destructive)] focus:ring-[color:var(--destructive)]/20"
+            : "border-[color:var(--border)] focus:border-[color:var(--brand)] focus:ring-[color:var(--brand)]/20"
+        }`}
       />
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-[color:var(--destructive)]">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -168,7 +204,7 @@ function ContactRow({
           <Icon className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--ink)]/55">
+          <div className="text-xs font-medium text-[color:var(--ink)]/55">
             {label}
           </div>
           <div className="mt-1 truncate font-display text-lg text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--brand)]">

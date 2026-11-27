@@ -47,23 +47,40 @@ const structuredData = {
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
+    <main
+      id="main"
+      className="relative flex min-h-[100dvh] items-center bg-[color:var(--ink)] px-5 text-white sm:px-8"
+    >
+      <div className="mx-auto w-full max-w-5xl">
+        <p className="font-display text-[7rem] leading-none text-[color:var(--brand-soft)]/25 sm:text-[11rem]">
+          404
         </p>
-        <div className="mt-6">
+        <h1 className="mt-2 font-display text-4xl sm:text-5xl">הדלת הזאת לא מובילה לשום מקום.</h1>
+        <p className="mt-4 max-w-md leading-8 text-white/65">
+          העמוד שחיפשתם לא קיים או שהועבר. אפשר לחזור לדף הבית, לעבור לגלריה או פשוט להתקשר.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="press btn-brand inline-flex min-h-12 items-center rounded-xl px-7 font-semibold"
           >
-            Go home
+            חזרה לדף הבית
           </Link>
+          <Link
+            to="/gallery"
+            className="press inline-flex min-h-12 items-center rounded-xl border border-white/20 px-6 font-medium text-white/85 transition hover:border-white/40 hover:text-white"
+          >
+            לגלריית העבודות
+          </Link>
+          <a
+            href="tel:+972525085086"
+            className="inline-flex min-h-12 items-center px-2 font-medium text-[color:var(--brand-soft)] underline-offset-4 hover:underline"
+          >
+            052-508-5086
+          </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -72,33 +89,36 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn&apos;t load
+    <main
+      id="main"
+      className="flex min-h-[100dvh] items-center bg-[color:var(--surface)] px-5 sm:px-8"
+    >
+      <div className="mx-auto w-full max-w-xl">
+        <h1 className="font-display text-3xl text-[color:var(--ink)] sm:text-4xl">
+          העמוד לא נטען.
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-3 leading-8 text-[color:var(--ink)]/65">
+          משהו השתבש אצלנו. נסו לטעון שוב, או חזרו לדף הבית.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-7 flex flex-wrap gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="press btn-brand inline-flex min-h-12 items-center rounded-xl px-7 font-semibold"
           >
-            Try again
+            נסו שוב
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="press inline-flex min-h-12 items-center rounded-xl border border-[color:var(--border)] bg-white px-6 font-medium text-[color:var(--ink)] transition hover:border-[color:var(--brand)]"
           >
-            Go home
+            לדף הבית
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -115,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "שי דלתות יוקרה" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { name: "theme-color", content: "#1d4ed8" },
+      { name: "theme-color", content: "#141b2d" },
       { property: "og:site_name", content: "שי דלתות יוקרה" },
       { property: "og:title", content: "שי דלתות יוקרה — דלתות קו־אפס, חיפויי חזית ודלתות כניסה" },
       {
@@ -136,12 +156,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap",
       },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
@@ -163,6 +182,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
+        <a href="#main" className="skip-link">
+          דלגו לתוכן
+        </a>
         {children}
         <Scripts />
       </body>

@@ -35,11 +35,15 @@ export function Gallery() {
   const [filter, setFilter] = useState<string>("all");
   const [visible, setVisible] = useState(12);
   const [loading, setLoading] = useState(true);
-  const [lightbox, setLightbox] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [lightbox, setLightbox] = useState<Img | null>(null);
 
   useEffect(() => {
     fetch("/images_paths.csv")
-      .then((response) => response.text())
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.text();
+      })
       .then((text) => {
         const lines = text.trim().split("\n");
         const headers = lines[0].split(",").map((header) => header.trim());
@@ -58,8 +62,20 @@ export function Gallery() {
         setImages(nextImages);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        setFailed(true);
+        setLoading(false);
+      });
   }, []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
 
   const filtered = useMemo(
     () => (filter === "all" ? images : images.filter((image) => image.category === filter)),
@@ -99,7 +115,8 @@ export function Gallery() {
               <button
                 key={item.key}
                 onClick={() => setFilter(item.key)}
-                className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-all sm:px-5 ${
+                aria-pressed={filter === item.key}
+                className={`press whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-all sm:px-5 ${
                   filter === item.key
                     ? "border-[color:var(--brand)] bg-[color:var(--brand)] text-white shadow-brand"
                     : "border-[color:var(--border)] bg-white text-[color:var(--ink)]/72 hover:border-[color:var(--brand)] hover:text-[color:var(--brand)]"
@@ -121,12 +138,29 @@ export function Gallery() {
                 />
               ))}
             </div>
+          ) : failed ? (
+            <div className="mx-auto max-w-md py-16 text-center">
+              <p className="font-display text-2xl text-[color:var(--ink)]">הגלריה לא נטענה.</p>
+              <p className="mt-2 text-[color:var(--ink)]/60">בדקו את החיבור ונסו לרענן את העמוד.</p>
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="mx-auto max-w-md py-16 text-center">
+              <p className="font-display text-2xl text-[color:var(--ink)]">עדיין אין כאן עבודות.</p>
+              <p className="mt-2 text-[color:var(--ink)]/60">התמונות לקטגוריה הזאת בדרך. בינתיים אפשר לראות את כל העבודות.</p>
+              <button
+                onClick={() => setFilter("all")}
+                className="press mt-6 font-semibold text-[color:var(--brand)] underline-offset-4 hover:underline"
+              >
+                הצגת כל העבודות
+              </button>
+            </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {filtered.slice(0, visible).map((image, index) => (
                 <button
                   key={`${image.url}-${index}`}
-                  onClick={() => setLightbox(image.url)}
+                  onClick={() => setLightbox(image)}
+                  aria-label={`הגדלת תמונה: ${CATEGORY_LABELS[image.category] || "עבודה"}`}
                   className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-[color:var(--surface-strong)] shadow-soft transition-transform duration-500 hover:-translate-y-1"
                 >
                   <img
@@ -142,8 +176,17 @@ export function Gallery() {
           )}
 
           {filtered.length > visible && (
-            <div ref={sentinelRef} className="mt-10 flex justify-center sm:mt-12" aria-hidden>
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-[color:var(--border)] border-t-[color:var(--brand)]" />
+            <div
+              ref={sentinelRef}
+              className="mt-3 grid grid-cols-2 gap-3 sm:mt-5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"
+              aria-hidden
+            >
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="aspect-[4/5] animate-pulse rounded-2xl bg-[color:var(--surface-strong)]"
+                />
+              ))}
             </div>
           )}
         </div>
@@ -151,19 +194,23 @@ export function Gallery() {
 
       {lightbox && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="תצוגת תמונה"
           className="fixed inset-0 z-[60] grid place-items-center bg-[color:var(--overlay)]/95 p-4 backdrop-blur-md"
           onClick={() => setLightbox(null)}
         >
           <button
+            autoFocus
             aria-label="סגור"
             className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/15 sm:left-6 sm:top-6"
           >
             <X className="h-5 w-5" />
           </button>
           <img
-            src={transform(lightbox, "f_auto,q_auto,w_1600")}
-            className="max-h-[90vh] max-w-[95vw] rounded-2xl shadow-luxe"
-            alt=""
+            src={transform(lightbox.url, "f_auto,q_auto,w_1600")}
+            className="max-h-[90dvh] max-w-[95vw] rounded-2xl shadow-luxe"
+            alt={CATEGORY_LABELS[lightbox.category] || "עבודה של שי דלתות יוקרה"}
             onClick={(event) => event.stopPropagation()}
           />
         </div>

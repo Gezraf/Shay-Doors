@@ -21,13 +21,13 @@ export function Footer() {
           <div className="mt-9 flex flex-col sm:flex-row gap-3 items-center justify-center">
             <Link
               to="/contact"
-              className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl btn-brand px-8 py-4 text-base font-bold"
+              className="press inline-flex min-h-13 items-center justify-center gap-2 rounded-xl btn-brand px-8 py-4 text-base font-bold"
             >
               לקבלת הצעת מחיר
             </Link>
             <a
               href="tel:+972525085086"
-              className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-[color:var(--brand)]/30 bg-[color:var(--brand)]/10 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-[color:var(--brand)]/20"
+              className="press inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-[color:var(--brand)]/30 bg-[color:var(--brand)]/10 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-[color:var(--brand)]/20"
             >
               <Phone className="h-4 w-4" />
               052-508-5086
@@ -42,7 +42,7 @@ export function Footer() {
           <div className="grid gap-10 md:grid-cols-3 md:gap-12">
             <div>
               <div className="flex items-center gap-3">
-                <img src="/logo.svg" alt="לוגו" width={40} height={40} className="h-10 w-10 rounded-lg object-contain" />
+                <img src="/logo.svg" alt="לוגו שי דלתות יוקרה" width={40} height={40} className="h-10 w-10 rounded-lg object-contain" />
                 <span className="font-display text-xl text-white sm:text-2xl">
                   שי <span className="text-[color:var(--brand-soft)]">דלתות יוקרה</span>
                 </span>
@@ -58,13 +58,11 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-[color:var(--brand-soft)]">
-                ניווט מהיר
-              </h4>
+              <h2 className="text-sm font-semibold text-[color:var(--brand-soft)]">ניווט מהיר</h2>
               <ul className="mt-5 space-y-3 text-white/68">
-                <li><Link to="/" className="transition hover:text-white hover:text-[color:var(--brand-soft)]">דף הבית</Link></li>
-                <li><Link to="/gallery" className="transition hover:text-white hover:text-[color:var(--brand-soft)]">גלריה</Link></li>
-                <li><Link to="/contact" className="transition hover:text-white hover:text-[color:var(--brand-soft)]">צרו קשר</Link></li>
+                <li><Link to="/" className="transition hover:text-[color:var(--brand-soft)]">דף הבית</Link></li>
+                <li><Link to="/gallery" className="transition hover:text-[color:var(--brand-soft)]">גלריה</Link></li>
+                <li><Link to="/contact" className="transition hover:text-[color:var(--brand-soft)]">צרו קשר</Link></li>
               </ul>
               <div className="mt-6 text-sm leading-7 text-white/52">
                 <p className="font-semibold text-white/70">שעות פעילות:</p>
@@ -74,9 +72,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.3em] text-[color:var(--brand-soft)]">
-                צרו קשר
-              </h4>
+              <h2 className="text-sm font-semibold text-[color:var(--brand-soft)]">צרו קשר</h2>
               <ul className="mt-5 space-y-3 text-white/68">
                 <li>
                   <a className="inline-flex items-center gap-2 transition hover:text-[color:var(--brand-soft)]" href="tel:+972525085086">
@@ -114,8 +110,7 @@ export function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"
-          className="fixed bottom-5 left-4 z-40 grid h-12 w-12 place-items-center rounded-full text-white shadow-luxe transition-transform hover:scale-110 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
-          style={{ background: "#25D366" }}
+          className="fixed bottom-5 left-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-luxe transition-transform hover:scale-110 active:scale-95 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
         >
           <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
         </a>
@@ -139,8 +134,7 @@ function Social({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid h-11 w-11 place-items-center rounded-xl bg-[color:var(--brand)]/10 text-white/68 transition-all hover:scale-105 hover:bg-[color:var(--brand)]/20 hover:text-white"
-      style={{ border: "1px solid color-mix(in oklab, var(--brand) 30%, transparent)" }}
+      className="grid h-11 w-11 place-items-center rounded-xl border border-[color:var(--brand)]/30 bg-[color:var(--brand)]/10 text-white/68 transition-all hover:scale-105 hover:bg-[color:var(--brand)]/20 hover:text-white active:scale-95"
     >
       {children}
     </a>

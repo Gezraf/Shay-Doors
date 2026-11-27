@@ -28,7 +28,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main id="main" className="min-h-[100dvh] bg-background text-foreground">
       <Nav />
       <div className="pt-4 sm:pt-6" />
       <Contact />

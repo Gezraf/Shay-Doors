@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="hero-shell relative isolate overflow-hidden pt-24 pb-16 sm:pt-30 sm:pb-24 lg:py-36 lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
+      className="hero-shell relative isolate overflow-hidden pt-24 pb-16 sm:pt-30 sm:pb-24 lg:py-36 lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="absolute inset-0 -z-10">
         <img
@@ -31,29 +31,9 @@ export function Hero() {
           {/* Text column */}
           <div className="order-1 text-center text-white lg:order-1 lg:col-span-7 lg:row-start-1 lg:text-right">
 
-            <h1 className="mt-2 font-display text-[2.8rem] leading-[1.02] font-extrabold text-balance sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
-              {/* "פותחים דלת" — warm gold */}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, oklch(0.62 0.14 78) 0%, oklch(0.76 0.15 82) 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                פותחים דלת
-              </span>{" "}
-              {/* "לאיכות." — lighter, softer gold */}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, oklch(0.80 0.11 82) 0%, oklch(0.87 0.09 84) 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                לאיכות.
-              </span>
+            <h1 className="mt-2 font-display text-[2.9rem] leading-[1] font-black tracking-[-0.025em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.4rem]">
+              <span className="hero-title-strong">פותחים דלת</span>{" "}
+              <span className="hero-title-soft">לאיכות.</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-white/75 sm:text-lg sm:leading-9 lg:mx-0">
@@ -64,13 +44,13 @@ export function Hero() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
               <Link
                 to="/contact"
-                className="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl btn-brand px-8 py-4 text-base font-bold tracking-wide"
+                className="press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl btn-brand px-8 py-4 text-base font-bold tracking-wide"
               >
                 לקבלת הצעת מחיר
               </Link>
               <Link
                 to="/gallery"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/22 bg-white/6 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/11 hover:border-white/35"
+                className="press inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/22 bg-white/6 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/11 hover:border-white/35"
               >
                 גלריית עבודות
               </Link>
@@ -83,7 +63,7 @@ export function Hero() {
               <div className="door-hero-frame">
                 <div className="door-hero-reveal" style={{ backgroundImage: `url(${HERO_BG})` }} />
                 <div className="door-hero-caption rounded-2xl px-4 py-3 text-right shadow-soft">
-                  <div className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-white/55">
+                  <div className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/55" lang="en">
                     Shay Luxury Doors
                   </div>
                   <div className="mt-1 text-sm font-semibold sm:text-base">
@@ -140,7 +120,7 @@ export function Hero() {
 function StatItem({ number, label }: { number: string; label: string }) {
   return (
     <div className="flex flex-col items-center px-4 py-4 text-center sm:py-5">
-      <div className="font-display text-2xl font-extrabold tabular-nums text-[color:var(--brand-soft)] sm:text-4xl">
+      <div className="font-sans text-2xl font-bold tabular-nums tracking-tight text-[color:var(--brand-soft)] sm:text-4xl">
         <CountUp value={number} />
       </div>
       <div className="mt-1.5 text-[0.7rem] font-medium text-white/55 sm:text-xs">{label}</div>

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/gallery")({
 
 function GalleryPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main id="main" className="min-h-[100dvh] bg-background text-foreground">
       <Nav />
       <div className="pt-28 sm:pt-32">
         <header className="mx-auto max-w-7xl px-5 text-center sm:px-8">

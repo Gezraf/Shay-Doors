@@ -45,8 +45,8 @@
   --color-overlay: var(--overlay);
   --color-success: var(--success);
 
-  --font-display: "Assistant", "Heebo", system-ui, sans-serif;
-  --font-sans: "Assistant", "Heebo", system-ui, sans-serif;
+  --font-display: "Frank Ruhl Libre", "Heebo", Georgia, serif;
+  --font-sans: "Heebo", "Assistant", system-ui, sans-serif;
 
   --shadow-luxe: 0 30px 80px -30px color-mix(in oklab, var(--ink) 55%, transparent);
   --shadow-soft: 0 10px 40px -20px color-mix(in oklab, var(--ink) 30%, transparent);
@@ -64,9 +64,9 @@
   --bone: oklch(0.985 0.002 247);
 
   /* Brand blue — kept */
-  --brand: oklch(0.55 0.21 258);
-  --brand-soft: oklch(0.75 0.13 250);
-  --brand-strong: oklch(0.46 0.18 258);
+  --brand: oklch(0.5 0.15 256);
+  --brand-soft: oklch(0.79 0.085 248);
+  --brand-strong: oklch(0.41 0.13 257);
   --brand-ink: oklch(0.94 0.03 248);
 
   /* Gold luxury accent */
@@ -138,10 +138,36 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Fixed grain overlay: breaks digital flatness without touching layout */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
@@ -153,7 +179,32 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
+  }
+
+  /* Physical press feedback for every tappable control */
+  .press {
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .press:active {
+    transform: scale(0.98) translateY(1px);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 70;
+    transform: translateY(-200%);
+    border-radius: 0.75rem;
+    background: var(--ink);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+  }
+  .skip-link:focus-visible {
+    transform: none;
   }
   .text-balance {
     text-wrap: balance;
@@ -232,6 +283,10 @@
     transform: translateY(-2px);
     box-shadow: 0 18px 35px -10px color-mix(in oklab, var(--brand) 80%, transparent);
   }
+  .btn-brand:active {
+    transform: translateY(0) scale(0.98);
+    filter: brightness(0.96);
+  }
 
   /* Gold CTA button */
   .btn-gold {
@@ -284,6 +339,19 @@
       color-mix(in oklab, var(--ink) 18%, transparent)
     ),
     var(--ink);
+}
+
+.hero-title-strong,
+.hero-title-soft {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-title-strong {
+  background-image: linear-gradient(135deg, oklch(0.62 0.12 78) 0%, oklch(0.76 0.13 82) 100%);
+}
+.hero-title-soft {
+  background-image: linear-gradient(135deg, oklch(0.8 0.1 82) 0%, oklch(0.87 0.08 84) 100%);
 }
 
 .hero-ambient-image {
@@ -575,33 +643,37 @@
   88%, 100% { opacity: 0; transform: translateY(8px); }
 }
 
-/* ===== TESTIMONIAL QUOTE MARK ===== */
-.quote-mark {
-  font-family: Georgia, serif;
-  font-size: 8rem;
-  line-height: 0.7;
-  color: color-mix(in oklab, var(--gold) 20%, transparent);
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  pointer-events: none;
-  user-select: none;
-  font-weight: 900;
+/* ===== ABOUT ===== */
+.about-shell {
+  background: oklch(0.985 0.004 250);
 }
-
-/* ===== STAR RATING ===== */
-.stars {
-  color: var(--gold);
-  letter-spacing: 2px;
-  font-size: 0.8rem;
+.about-glow {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand) 30%, transparent), transparent 70%);
+  filter: blur(70px);
 }
-
-/* ===== ABOUT PHOTO RING ===== */
-.photo-ring {
+.about-photo {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--gold) 50%, transparent),
-    0 0 0 8px color-mix(in oklab, var(--gold) 12%, transparent),
-    0 30px 70px -20px color-mix(in oklab, var(--ink) 55%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--brand) 22%, transparent),
+    0 30px 70px -24px color-mix(in oklab, var(--brand-strong) 45%, transparent);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-shell {
+  background:
+    radial-gradient(ellipse at 15% 10%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, color-mix(in oklab, var(--brand-soft) 10%, transparent), transparent 50%),
+    var(--ink);
+}
+.testimonial-masonry {
+  columns: 1;
+  column-gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .testimonial-masonry { columns: 2; }
+}
+.testimonial-masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
 }
 
 /* ===== FILTERS ===== */
@@ -662,7 +734,7 @@
   html { scroll-behavior: auto; }
   .door-hero-frame, .door-hero-left, .door-hero-right,
   .door-hero-reveal, .door-hero-caption, .page-shell,
-  .reveal, .reveal-left, .reveal-right, .hover-lift, .btn-brand, .btn-gold {
+  .reveal, .reveal-left, .reveal-right, .hover-lift, .btn-brand, .btn-gold, .press {
     animation: none !important;
     transition: none !important;
     transform: none !important;

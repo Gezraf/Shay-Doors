@@ -52,26 +52,13 @@ export function Testimonials() {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="relative scroll-mt-24 overflow-hidden py-20 text-white sm:py-28 lg:py-32"
-      style={{
-        background:
-          "radial-gradient(ellipse at 15% 10%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 50%), radial-gradient(ellipse at 85% 90%, color-mix(in oklab, var(--brand-soft) 12%, transparent), transparent 50%), var(--ink)",
-      }}
+      className="testimonials-shell relative scroll-mt-24 overflow-hidden py-20 text-white sm:py-28 lg:pt-32 lg:pb-36"
     >
-      {/* Grid texture */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-15"
-        style={{
-          backgroundImage: "radial-gradient(color-mix(in oklab, white 8%, transparent) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-15" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <header className="mx-auto max-w-2xl text-center">
-          {/* Blue accent line */}
-          <div className="mx-auto mb-6 h-[3px] w-12 rounded-full bg-[color:var(--brand-soft)]" />
+        <header className="max-w-2xl">
+          <div className="mb-6 h-[3px] w-12 rounded-full bg-[color:var(--brand-soft)]" />
           <h2 className="font-display text-4xl leading-[1.08] text-balance sm:text-5xl lg:text-[3.4rem]">
             ההמלצות הכי טובות{" "}
             <span className="text-[color:var(--brand-soft)]">
@@ -80,31 +67,34 @@ export function Testimonials() {
           </h2>
         </header>
 
-        <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-5 md:grid-cols-2">
+        <div className="testimonial-masonry mt-12 sm:mt-16">
           {TESTIMONIALS.map((item, i) => (
             <figure
               key={`${item.name}-${item.where}`}
-              className="testi-card reveal relative overflow-hidden rounded-3xl p-7 transition-all duration-500 glass-dark sm:p-8"
+              className={`testi-card reveal glass-dark relative overflow-hidden rounded-2xl transition-[opacity,transform,background-color,border-color] duration-500 ${
+                i === 0 ? "p-8 sm:p-10" : "p-7 sm:p-8"
+              }`}
               style={{ transitionDelay: `${i * 90}ms` }}
             >
-              {/* Decorative quote mark */}
-              <div className="quote-mark text-[color:var(--brand-soft)] opacity-20">"</div>
-
-              {/* Stars */}
-              <div className="stars mb-4 text-[color:var(--brand-soft)]">★★★★★</div>
-
-              <blockquote className="relative z-10 text-base leading-8 text-white/82 sm:text-[1.05rem] sm:leading-8">
+              <blockquote
+                className={`relative z-10 text-white/85 ${
+                  i === 0
+                    ? "font-display text-2xl leading-[1.45] sm:text-[1.75rem]"
+                    : "text-base leading-8 sm:text-[1.05rem]"
+                }`}
+              >
                 {item.quote}
               </blockquote>
 
               <figcaption className="relative z-10 mt-6 flex items-center gap-3.5">
                 <span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-base font-extrabold text-white bg-[color:var(--brand)]"
+                  aria-hidden
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[color:var(--brand)]/80 text-base font-bold text-white"
                 >
                   {item.name[0]}
                 </span>
                 <div>
-                  <div className="font-display text-[0.95rem] font-bold">{item.name}</div>
+                  <div className="text-[0.95rem] font-semibold">{item.name}</div>
                   <div className="text-xs text-white/50 mt-0.5">{item.where}</div>
                 </div>
               </figcaption>

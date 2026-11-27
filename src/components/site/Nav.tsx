@@ -40,7 +40,7 @@ export function Nav() {
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <img
             src="/logo.svg"
-            alt="לוגו"
+            alt=""
             width={40}
             height={40}
             className="h-10 w-10 shrink-0 rounded-md object-contain"
@@ -91,16 +91,16 @@ export function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="tel:+972525085086"
-            className="hidden min-h-11 items-center gap-2 rounded-xl btn-brand px-5 py-2.5 text-sm font-bold sm:inline-flex"
+            className="press hidden min-h-11 items-center gap-2 rounded-xl btn-brand px-5 py-2.5 text-sm font-bold sm:inline-flex"
           >
             <Phone className="h-4 w-4" />
             התקשרו עכשיו
           </a>
           <button
-            aria-label="תפריט"
+            aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"}
             aria-expanded={open}
             onClick={() => setOpen((current) => !current)}
-            className={`grid h-10 w-10 place-items-center rounded-xl transition md:hidden ${
+            className={`press grid h-11 w-11 place-items-center rounded-xl transition md:hidden ${
               onHero
                 ? "bg-white/10 text-white ring-1 ring-white/15"
                 : "bg-[color:var(--surface)] text-[color:var(--ink)]"
