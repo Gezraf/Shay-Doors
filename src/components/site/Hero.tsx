@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Phone, ChevronDown } from "lucide-react";
+import { Phone, ChevronDown, ArrowLeft } from "lucide-react";
 
 const HERO_AMBIENT =
   "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1778512392/27_idzzop.png";
@@ -31,17 +31,17 @@ export function Hero() {
           {/* Text column */}
           <div className="order-1 text-center text-white lg:order-1 lg:col-span-7 lg:row-start-1 lg:text-right">
 
-            <h1 className="mt-2 font-display text-[2.9rem] leading-[1] font-black tracking-[-0.025em] text-balance sm:text-6xl lg:text-7xl xl:text-[5.4rem]">
-              <span className="hero-title-strong">פותחים דלת</span>{" "}
-              <span className="hero-title-soft">לאיכות.</span>
+            <h1 className="mt-2 font-display text-[2.9rem] leading-[1.02] font-bold tracking-[-0.02em] text-balance text-white sm:text-6xl lg:text-7xl xl:text-[5.4rem]">
+              פותחים דלת{" "}
+              <span className="text-[color:var(--brand-soft)]">לאיכות.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-white/75 sm:text-lg sm:leading-9 lg:mx-0">
+            <p className="mx-auto mt-6 max-w-[34rem] text-base leading-8 text-white/72 sm:text-lg lg:mx-0">
               מומחה בייצור והתקנה של דלתות קו-אפס, חיפויי אלומיניום, פורצלן וזכוכית.
               כל דלת היא יצירת אומנות המותאמת אישית לבית ולסגנון שלכם.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
+            <div className="mt-9 flex flex-col items-center gap-5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:justify-start">
               <Link
                 to="/contact"
                 className="press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl btn-brand px-8 py-4 text-base font-bold tracking-wide"
@@ -50,9 +50,10 @@ export function Hero() {
               </Link>
               <Link
                 to="/gallery"
-                className="press inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/22 bg-white/6 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/11 hover:border-white/35"
+                className="group inline-flex min-h-11 items-center gap-2 text-base font-semibold text-white/85 transition-colors hover:text-white"
               >
-                גלריית עבודות
+                לגלריית העבודות
+                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
               </Link>
             </div>
           </div>
@@ -83,12 +84,11 @@ export function Hero() {
           </div>
 
           {/* Stats row */}
-          <div className="order-3 mx-auto w-full max-w-lg lg:order-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mx-0 lg:mt-2">
-            <div className="grid grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-2xl border border-white/8 bg-white/[0.04] backdrop-blur-sm">
+          <div className="order-3 mx-auto w-full max-w-md lg:order-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mx-0">
+            <dl className="flex justify-center gap-12 border-t border-white/12 pt-6 sm:gap-16 lg:justify-start">
               <StatItem number="+20" label="שנות ניסיון" />
-              <StatItem number="+5,000" label="פרויקטים" />
-              <StatItem number="100%" label="התאמה אישית" />
-            </div>
+              <StatItem number="+5,000" label="פרויקטים שהותקנו" />
+            </dl>
           </div>
         </div>
       </div>
@@ -119,11 +119,11 @@ export function Hero() {
 
 function StatItem({ number, label }: { number: string; label: string }) {
   return (
-    <div className="flex flex-col items-center px-4 py-4 text-center sm:py-5">
-      <div className="font-sans text-2xl font-bold tabular-nums tracking-tight text-[color:var(--brand-soft)] sm:text-4xl">
+    <div className="flex flex-col-reverse items-center text-center lg:items-start lg:text-right">
+      <dt className="mt-1 text-sm text-white/55">{label}</dt>
+      <dd className="text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
         <CountUp value={number} />
-      </div>
-      <div className="mt-1.5 text-[0.7rem] font-medium text-white/55 sm:text-xs">{label}</div>
+      </dd>
     </div>
   );
 }
