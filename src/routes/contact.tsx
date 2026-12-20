@@ -26,13 +26,40 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${PAGE_URL}#page`,
+      url: PAGE_URL,
+      name: "צרו קשר — שי דלתות יוקרה",
+      description:
+        "יצירת קשר לקבלת הצעת מחיר עבור דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית ודלתות כניסה מעוצבות.",
+      inLanguage: "he-IL",
+      isPartOf: { "@id": "https://shaydoors.co.il/#website" },
+      mainEntity: { "@id": "https://shaydoors.co.il/#business" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://shaydoors.co.il/" },
+        { "@type": "ListItem", position: 2, name: "צרו קשר", item: PAGE_URL },
+      ],
+    },
+  ],
+};
+
 function ContactPage() {
   return (
-    <main id="main" className="min-h-[100dvh] bg-background text-foreground">
+    <main id="main" className="min-h-[100dvh] bg-[color:var(--surface)] text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
       <Nav />
-      <div className="pt-4 sm:pt-6" />
       <Contact />
-      <Footer />
+      <Footer hideCta />
     </main>
   );
 }

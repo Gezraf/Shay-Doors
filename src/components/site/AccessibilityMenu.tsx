@@ -98,9 +98,9 @@ export function AccessibilityMenu() {
         type="button"
         aria-label="פתיחת תפריט נגישות"
         onClick={() => setOpen(true)}
-        className="fixed bottom-[5.75rem] left-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-[color:var(--brand)] text-white shadow-luxe transition-transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-[color:var(--brand)]/35 sm:bottom-[6.5rem] sm:left-6 sm:h-14 sm:w-14"
+        className="fixed bottom-4 left-4 z-40 grid h-11 w-11 place-items-center rounded-full border border-sky-400/35 bg-[color:var(--ink)]/90 text-[color:var(--brand-soft)] shadow-luxe backdrop-blur-md transition hover:scale-105 hover:border-sky-400 hover:bg-[color:var(--brand)] hover:text-white focus:outline-none focus:ring-4 focus:ring-sky-400/35 sm:bottom-6 sm:left-6 sm:h-12 sm:w-12"
       >
-        <Accessibility className="h-6 w-6 sm:h-7 sm:w-7" />
+        <Accessibility className="h-5 w-5 sm:h-6 sm:w-6" />
       </button>
 
       {open && (

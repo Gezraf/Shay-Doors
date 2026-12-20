@@ -1,4 +1,8 @@
-import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { AmbientParticles } from "@/components/reactbits/AmbientParticles";
+import { BlurText } from "@/components/reactbits/BlurText";
+import { CardSwap } from "@/components/reactbits/CardSwap";
 
 const TESTIMONIALS = [
   {
@@ -15,7 +19,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "השקעה שמרגישים בכל פעם שנכנסים הביתה. שירות אישי, חומרים מצוינים, והכי חשוב, עומד במילה שלו.",
+      "השקעה שמרגישים בכל פעם שנכנסים הביתה. שירות אישי, חומרים מצוינים, והכי חשוב — עומד במילה שלו.",
     name: "משפחת אסולין",
     where: "בית פרטי · מודיעין",
   },
@@ -28,78 +32,39 @@ const TESTIMONIALS = [
 ];
 
 export function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const cards = sectionRef.current?.querySelectorAll<HTMLElement>(".testi-card");
-    if (!cards) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    cards.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="testimonials"
-      ref={sectionRef}
-      className="testimonials-shell relative scroll-mt-24 overflow-hidden py-20 text-white sm:py-28 lg:pt-32 lg:pb-36"
+      className="obsidian-section relative scroll-mt-24 overflow-hidden py-12 text-white sm:py-16 lg:py-20"
     >
-      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-15" />
+      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-20" />
+      <AmbientParticles count={22} />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <header className="max-w-2xl">
-          <div className="mb-6 h-[3px] w-12 rounded-full bg-[color:var(--brand-soft)]" />
-          <h2 className="font-display text-4xl leading-[1.08] text-balance sm:text-5xl lg:text-[3.4rem]">
-            ההמלצות הכי טובות{" "}
-            <span className="text-[color:var(--brand-soft)]">
-              פותחות דלתות לאחרים.
-            </span>
-          </h2>
-        </header>
-
-        <div className="testimonial-masonry mt-12 sm:mt-16">
-          {TESTIMONIALS.map((item, i) => (
-            <figure
-              key={`${item.name}-${item.where}`}
-              className={`testi-card reveal glass-dark relative overflow-hidden rounded-2xl transition-[opacity,transform,background-color,border-color] duration-500 ${
-                i === 0 ? "p-8 sm:p-10" : "p-7 sm:p-8"
-              }`}
-              style={{ transitionDelay: `${i * 90}ms` }}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Editorial heading column (RTL right) */}
+          <div className="lg:col-span-5">
+            <div className="mb-5 h-[3px] w-12 rounded-full bg-[color:var(--brand-cyan)]" />
+            <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-5xl lg:text-[3.1rem]">
+              <BlurText text="ההמלצות הכי טובות" />{" "}
+              <span className="text-brand-gradient">פותחות דלתות לאחרים.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-8 text-slate-300/80">
+              למעלה מ־5,000 פרויקטים בבתים פרטיים, פנטהאוזים ובתי כנסת בכל הארץ. לחצו על הכרטיס או על החצים כדי לדפדף.
+            </p>
+            <Link
+              to="/gallery"
+              className="press mt-7 inline-flex items-center gap-2 border-b-2 border-sky-400/40 pb-1 text-sm font-bold text-sky-300 transition-[gap,border-color] hover:gap-3 hover:border-sky-300 hover:text-white"
             >
-              <blockquote
-                className={`relative z-10 text-white/85 ${
-                  i === 0
-                    ? "font-display text-2xl leading-[1.45] sm:text-[1.75rem]"
-                    : "text-base leading-8 sm:text-[1.05rem]"
-                }`}
-              >
-                {item.quote}
-              </blockquote>
+              לצפייה בעבודות בגלריה
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
 
-              <figcaption className="relative z-10 mt-6 flex items-center gap-3.5">
-                <span
-                  aria-hidden
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[color:var(--brand)]/80 text-base font-bold text-white"
-                >
-                  {item.name[0]}
-                </span>
-                <div>
-                  <div className="text-[0.95rem] font-semibold">{item.name}</div>
-                  <div className="text-xs text-white/50 mt-0.5">{item.where}</div>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
+          {/* Interactive CardSwap 3D deck (RTL left) */}
+          <div className="lg:col-span-7">
+            <CardSwap items={TESTIMONIALS} />
+          </div>
         </div>
       </div>
     </section>

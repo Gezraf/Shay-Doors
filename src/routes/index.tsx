@@ -1,12 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ScrollVelocity } from "@/components/reactbits/ScrollVelocity";
 import { About } from "@/components/site/About";
+import { FAQSection, FAQS } from "@/components/site/FAQSection";
+import { FeaturedShowcase } from "@/components/site/FeaturedShowcase";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/site/Hero";
+import { MaterialsShowcase } from "@/components/site/MaterialsShowcase";
 import { Nav } from "@/components/site/Nav";
+import { ProcessTimeline } from "@/components/site/ProcessTimeline";
 import { Services } from "@/components/site/Services";
 import { Testimonials } from "@/components/site/Testimonials";
 
 const PAGE_URL = "https://shaydoors.co.il/";
+
+const TICKER_ITEMS = [
+  "דלתות קו־אפס",
+  "חיפוי אלומיניום",
+  "גרניט פורצלן",
+  "זכוכית אדריכלית",
+  "דלתות כניסה מעוצבות",
+  "בתי כנסת",
+  "צירים נסתרים",
+  "התקנה אישית",
+  "אחריות מלאה",
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,14 +46,36 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 function Index() {
   return (
     <main id="main" className="min-h-[100dvh] bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Nav />
       <Hero />
+      <ScrollVelocity items={TICKER_ITEMS} />
+      <FeaturedShowcase />
+      <MaterialsShowcase />
       <Services />
+      <ProcessTimeline />
       <About />
       <Testimonials />
+      <FAQSection />
       <Footer />
     </main>
   );
