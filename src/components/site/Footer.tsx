@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Facebook, Mail, Phone } from "lucide-react";
 import { LightRays } from "@/components/reactbits/LightRays";
 import { Magnet } from "@/components/reactbits/Magnet";
-import { StarBorder } from "@/components/reactbits/StarBorder";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type FooterProps = {
@@ -22,8 +21,7 @@ export function Footer({ hideCta = false }: FooterProps) {
               <div className="flex flex-col items-center justify-between gap-5 py-10 text-center sm:py-12 lg:flex-row lg:text-right">
                 <div>
                   <h2 className="font-display text-2xl leading-[1.12] font-bold text-white sm:text-4xl">
-                    מוכנים לפתוח{" "}
-                    <span className="text-brand-gradient">דלת חדשה?</span>
+                    מוכנים לפתוח <span className="text-sky-300">דלת חדשה?</span>
                   </h2>
                   <p className="mt-2 text-sm text-slate-300/80 sm:text-base">
                     השאירו פרטים ונחזור אליכם עם הצעת מחיר מותאמת לבית שלכם.
@@ -31,16 +29,14 @@ export function Footer({ hideCta = false }: FooterProps) {
                 </div>
 
                 <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
-                  <Magnet strength={6}>
-                    <StarBorder className="w-full sm:w-auto">
-                      <Link
-                        to="/contact"
-                        className="press btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2 px-7 py-3 text-sm font-bold sm:text-base"
-                      >
-                        לקבלת הצעת מחיר
-                        <ArrowLeft className="h-4 w-4" />
-                      </Link>
-                    </StarBorder>
+                  <Magnet strength={5} className="w-full sm:w-auto">
+                    <Link
+                      to="/contact"
+                      className="press btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-7 py-3 text-sm font-bold sm:w-auto sm:text-base"
+                    >
+                      לקבלת הצעת מחיר
+                      <ArrowLeft className="h-4 w-4" />
+                    </Link>
                   </Magnet>
                   <a
                     href="tel:+972525085086"

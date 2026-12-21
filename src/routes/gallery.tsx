@@ -78,13 +78,11 @@ function GalleryPage() {
       <Nav />
       <div className="bg-white pt-24 pb-6 sm:pt-28 sm:pb-8">
         <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
-          <div className="mx-auto mb-5 h-[3px] w-12 rounded-full bg-[color:var(--brand)]" />
           <h1 className="font-display text-4xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-5xl lg:text-6xl">
-            <BlurText text="גלריית" immediate />{" "}
-            <span className="text-brand-gradient-light">עבודות</span>
+            <BlurText text="גלריית עבודות" immediate />
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-            סננו לפי קטגוריה כדי לראות עבודות אמיתיות מהשטח — מדלתות קו אפס ועד חיפויי חזית וכניסות מעוצבות. לחצו על כל תמונה להגדלה ושליחה ישירה בוואטסאפ.
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            סננו לפי קטגוריה כדי לראות עבודות אמיתיות מהשטח. לחצו על כל תמונה להגדלה ושליחה ישירה בוואטסאפ.
           </p>
         </div>
       </div>

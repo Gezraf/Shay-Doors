@@ -9,7 +9,6 @@ import {
 } from "@tanstack/react-router";
 
 import { AccessibilityMenu } from "@/components/site/AccessibilityMenu";
-import { ClickSpark } from "@/components/reactbits/ClickSpark";
 import { useWheelScrollBoost } from "@/hooks/use-motion";
 import appCss from "../styles.css?url";
 
@@ -159,7 +158,6 @@ function NotFoundComponent() {
       id="main"
       className="obsidian-section relative flex min-h-[100dvh] items-center px-5 text-white sm:px-8"
     >
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
       <div className="relative mx-auto w-full max-w-5xl">
         <p className="font-display text-[6.5rem] leading-none font-black text-brand-gradient opacity-30 sm:text-[11rem]">
           404
@@ -314,7 +312,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <AccessibilityMenu />
-      <ClickSpark />
     </QueryClientProvider>
   );
 }

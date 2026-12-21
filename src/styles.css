@@ -267,17 +267,17 @@
     );
   }
 
-  /* Primary Sapphire-Cyan CTA with BlastIt diagonal sheen sweep */
+  /* Primary Sapphire CTA with subtle clean sheen sweep */
   .btn-brand {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     color: #ffffff;
-    box-shadow: 0 12px 32px -10px rgba(37, 99, 235, 0.6);
+    box-shadow: 0 10px 26px -12px rgba(29, 78, 216, 0.55);
     transition:
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s ease,
-      filter 0.25s ease;
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s ease,
+      filter 0.24s ease;
   }
   .btn-brand::after {
     content: "";
@@ -285,20 +285,18 @@
     inset: 0;
     background: linear-gradient(
       115deg,
-      transparent 20%,
-      rgba(255, 255, 255, 0.26) 50%,
-      transparent 80%
+      transparent 22%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 78%
     );
     transform: translateX(120%);
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
   .btn-brand:hover {
-    filter: brightness(1.07);
-    transform: translateY(-2px);
-    box-shadow:
-      0 18px 38px -10px rgba(37, 99, 235, 0.72),
-      0 0 24px -8px rgba(56, 189, 248, 0.45);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px -12px rgba(29, 78, 216, 0.65);
   }
   .btn-brand:hover::after {
     transform: translateX(-120%);
@@ -340,6 +338,17 @@
   .card-light:hover {
     border-color: rgba(37, 99, 235, 0.38);
     box-shadow: 0 22px 48px -22px rgba(37, 99, 235, 0.22);
+  }
+
+  /* Refined architectural frosted glass surface (GlassSurface) */
+  .glass-surface {
+    background: rgba(11, 18, 32, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 20px 44px -26px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
   }
 
   /* Hide native horizontal scrollbar cleanly */
@@ -399,18 +408,16 @@
 }
 .spotlight-card-dark::before {
   background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
-    rgba(56, 189, 248, 0.16),
-    rgba(37, 99, 235, 0.06) 40%,
-    transparent 70%
+    380px circle at var(--spot-x) var(--spot-y),
+    rgba(96, 165, 250, 0.1),
+    transparent 65%
   );
 }
 .spotlight-card-light::before {
   background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
-    rgba(37, 99, 235, 0.1),
-    rgba(56, 189, 248, 0.05) 40%,
-    transparent 70%
+    380px circle at var(--spot-x) var(--spot-y),
+    rgba(37, 99, 235, 0.07),
+    transparent 65%
   );
 }
 .spotlight-card > * {
@@ -418,46 +425,10 @@
   z-index: 2;
 }
 
-/* ===== STAR BORDER CTA WRAPPER ===== */
-.star-border-wrap {
-  position: relative;
-  display: inline-flex;
-  padding: 1.5px;
-  border-radius: 0.9rem;
-  overflow: hidden;
-}
-.star-border-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -120%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 240deg,
-    rgba(56, 189, 248, 0.95) 300deg,
-    rgba(186, 230, 253, 1) 330deg,
-    rgba(37, 99, 235, 0.7) 355deg,
-    transparent 360deg
-  );
-  animation: starOrbit 3.8s linear infinite;
-  pointer-events: none;
-}
-.star-border-inner {
-  position: relative;
-  z-index: 1;
-  border-radius: calc(0.9rem - 1.5px);
-}
-@keyframes starOrbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* ===== ARCHITECTURAL HERO ===== */
 .hero-shell {
   background:
-    radial-gradient(ellipse 75% 55% at 75% 20%, rgba(37, 99, 235, 0.2), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 15% 75%, rgba(56, 189, 248, 0.12), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 75% 20%, rgba(37, 99, 235, 0.14), transparent 65%),
     var(--obsidian);
 }
 .hero-ambient-image {
@@ -478,12 +449,6 @@
       rgba(6, 10, 18, 0.35) 45%,
       rgba(6, 10, 18, 0.95) 100%
     );
-}
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
 }
 
 /* ===== INTERACTIVE 3D DOOR STAGE ===== */
@@ -622,7 +587,6 @@
     scroll-behavior: auto;
   }
   .shiny-text,
-  .star-border-wrap::before,
   .scroll-indicator,
   .animate-accordion-down,
   .animate-accordion-up {

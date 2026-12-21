@@ -31,18 +31,19 @@ export function FeaturedShowcase() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <div className="mb-3.5 h-[3px] w-12 rounded-full bg-[color:var(--brand)]" />
-            <h2 className="font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl lg:text-[2.9rem]">
-              <BlurText text="פרויקטים נבחרים" />{" "}
-              <span className="text-brand-gradient-light">וקולקציות.</span>
+            <p className="text-xs font-semibold tracking-wide text-[color:var(--brand)] sm:text-sm">
+              עבודות מהשטח
+            </p>
+            <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl lg:text-[2.8rem]">
+              <BlurText text="פרויקטים נבחרים" />
             </h2>
-            <p className="mt-2.5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-              מבחר עבודות אמיתיות מהשטח — לחצו על כל סדרה לצפייה בגלריה המלאה.
+            <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
+              מבחר התקנות אמיתיות מבתים פרטיים ופרויקטים בארץ. לחצו על כל סדרה לגלריה המלאה.
             </p>
           </div>
           <Link
             to="/gallery"
-            className="press group inline-flex shrink-0 items-center gap-2 rounded-xl border border-[color:var(--brand)]/25 bg-[color:var(--surface-tint)] px-4 py-2.5 text-sm font-bold text-[color:var(--brand-strong)] transition hover:border-[color:var(--brand)] hover:bg-[color:var(--brand)] hover:text-white"
+            className="press group inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-[color:var(--ink)] transition hover:border-[color:var(--brand)] hover:text-[color:var(--brand)]"
           >
             לכל 180 העבודות
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -54,7 +55,7 @@ export function FeaturedShowcase() {
           <BounceCards items={featured} />
         </div>
 
-        {/* Compact single-row quick links to all 8 categories (replaces tall FlowingMenu) */}
+        {/* Compact single-row quick links to all 8 categories */}
         <div className="filters-scroll -mx-5 mt-6 overflow-x-auto px-5 sm:mx-0 sm:mt-7 sm:px-0">
           <div className="flex min-w-max items-center gap-2 sm:flex-wrap sm:justify-center">
             {CATEGORY_META.map((cat) => (

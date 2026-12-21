@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { animate, svg } from "animejs";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { animate } from "animejs";
+import { ArrowLeft, Check } from "lucide-react";
 import { BlurText } from "@/components/reactbits/BlurText";
-import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { GlassSurface } from "@/components/reactbits/GlassSurface";
 import { type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
-import { useInViewOnce, useMotionEnabled } from "@/hooks/use-motion";
+import { useMotionEnabled } from "@/hooks/use-motion";
 import {
   EntranceDoorIcon,
   FacadeCladdingIcon,
@@ -19,6 +19,7 @@ type MaterialTab = {
   tag: string;
   title: string;
   desc: string;
+  caption: string;
   specs: string[];
   category: GalleryCategory;
   imageUrl: string;
@@ -31,7 +32,8 @@ const TABS: MaterialTab[] = [
     label: "אלומיניום",
     tag: "עמידות שיא לתנאי חוץ",
     title: "דלתות וחיפויי אלומיניום קו אפס",
-    desc: "פרופילי אלומיניום אדריכלי בעיבוד מדויק וצביעה בתנור — מושלם לחזיתות שחשופות לשמש, גשם ולחות בלי תחזוקה.",
+    desc: "פרופילי אלומיניום בעיבוד מדויק וצביעה בתנור. מתאים במיוחד לחזיתות שחשופות לשמש, גשם ולחות בלי צורך בתחזוקה.",
+    caption: "דלת קו אפס וחיפוי אלומיניום בגמר נקי",
     specs: [
       "עמידות מלאה לשמש, גשם ולחות לאורך שנים",
       "פרופיל סמוי בקו אפס מושלם עם הקיר",
@@ -48,7 +50,8 @@ const TABS: MaterialTab[] = [
     label: "פורצלן",
     tag: "מראה אחיד וחלק",
     title: "חיפוי גרניט פורצלן בגימור אדריכלי",
-    desc: "לוחות פורצלן מדויקים שממזגים את הדלת בתוך הקיר — עמידות גבוהה לשריטות, כתמים ושינויי מזג אוויר.",
+    desc: "לוחות פורצלן מדויקים שממזגים את הדלת בתוך הקיר, עם עמידות גבוהה לשריטות, כתמים ושינויי מזג אוויר.",
+    caption: "חיפוי גרניט פורצלן המשתלב בקו הקיר",
     specs: [
       "התאמה מלאה לגוון ומרקם חיפוי החזית",
       "עמיד במיוחד בפני שריטות ודהייה",
@@ -65,7 +68,8 @@ const TABS: MaterialTab[] = [
     label: "זכוכית",
     tag: "עומק ואור נקי",
     title: "זכוכית אדריכלית מחוסמת",
-    desc: "חזיתות זכוכית מבריקה או חלבית שמוסיפות גובה, אור וניקיון עיצובי לכניסה — עם בטיחות מלאה וקלות ניקוי.",
+    desc: "חזיתות זכוכית מבריקה או חלבית שמוסיפות גובה, אור וניקיון עיצובי לכניסה, עם בטיחות מלאה וקלות ניקוי.",
+    caption: "חזית זכוכית מחוסמת בפרופיל סמוי",
     specs: [
       "זכוכית מחוסמת ובטיחותית בעובי תקני",
       "גוונים כהים, מעושנים, חלביים או מראה",
@@ -82,12 +86,13 @@ const TABS: MaterialTab[] = [
     label: "כניסה ומיוחדים",
     tag: "תפירה אישית לכל פתח",
     title: "דלתות כניסה, בתי כנסת ופרויקטים מיוחדים",
-    desc: "דלתות כניסה מודרניות ופרובנס, חזיתות מורכבות ודלתות לבתי כנסת — עם משקוף סמוי, צירים נסתרים וטריקה שקטה.",
+    desc: "דלתות כניסה מודרניות ופרובנס, חזיתות מורכבות ודלתות לבתי כנסת עם משקוף סמוי, צירים נסתרים וטריקה שקטה.",
+    caption: "דלת כניסה מודרנית בייצור והתקנה אישית",
     specs: [
       "דלתות כניסה מודרניות ופרובנס לפי מידה",
       "משקוף סמוי וצירים נסתרים לנשיאת משקל גבוה",
       "דלתות גדולות לבתי כנסת ופתחים מיוחדים",
-      "נעילה רב־בריחית או חכמה ואטימות מלאה",
+      "נעילה רב בריחית או חכמה ואטימות מלאה",
     ],
     category: "entrance-modern",
     imageUrl:
@@ -98,10 +103,7 @@ const TABS: MaterialTab[] = [
 
 export function MaterialsShowcase() {
   const [activeId, setActiveId] = useState(TABS[0].id);
-  const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const blueprintRef = useRef<SVGSVGElement>(null);
-  const inView = useInViewOnce(sectionRef, "0px 0px -80px 0px", 0.12);
   const motionEnabled = useMotionEnabled();
 
   const active = TABS.find((t) => t.id === activeId) ?? TABS[0];
@@ -110,9 +112,9 @@ export function MaterialsShowcase() {
     const panel = panelRef.current;
     if (!panel || !motionEnabled) return;
     const anim = animate(panel, {
-      opacity: [0, 1],
-      translateY: [14, 0],
-      duration: 360,
+      opacity: [0.45, 1],
+      translateY: [10, 0],
+      duration: 320,
       ease: "outCubic",
     });
     return () => {
@@ -120,60 +122,33 @@ export function MaterialsShowcase() {
     };
   }, [activeId, motionEnabled]);
 
-  // Crisp architectural L-shaped drafting corner brackets drawn via anime.js (NO dots!)
-  useEffect(() => {
-    const svgEl = blueprintRef.current;
-    if (!svgEl || !inView) return;
-
-    const paths = svgEl.querySelectorAll<SVGGeometryElement>("[data-draw]");
-    if (!paths.length) return;
-
-    if (!motionEnabled) {
-      paths.forEach((p) => {
-        p.style.strokeDashoffset = "0";
-      });
-      return;
-    }
-
-    const drawables = svg.createDrawable(paths);
-    const anim = animate(drawables, {
-      draw: ["0 0", "0 1"],
-      duration: 950,
-      delay: (_, i) => (i ?? 0) * 90,
-      ease: "inOutQuad",
-    });
-
-    return () => {
-      anim.pause();
-    };
-  }, [inView, activeId, motionEnabled]);
-
   return (
     <section
       id="materials"
-      ref={sectionRef}
       className="obsidian-section relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-14 lg:py-16"
     >
-      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-30" />
-
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-5 h-[3px] w-12 rounded-full bg-[color:var(--brand-cyan)]" />
-          <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-4xl lg:text-[2.9rem]">
-            <BlurText text="דלתות, חומרים" />{" "}
-            <span className="text-brand-gradient">וגימורים.</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300/80 sm:text-base">
-            בחרו תחום כדי להכיר את האיכות שמאחורי המראה הנקי — מאלומיניום, פורצלן וזכוכית ועד דלתות כניסה ובתי כנסת.
+        {/* Asymmetric editorial header (breaks cloned centered heading pattern) */}
+        <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-sky-300 sm:text-sm">
+              התמחויות וחומרים
+            </p>
+            <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-white sm:text-4xl lg:text-[2.8rem]">
+              <BlurText text="דלתות, חומרים וגימורים" />
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-slate-300/80 sm:text-base">
+            בחרו תחום כדי להכיר את החומר והגימור מאחורי העבודה, מאלומיניום, פורצלן וזכוכית ועד דלתות כניסה ובתי כנסת.
           </p>
         </div>
 
-        {/* Segmented pill tab switcher */}
-        <div className="filters-scroll mt-7 flex overflow-x-auto pb-2 sm:justify-center">
-          <div
+        {/* Frosted GlassSurface tab bar */}
+        <div className="filters-scroll mt-7 flex overflow-x-auto pb-1">
+          <GlassSurface
             role="tablist"
             aria-label="בחירת חומר וגימור"
-            className="inline-flex min-w-max items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md"
+            className="inline-flex min-w-max items-center gap-1 rounded-2xl p-1.5"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -187,30 +162,26 @@ export function MaterialsShowcase() {
                   aria-selected={selected}
                   aria-controls={`material-panel-${tab.id}`}
                   onClick={() => setActiveId(tab.id)}
-                  className={`press inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all sm:px-5 ${
+                  className={`press inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all sm:px-5 ${
                     selected
-                      ? "border border-sky-400/50 bg-[color:var(--brand)]/25 text-white shadow-[0_0_24px_-6px_rgba(56,189,248,0.55)]"
-                      : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-white"
+                      ? "bg-[color:var(--brand)] text-white shadow-sm"
+                      : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 ${
-                      selected ? "text-[color:var(--brand-cyan)]" : "text-slate-400"
-                    }`}
-                  />
+                  <Icon className="h-4 w-4" />
                   {tab.label}
                 </button>
               );
             })}
-          </div>
+          </GlassSurface>
         </div>
 
-        {/* Split architectural stage */}
+        {/* Clean split stage (unobstructed real photography, zero HUD overlays) */}
         <div
           ref={panelRef}
-          className="mt-5 grid items-center gap-5 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/70 p-4 backdrop-blur-xl sm:mt-6 sm:gap-6 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-7"
+          className="mt-5 grid items-center gap-6 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/65 p-5 backdrop-blur-xl sm:mt-6 sm:p-7 lg:grid-cols-12 lg:gap-10"
         >
-          {/* Text & specs (RTL right) — all 4 tabpanels rendered in SSR HTML for WAI-ARIA & crawlers */}
+          {/* Text & specs — all 4 tabpanels rendered in SSR HTML for WAI-ARIA & SEO */}
           <div className="lg:col-span-6">
             {TABS.map((tab) => {
               const isSelected = tab.id === activeId;
@@ -222,13 +193,11 @@ export function MaterialsShowcase() {
                   aria-labelledby={`material-tab-${tab.id}`}
                   hidden={!isSelected}
                 >
-                  <span className="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-300">
-                    {tab.tag}
-                  </span>
-                  <h3 className="mt-5 font-display text-2xl leading-tight font-bold text-white sm:text-4xl">
+                  <p className="text-xs font-semibold text-sky-300">{tab.tag}</p>
+                  <h3 className="mt-2 font-display text-2xl leading-tight font-bold text-white sm:text-3xl">
                     {tab.title}
                   </h3>
-                  <p className="mt-4 text-base leading-8 text-slate-300/85">
+                  <p className="mt-3 text-sm leading-7 text-slate-300/85 sm:text-base sm:leading-8">
                     {tab.desc}
                   </p>
 
@@ -236,9 +205,9 @@ export function MaterialsShowcase() {
                     {tab.specs.map((spec) => (
                       <li
                         key={spec}
-                        className="flex items-start gap-3 text-sm text-slate-200 sm:text-[0.95rem]"
+                        className="flex items-start gap-2.5 text-sm text-slate-200 sm:text-[0.95rem]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[color:var(--brand-cyan)]" />
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-sky-400" />
                         <span>{spec}</span>
                       </li>
                     ))}
@@ -255,7 +224,7 @@ export function MaterialsShowcase() {
                     </Link>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 underline-offset-4 transition hover:text-white hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-300 underline-offset-4 transition hover:text-white hover:underline"
                     >
                       ייעוץ והתאמה אישית
                     </Link>
@@ -265,67 +234,17 @@ export function MaterialsShowcase() {
             })}
           </div>
 
-          {/* Photo + architectural drafting corner brackets (NO dots, NO English!) */}
+          {/* Unobstructed photography with subtle caption BELOW image */}
           <div className="lg:col-span-6">
-            <SpotlightCard variant="dark" className="rounded-3xl p-3 sm:p-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#05080f] sm:aspect-[16/11]">
-                <img
-                  src={cloudinaryUrl(active.imageUrl, "f_auto,q_auto,w_960,h_768,c_fill")}
-                  alt={active.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-90"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a12]/70 via-transparent to-[#060a12]/20" />
-
-                <svg
-                  ref={blueprintRef}
-                  viewBox="0 0 400 320"
-                  fill="none"
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                  {/* Top-left drafting bracket */}
-                  <path
-                    data-draw
-                    d="M24 62 V24 H62"
-                    stroke="rgba(125,211,252,0.75)"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                  {/* Top-right drafting bracket */}
-                  <path
-                    data-draw
-                    d="M338 24 H376 V62"
-                    stroke="rgba(125,211,252,0.75)"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                  {/* Bottom-left drafting bracket */}
-                  <path
-                    data-draw
-                    d="M24 258 V296 H62"
-                    stroke="rgba(125,211,252,0.75)"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                  {/* Bottom-right drafting bracket */}
-                  <path
-                    data-draw
-                    d="M338 296 H376 V258"
-                    stroke="rgba(125,211,252,0.75)"
-                    strokeWidth="1.5"
-                    strokeLinecap="square"
-                  />
-                </svg>
-
-                <div className="absolute top-6 left-7 rounded-md border border-sky-400/30 bg-[#060a12]/75 px-2.5 py-1 text-[11px] font-medium text-sky-200 backdrop-blur">
-                  קו אפס מדויק
-                </div>
-                <div className="absolute right-7 bottom-6 rounded-md border border-sky-400/30 bg-[#060a12]/75 px-2.5 py-1 text-[11px] font-medium text-sky-100 backdrop-blur">
-                  {active.label}
-                </div>
-              </div>
-            </SpotlightCard>
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#05080f]">
+              <img
+                src={cloudinaryUrl(active.imageUrl, "f_auto,q_auto,w_960,h_680,c_fill")}
+                alt={active.title}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/11]"
+              />
+            </div>
+            <p className="mt-2.5 text-xs text-slate-400">{active.caption}</p>
           </div>
         </div>
       </div>

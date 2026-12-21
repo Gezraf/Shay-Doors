@@ -2,10 +2,32 @@ import { useEffect, useRef } from "react";
 import { animate, stagger } from "animejs";
 import { ArrowLeft, Gem, Handshake, Ruler, ShieldCheck } from "lucide-react";
 import { BlurText } from "@/components/reactbits/BlurText";
-import { TiltedCard } from "@/components/reactbits/TiltedCard";
-import { ABOUT_FEATURE_URL } from "@/data/gallery";
+import { PhotoStack, type PhotoStackItem } from "@/components/reactbits/PhotoStack";
 import { useInViewOnce, useMotionEnabled } from "@/hooks/use-motion";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+
+const ABOUT_PHOTOS: PhotoStackItem[] = [
+  {
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg",
+    caption: "דלת קו אפס בציפוי פורצלן",
+    category: "פורצלן",
+  },
+  {
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
+    caption: "אלומיניום קו אפס בעיצוב אישי",
+    category: "אלומיניום",
+  },
+  {
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg",
+    caption: "דלת קו אפס מזכוכית מחוסמת",
+    category: "זכוכית",
+  },
+  {
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg",
+    caption: "דלת כניסה מודרנית בהתאמה אישית",
+    category: "כניסה",
+  },
+];
 
 const BENEFITS = [
   {
@@ -52,9 +74,9 @@ export function About() {
     if (!inView) return;
     const anim = animate(els, {
       opacity: [0, 1],
-      translateY: [20, 0],
-      duration: 580,
-      delay: stagger(70),
+      translateY: [18, 0],
+      duration: 540,
+      delay: stagger(65),
       ease: "outExpo",
     });
 
@@ -69,63 +91,36 @@ export function About() {
       ref={sectionRef}
       className="relative scroll-mt-24 overflow-hidden bg-white py-10 sm:py-14 lg:py-16"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-28 -right-28 h-[340px] w-[340px] rounded-full bg-sky-200/30 blur-[85px]"
-      />
-
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Pristine Door Photo */}
-          <div data-about-reveal data-anim-reveal className="relative lg:col-span-5">
-            <TiltedCard
-              className="mx-auto max-w-sm overflow-hidden rounded-[1.75rem] shadow-luxe lg:max-w-none"
-              maxTilt={5}
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] ring-1 ring-slate-200 lg:aspect-[4/5]">
-                <img
-                  src={ABOUT_FEATURE_URL}
-                  alt="דלת קו אפס בציפוי פורצלן בגימור אדריכלי מבית שי דלתות יוקרה"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a12]/30 via-transparent to-transparent" />
-              </div>
-            </TiltedCard>
-
-            {/* Unified +20 years badge */}
-            <div className="relative z-10 mx-auto -mt-7 flex w-[90%] max-w-[16rem] items-center gap-3 rounded-2xl border border-[color:var(--brand)]/20 bg-white px-4 py-3 shadow-luxe lg:absolute lg:-bottom-5 lg:-left-5 lg:mt-0 lg:block lg:w-auto lg:p-4">
-              <div className="font-display text-3xl leading-none font-extrabold tabular-nums tracking-tight text-brand-gradient-light sm:text-4xl">
-                +20
-              </div>
-              <div className="text-xs leading-5 text-slate-600 lg:mt-1 lg:max-w-[11rem] lg:text-sm">
-                שנות ניסיון בדלתות יוקרה.
-              </div>
-            </div>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Interactive React Bits PhotoStack (no floating corner badge over image!) */}
+          <div data-about-reveal data-anim-reveal className="lg:col-span-5">
+            <PhotoStack items={ABOUT_PHOTOS} />
           </div>
 
           {/* Copy & compact 2x2 benefits */}
           <div className="lg:col-span-7 lg:pr-4">
-            <div
+            <p
               data-about-reveal
               data-anim-reveal
-              className="mb-3.5 h-[3px] w-12 rounded-full bg-[color:var(--brand)]"
-            />
+              className="text-xs font-semibold tracking-wide text-[color:var(--brand)] sm:text-sm"
+            >
+              למעלה מ־20 שנות ניסיון
+            </p>
             <h2
               data-about-reveal
               data-anim-reveal
-              className="font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl lg:text-[2.9rem]"
+              className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl lg:text-[2.8rem]"
             >
-              <BlurText text="עבודת אומנות" />{" "}
-              <span className="text-brand-gradient-light">בכל דלת.</span>
+              <BlurText text="עבודת אומנות בכל דלת" />
             </h2>
 
             <p
               data-about-reveal
               data-anim-reveal
-              className="mt-4 max-w-[58ch] text-sm leading-7 text-slate-600 sm:text-base sm:leading-8"
+              className="mt-3.5 max-w-[56ch] text-sm leading-7 text-slate-600 sm:text-base sm:leading-8"
             >
-              אני לא מוכר דלתות — אני בונה אותן אחת אחת, ממדידה ועד גימור, עם אחריות מלאה ועין של אומן.
+              כל דלת נבנית אצלי אחת אחת, מהמדידה הראשונה בבית ועד ההתקנה והגימור, עם אחריות מלאה ושירות אישי ישירות ממני.
             </p>
 
             <dl className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3.5">
@@ -136,9 +131,9 @@ export function About() {
                     key={item.title}
                     data-about-reveal
                     data-anim-reveal
-                    className="flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-[color:var(--surface)] p-3 transition hover:border-[color:var(--brand)]/35 hover:bg-white hover:shadow-soft sm:flex-row sm:items-start sm:gap-3.5 sm:p-4"
+                    className="flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-[color:var(--surface)] p-3 transition hover:border-[color:var(--brand)]/35 hover:bg-white sm:flex-row sm:items-start sm:gap-3.5 sm:p-4"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[color:var(--brand)]/10 text-[color:var(--brand)]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[color:var(--brand)] ring-1 ring-slate-200/80">
                       <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </span>
                     <div>
@@ -158,7 +153,7 @@ export function About() {
             <div
               data-about-reveal
               data-anim-reveal
-              className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-sky-400/25 bg-gradient-to-l from-[color:var(--ink)] to-[#0a2342] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:px-5"
+              className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl bg-[color:var(--ink)] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:px-5"
             >
               <div className="min-w-0">
                 <span className="text-xs font-semibold text-sky-300">
