@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ScrollVelocity } from "@/components/reactbits/ScrollVelocity";
 import { About } from "@/components/site/About";
+import { Door3DShowcase } from "@/components/site/Door3DShowcase";
 import { FAQSection, FAQS } from "@/components/site/FAQSection";
 import { FeaturedShowcase } from "@/components/site/FeaturedShowcase";
 import { Footer } from "@/components/site/Footer";
@@ -68,8 +69,9 @@ function Index() {
       <Hero />
       <ScrollVelocity items={TICKER_ITEMS} />
       <FeaturedShowcase />
-      <MaterialsShowcase />
+      <Door3DShowcase />
       <About />
+      <MaterialsShowcase />
       <ProcessTimeline />
       <FAQSection />
       <Footer />

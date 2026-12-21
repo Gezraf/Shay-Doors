@@ -83,20 +83,20 @@ export function ProcessTimeline() {
     <section
       id="process"
       ref={sectionRef}
-      className="ink-section relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-14 lg:py-16"
+      className="relative scroll-mt-24 overflow-hidden border-t border-slate-200/70 bg-[color:var(--surface)] py-10 text-[color:var(--ink)] sm:py-14 lg:py-16"
     >
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold tracking-wide text-sky-300 sm:text-sm">
+          <p className="text-xs font-semibold tracking-wide text-[color:var(--brand)] sm:text-sm">
             תהליך העבודה
           </p>
-          <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-white sm:text-4xl lg:text-[2.8rem]">
+          <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl lg:text-[2.8rem]">
             <BlurText text="איך זה עובד בארבעה שלבים" />
           </h2>
         </div>
 
         {/* Mobile: single compact divided list */}
-        <div className="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] md:hidden">
+        <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white md:hidden">
           {STEPS.map((step) => {
             const Icon = step.icon;
             return (
@@ -106,17 +106,17 @@ export function ProcessTimeline() {
                 data-anim-reveal
                 className="flex items-start gap-3.5 px-4 py-3.5"
               >
-                <span className="mt-0.5 font-display text-sm font-bold tabular-nums text-sky-300">
+                <span className="mt-0.5 font-display text-sm font-bold tabular-nums text-[color:var(--brand)]">
                   {step.num}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-[0.98rem] font-bold text-white">
+                    <h3 className="font-display text-[0.98rem] font-bold text-[color:var(--ink)]">
                       {step.title}
                     </h3>
                     <Icon className="h-4 w-4 shrink-0 text-slate-400" />
                   </div>
-                  <p className="mt-0.5 text-xs leading-5 text-slate-300/80">
+                  <p className="mt-0.5 text-xs leading-5 text-slate-600">
                     {step.desc}
                   </p>
                 </div>
@@ -125,15 +125,15 @@ export function ProcessTimeline() {
           })}
         </div>
 
-        {/* Desktop & Tablet: open editorial timeline (no boxy neon cards or watermarks) */}
+        {/* Desktop & Tablet: open editorial timeline */}
         <div className="relative mt-10 hidden md:block">
           <div
             aria-hidden
-            className="pointer-events-none h-px w-full bg-white/12"
+            className="pointer-events-none h-px w-full bg-slate-200"
           >
             <div
               ref={railRef}
-              className="h-full w-full origin-right bg-gradient-to-l from-[#3b82f6] to-sky-300"
+              className="h-full w-full origin-right bg-gradient-to-l from-[color:var(--brand)] to-sky-400"
               style={{ transform: motionEnabled ? "scaleX(0)" : "scaleX(1)" }}
             />
           </div>
@@ -149,15 +149,15 @@ export function ProcessTimeline() {
                   className="flex flex-col"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-bold tabular-nums text-sky-300">
+                    <span className="font-display text-sm font-bold tabular-nums text-[color:var(--brand)]">
                       {step.num}
                     </span>
                     <Icon className="h-5 w-5 text-slate-400" />
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-white">
+                  <h3 className="mt-4 font-display text-xl font-bold text-[color:var(--ink)]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300/80">
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
                     {step.desc}
                   </p>
                 </div>

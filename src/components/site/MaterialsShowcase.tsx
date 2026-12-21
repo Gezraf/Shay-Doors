@@ -162,7 +162,7 @@ export function MaterialsShowcase() {
                   aria-selected={selected}
                   aria-controls={`material-panel-${tab.id}`}
                   onClick={() => setActiveId(tab.id)}
-                  className={`press inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all sm:px-5 ${
+                  className={`press inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all sm:gap-2 sm:px-5 sm:text-sm ${
                     selected
                       ? "bg-[color:var(--brand)] text-white shadow-sm"
                       : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
@@ -177,12 +177,9 @@ export function MaterialsShowcase() {
         </div>
 
         {/* Clean split stage (unobstructed real photography, zero HUD overlays) */}
-        <div
-          ref={panelRef}
-          className="mt-5 grid items-center gap-6 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/65 p-5 backdrop-blur-xl sm:mt-6 sm:p-7 lg:grid-cols-12 lg:gap-10"
-        >
+        <div className="mt-5 grid items-center gap-6 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/65 p-5 backdrop-blur-xl sm:mt-6 sm:p-7 lg:grid-cols-12 lg:gap-10">
           {/* Text & specs — all 4 tabpanels rendered in SSR HTML for WAI-ARIA & SEO */}
-          <div className="lg:col-span-6">
+          <div ref={panelRef} className="lg:col-span-6">
             {TABS.map((tab) => {
               const isSelected = tab.id === activeId;
               return (
@@ -236,13 +233,30 @@ export function MaterialsShowcase() {
 
           {/* Unobstructed photography with subtle caption BELOW image */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#05080f]">
-              <img
-                src={cloudinaryUrl(active.imageUrl, "f_auto,q_auto,w_960,h_680,c_fill")}
-                alt={active.title}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover sm:aspect-[16/11]"
-              />
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#05080f] sm:aspect-[16/11]">
+              {TABS.map((tab) => {
+                const isSelected = tab.id === activeId;
+                return (
+                  <img
+                    key={tab.id}
+                    src={cloudinaryUrl(tab.imageUrl, "f_auto,q_auto,w_960,h_680,c_fill")}
+                    alt={isSelected ? tab.title : ""}
+                    aria-hidden={!isSelected}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="low"
+                    className={`absolute inset-0 h-full w-full object-cover ${
+                      motionEnabled
+                        ? "transition-[opacity,transform] duration-300 ease-out"
+                        : ""
+                    } ${
+                      isSelected
+                        ? "z-[1] scale-100 opacity-100"
+                        : "pointer-events-none z-0 scale-[1.02] opacity-0"
+                    }`}
+                  />
+                );
+              })}
             </div>
             <p className="mt-2.5 text-xs text-slate-400">{active.caption}</p>
           </div>

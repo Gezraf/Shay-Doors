@@ -139,7 +139,9 @@ export function PhotoStack({ items }: PhotoStackProps) {
                 <img
                   src={cloudinaryUrl(item.url, "f_auto,q_auto,w_900,h_1120,c_fill")}
                   alt={item.caption}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="low"
                   draggable={false}
                   className="h-full w-full object-cover"
                 />

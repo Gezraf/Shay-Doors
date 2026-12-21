@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { animate, createTimeline, stagger } from "animejs";
+import { createTimeline, stagger } from "animejs";
 import { ArrowLeft, ChevronDown, RotateCcw } from "lucide-react";
 import { BlurText } from "@/components/reactbits/BlurText";
 import { CountUp } from "@/components/reactbits/CountUp";
@@ -29,7 +29,6 @@ export function Hero() {
   const [replayCount, setReplayCount] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
   const doorLeafRef = useRef<HTMLDivElement>(null);
-  const doorPhotoRef = useRef<HTMLImageElement>(null);
   const motionEnabled = useMotionEnabled();
 
   const activeDoor = HERO_SHOWCASE_DOORS[activeDoorIdx];
@@ -77,20 +76,6 @@ export function Hero() {
       tl.pause();
     };
   }, [motionEnabled, replayCount]);
-
-  useEffect(() => {
-    const img = doorPhotoRef.current;
-    if (!img || !motionEnabled) return;
-    const anim = animate(img, {
-      opacity: [0.35, 1],
-      scale: [1.04, 1],
-      duration: 460,
-      ease: "outCubic",
-    });
-    return () => {
-      anim.pause();
-    };
-  }, [activeDoorIdx, motionEnabled]);
 
   const handleReplay = () => {
     if (!motionEnabled) return;
@@ -211,14 +196,30 @@ export function Hero() {
             <div className="w-full max-w-[17.5rem] sm:max-w-[22.5rem]">
               <div className="door-stage-perspective relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-white/12 bg-[color:var(--ink)] p-2 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.85)]">
                 <div className="relative h-full w-full overflow-hidden rounded-[1.1rem] bg-[#0d1526]">
-                  <img
-                    ref={doorPhotoRef}
-                    src={cloudinaryUrl(activeDoor.url, "f_auto,q_auto,w_900,h_1120,c_fill")}
-                    alt={activeDoor.title}
-                    className="h-full w-full object-cover"
-                    loading="eager"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a12]/85 via-transparent to-transparent" />
+                  {HERO_SHOWCASE_DOORS.map((door, idx) => {
+                    const isActive = idx === activeDoorIdx;
+                    return (
+                      <img
+                        key={door.id}
+                        src={cloudinaryUrl(door.url, "f_auto,q_auto,w_900,h_1120,c_fill")}
+                        alt={isActive ? door.title : ""}
+                        aria-hidden={!isActive}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority={idx === 0 ? "high" : "low"}
+                        className={`absolute inset-0 h-full w-full object-cover ${
+                          motionEnabled
+                            ? "transition-[opacity,transform] duration-300 ease-out"
+                            : ""
+                        } ${
+                          isActive
+                            ? "z-[1] scale-100 opacity-100"
+                            : "pointer-events-none z-0 scale-[1.03] opacity-0"
+                        }`}
+                      />
+                    );
+                  })}
+                  <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#060a12]/85 via-transparent to-transparent" />
 
                   <Link
                     to="/gallery"

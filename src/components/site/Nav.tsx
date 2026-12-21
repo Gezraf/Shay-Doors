@@ -13,8 +13,8 @@ type NavLinkItem =
 const NAV_LINKS: NavLinkItem[] = [
   { kind: "route", to: "/", label: "דף הבית" },
   { kind: "hash", hash: "#collections", label: "קולקציות" },
+  { kind: "hash", hash: "#studio-3d", label: "תלת ממד" },
   { kind: "hash", hash: "#materials", label: "חומרים" },
-  { kind: "hash", hash: "#process", label: "תהליך" },
   { kind: "route", to: "/gallery", label: "גלריה" },
   { kind: "route", to: "/contact", label: "צרו קשר" },
 ];
