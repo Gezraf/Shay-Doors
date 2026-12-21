@@ -39,7 +39,7 @@ const structuredData = {
       logo: `${SITE_URL}/logo.svg`,
       slogan: "פותחים דלת לאיכות",
       description:
-        "שי דלתות יוקרה — למעלה מ־20 שנות ניסיון ומעל 5,000 פרויקטים בייצור והתקנה אישית של דלתות קו־אפס, חיפויי אלומיניום, גרניט פורצלן וזכוכית אדריכלית, דלתות כניסה מודרניות ופרובנס ודלתות לבתי כנסת. מדידה, ייצור והתקנה ישירות על ידי שי בכל הארץ עם אחריות מלאה.",
+        "שי דלתות יוקרה — למעלה מ־20 שנות ניסיון ומעל 5,000 פרויקטים בייצור והתקנה אישית של דלתות קו אפס, חיפויי אלומיניום, גרניט פורצלן וזכוכית אדריכלית, דלתות כניסה מודרניות ופרובנס ודלתות לבתי כנסת. מדידה, ייצור והתקנה ישירות על ידי שי בכל הארץ עם אחריות מלאה.",
       telephone: "+972525085086",
       email: "shayshitrit1974@gmail.com",
       address: {
@@ -56,7 +56,6 @@ const structuredData = {
         { "@type": "AdministrativeArea", name: "דרום" },
       ],
       knowsAbout: [
-        "דלתות קו־אפס",
         "דלתות קו אפס",
         "חיפוי חזית אלומיניום",
         "חיפוי גרניט פורצלן",
@@ -97,7 +96,7 @@ const structuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "דלתות קו־אפס",
+              name: "דלתות קו אפס",
               description:
                 "דלתות עם משקוף סמוי וצירים נסתרים המשתלבות בקו אפס מושלם עם הקיר.",
             },
@@ -149,36 +148,6 @@ const structuredData = {
           },
         ],
       },
-      review: [
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "ענת ויואב" },
-          reviewBody:
-            "פנינו לשי אחרי שראינו עבודה אצל חברים. הוא הגיע, הקשיב, ותוך זמן קצר התקין לנו דלת קו־אפס שכולם עוצרים להסתכל עליה.",
-          locationCreated: { "@type": "Place", name: "רעננה" },
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "ליאור כהן" },
-          reviewBody:
-            "מקצוען אמיתי. ראינו פרטים שלא ידענו לבקש. הגימור פשוט מדויק, וההתקנה הייתה נקייה ומהירה.",
-          locationCreated: { "@type": "Place", name: "תל אביב" },
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "משפחת אסולין" },
-          reviewBody:
-            "השקעה שמרגישים בכל פעם שנכנסים הביתה. שירות אישי, חומרים מצוינים, והכי חשוב — עומד במילה שלו.",
-          locationCreated: { "@type": "Place", name: "מודיעין" },
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "הרב דוד" },
-          reviewBody:
-            "ביצענו פרויקט חזית מורכב לבית כנסת בקהילה. שי הציע פתרון יצירתי שאף אחד אחר לא חשב עליו, והתוצאה מרהיבה.",
-          locationCreated: { "@type": "Place", name: "ירושלים" },
-        },
-      ],
       sameAs: ["https://www.facebook.com/shay.shitrit.9", "https://wa.me/972525085086"],
     },
   ],
@@ -270,30 +239,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "שי דלתות יוקרה — דלתות קו־אפס, חיפויי חזית ודלתות כניסה" },
+      { title: "שי דלתות יוקרה — דלתות קו אפס, חיפויי חזית ודלתות כניסה" },
       {
         name: "description",
         content:
-          "שי דלתות יוקרה מתמחה בייצור והתקנה של דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית ודלתות כניסה מעוצבות. שירות אישי, גימור מדויק והתקנה בכל הארץ.",
+          "שי דלתות יוקרה מתמחה בייצור והתקנה של דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית ודלתות כניסה מעוצבות. שירות אישי, גימור מדויק והתקנה בכל הארץ.",
       },
       { name: "author", content: "שי דלתות יוקרה" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#060A12" },
       { property: "og:site_name", content: "שי דלתות יוקרה" },
-      { property: "og:title", content: "שי דלתות יוקרה — דלתות קו־אפס, חיפויי חזית ודלתות כניסה" },
+      { property: "og:title", content: "שי דלתות יוקרה — דלתות קו אפס, חיפויי חזית ודלתות כניסה" },
       {
         property: "og:description",
-        content: "דלתות קו־אפס, חיפויי חזית ודלתות כניסה מעוצבות בייצור והתקנה אישית.",
+        content: "דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות בייצור והתקנה אישית.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "he_IL" },
       { property: "og:url", content: SITE_URL },
       { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "שי דלתות יוקרה — דלתות קו־אפס, חיפויי חזית ודלתות כניסה" },
+      { name: "twitter:title", content: "שי דלתות יוקרה — דלתות קו אפס, חיפויי חזית ודלתות כניסה" },
       {
         name: "twitter:description",
-        content: "דלתות קו־אפס, חיפויי חזית ודלתות כניסה מעוצבות בייצור והתקנה אישית.",
+        content: "דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות בייצור והתקנה אישית.",
       },
       { name: "twitter:image", content: OG_IMAGE },
     ],

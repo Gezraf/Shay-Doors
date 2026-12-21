@@ -510,21 +510,6 @@
   will-change: transform, opacity;
 }
 
-/* ===== SCROLL VELOCITY / FLOWING MARQUEE ===== */
-@keyframes flowingMarquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-.flowing-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: flowingMarquee 22s linear infinite;
-}
-
 /* ===== SCROLL BOUNCE ===== */
 @keyframes scrollBounce {
   0%,
@@ -638,7 +623,6 @@
   }
   .shiny-text,
   .star-border-wrap::before,
-  .flowing-marquee-track,
   .scroll-indicator,
   .animate-accordion-down,
   .animate-accordion-up {

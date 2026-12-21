@@ -7,7 +7,7 @@ import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
 import { useInViewOnce, useMotionEnabled } from "@/hooks/use-motion";
 import {
-  ConcealedHingeIcon,
+  EntranceDoorIcon,
   FacadeCladdingIcon,
   GlassPanelIcon,
   PorcelainSlabIcon,
@@ -30,7 +30,7 @@ const TABS: MaterialTab[] = [
     id: "aluminum",
     label: "אלומיניום",
     tag: "עמידות שיא לתנאי חוץ",
-    title: "דלתות וחיפויי אלומיניום קו־אפס",
+    title: "דלתות וחיפויי אלומיניום קו אפס",
     desc: "פרופילי אלומיניום אדריכלי בעיבוד מדויק וצביעה בתנור — מושלם לחזיתות שחשופות לשמש, גשם ולחות בלי תחזוקה.",
     specs: [
       "עמידות מלאה לשמש, גשם ולחות לאורך שנים",
@@ -78,21 +78,21 @@ const TABS: MaterialTab[] = [
     icon: GlassPanelIcon,
   },
   {
-    id: "hardware",
-    label: "מערכת קו־אפס",
-    tag: "דיוק עד המילימטר",
-    title: "משקוף סמוי, צירים נסתרים ונעילה",
-    desc: "התוצאה הנקייה מתחילה במה שלא רואים: תיאום מראש לפני הטיח, משקוף מיושר בלייזר, צירים נסתרים וטריקה שקטה.",
+    id: "entrance-special",
+    label: "כניסה ומיוחדים",
+    tag: "תפירה אישית לכל פתח",
+    title: "דלתות כניסה, בתי כנסת ופרויקטים מיוחדים",
+    desc: "דלתות כניסה מודרניות ופרובנס, חזיתות מורכבות ודלתות לבתי כנסת — עם משקוף סמוי, צירים נסתרים וטריקה שקטה.",
     specs: [
-      "משקוף סמוי בקו המדויק של הקיר",
-      "צירים נסתרים לנשיאת משקל גבוה",
-      "אפשרות לנעילה רב־בריחית או חכמה",
-      "אטימות מלאה לאבק, רעש ורוחות",
+      "דלתות כניסה מודרניות ופרובנס לפי מידה",
+      "משקוף סמוי וצירים נסתרים לנשיאת משקל גבוה",
+      "דלתות גדולות לבתי כנסת ופתחים מיוחדים",
+      "נעילה רב־בריחית או חכמה ואטימות מלאה",
     ],
-    category: "front-views",
+    category: "entrance-modern",
     imageUrl:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535074/WhatsApp_Image_2025-08-06_at_22.53.08_mnsirb.jpg",
-    icon: ConcealedHingeIcon,
+      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg",
+    icon: EntranceDoorIcon,
   },
 ];
 
@@ -152,19 +152,19 @@ export function MaterialsShowcase() {
     <section
       id="materials"
       ref={sectionRef}
-      className="obsidian-section relative scroll-mt-24 overflow-hidden py-12 text-white sm:py-16 lg:py-20"
+      className="obsidian-section relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-14 lg:py-16"
     >
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-30" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto mb-5 h-[3px] w-12 rounded-full bg-[color:var(--brand-cyan)]" />
-          <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-5xl lg:text-[3.3rem]">
-            <BlurText text="החומרים" />{" "}
-            <span className="text-brand-gradient">והגימורים שלנו.</span>
+          <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-4xl lg:text-[2.9rem]">
+            <BlurText text="דלתות, חומרים" />{" "}
+            <span className="text-brand-gradient">וגימורים.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300/80 sm:text-lg">
-            בחרו חומר כדי להכיר את האיכות שמאחורי המראה הנקי — מהחיפוי החיצוני ועד הצירים הנסתרים.
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300/80 sm:text-base">
+            בחרו תחום כדי להכיר את האיכות שמאחורי המראה הנקי — מאלומיניום, פורצלן וזכוכית ועד דלתות כניסה ובתי כנסת.
           </p>
         </div>
 
@@ -208,7 +208,7 @@ export function MaterialsShowcase() {
         {/* Split architectural stage */}
         <div
           ref={panelRef}
-          className="mt-6 grid items-center gap-6 rounded-[2rem] border border-white/10 bg-[color:var(--ink)]/70 p-5 backdrop-blur-xl sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-8"
+          className="mt-5 grid items-center gap-5 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/70 p-4 backdrop-blur-xl sm:mt-6 sm:gap-6 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-7"
         >
           {/* Text & specs (RTL right) — all 4 tabpanels rendered in SSR HTML for WAI-ARIA & crawlers */}
           <div className="lg:col-span-6">
@@ -319,7 +319,7 @@ export function MaterialsShowcase() {
                 </svg>
 
                 <div className="absolute top-6 left-7 rounded-md border border-sky-400/30 bg-[#060a12]/75 px-2.5 py-1 text-[11px] font-medium text-sky-200 backdrop-blur">
-                  קו־אפס מדויק
+                  קו אפס מדויק
                 </div>
                 <div className="absolute right-7 bottom-6 rounded-md border border-sky-400/30 bg-[#060a12]/75 px-2.5 py-1 text-[11px] font-medium text-sky-100 backdrop-blur">
                   {active.label}

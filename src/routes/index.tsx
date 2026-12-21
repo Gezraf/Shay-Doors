@@ -8,13 +8,11 @@ import { Hero } from "@/components/site/Hero";
 import { MaterialsShowcase } from "@/components/site/MaterialsShowcase";
 import { Nav } from "@/components/site/Nav";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
-import { Services } from "@/components/site/Services";
-import { Testimonials } from "@/components/site/Testimonials";
 
 const PAGE_URL = "https://shaydoors.co.il/";
 
 const TICKER_ITEMS = [
-  "דלתות קו־אפס",
+  "דלתות קו אפס",
   "חיפוי אלומיניום",
   "גרניט פורצלן",
   "זכוכית אדריכלית",
@@ -28,16 +26,16 @@ const TICKER_ITEMS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "שי דלתות יוקרה — דלתות קו־אפס בעיצוב אישי" },
+      { title: "שי דלתות יוקרה — דלתות קו אפס בעיצוב אישי" },
       {
         name: "description",
         content:
-          "שי דלתות יוקרה מתמחה בייצור והתקנה של דלתות קו־אפס, חיפויי חזית ודלתות כניסה מעוצבות. פותחים דלת לאיכות.",
+          "שי דלתות יוקרה מתמחה בייצור והתקנה של דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות. פותחים דלת לאיכות.",
       },
       { property: "og:title", content: "שי דלתות יוקרה — פותחים דלת לאיכות" },
       {
         property: "og:description",
-        content: "דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית בייצור והתקנה אישית.",
+        content: "דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית בייצור והתקנה אישית.",
       },
       { property: "og:url", content: PAGE_URL },
     ],
@@ -71,10 +69,8 @@ function Index() {
       <ScrollVelocity items={TICKER_ITEMS} />
       <FeaturedShowcase />
       <MaterialsShowcase />
-      <Services />
-      <ProcessTimeline />
       <About />
-      <Testimonials />
+      <ProcessTimeline />
       <FAQSection />
       <Footer />
     </main>

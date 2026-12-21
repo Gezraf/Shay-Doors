@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { animate, createTimeline, stagger } from "animejs";
-import { ArrowLeft, ChevronDown, Phone, RotateCcw } from "lucide-react";
+import { ArrowLeft, ChevronDown, RotateCcw } from "lucide-react";
 import { AmbientParticles } from "@/components/reactbits/AmbientParticles";
 import { BlurText } from "@/components/reactbits/BlurText";
 import { CountUp } from "@/components/reactbits/CountUp";
@@ -19,7 +19,7 @@ import { useMotionEnabled } from "@/hooks/use-motion";
 import { FlushDoorIcon } from "./DoorIcons";
 
 const SPECIALTIES = [
-  "דלתות קו־אפס",
+  "דלתות קו אפס",
   "חיפויי אלומיניום",
   "גרניט פורצלן",
   "זכוכית אדריכלית",
@@ -105,7 +105,7 @@ export function Hero() {
     <section
       id="top"
       ref={heroRef}
-      className="hero-shell relative isolate flex flex-col justify-center overflow-hidden pt-24 pb-8 text-white sm:pt-28 sm:pb-12 lg:min-h-[90dvh] lg:pt-28 lg:pb-10"
+      className="hero-shell relative isolate flex flex-col justify-center overflow-hidden pt-24 pb-8 text-white sm:pt-26 sm:pb-10 lg:min-h-[86dvh] lg:pt-26 lg:pb-8"
     >
       {/* Background atmospheric layers */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -151,7 +151,7 @@ export function Hero() {
               data-anim-reveal
               className="mx-auto mt-4 max-w-[34rem] text-[0.95rem] leading-7 text-slate-300/88 sm:mt-5 sm:text-lg sm:leading-8 lg:mx-0"
             >
-              מומחה בייצור והתקנה של דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית.
+              מומחה בייצור והתקנה של דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית.
               כל דלת היא יצירת אומנות המותאמת אישית לבית ולסגנון שלכם.
             </p>
 
@@ -224,7 +224,7 @@ export function Hero() {
                   <FlushDoorIcon className="h-4 w-4 text-sky-300" />
                   מבחר דגמים · לחצו להחלפה
                 </span>
-                <span className="text-sky-300/80">קו־אפס מדויק</span>
+                <span className="text-sky-300/80">קו אפס מדויק</span>
               </div>
 
               {/* 3D Door Frame */}
@@ -329,27 +329,6 @@ export function Hero() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom frosted contact strip */}
-        <div
-          data-hero-enter
-          data-anim-reveal
-          className="mt-7 sm:mt-9"
-        >
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-[color:var(--ink)]/55 px-5 py-3.5 text-center text-sm text-slate-300/80 backdrop-blur-md sm:flex-row sm:flex-wrap sm:gap-7">
-            <a
-              href="tel:+972525085086"
-              className="inline-flex items-center gap-2 font-semibold text-white transition hover:text-[color:var(--brand-soft)]"
-            >
-              <Phone className="h-4 w-4 text-[color:var(--brand-cyan)]" />
-              <span dir="ltr">052-508-5086</span>
-            </a>
-            <span className="hidden text-white/15 sm:inline">·</span>
-            <span>א׳–ה׳ 07:30–19:00 &nbsp;·&nbsp; ו׳ 07:30–12:00</span>
-            <span className="hidden text-white/15 sm:inline">·</span>
-            <span>מדידה והתקנה בכל הארץ</span>
           </div>
         </div>
       </div>

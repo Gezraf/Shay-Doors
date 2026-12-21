@@ -22,12 +22,12 @@ export const Route = createFileRoute("/gallery")({
       {
         name: "description",
         content:
-          "גלריית פרויקטים של שי דלתות יוקרה: דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ועבודות מיוחדות.",
+          "גלריית פרויקטים של שי דלתות יוקרה: דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ועבודות מיוחדות.",
       },
       { property: "og:title", content: "גלריית עבודות — שי דלתות יוקרה" },
       {
         property: "og:description",
-        content: "צפו ב־180 פרויקטים נבחרים של דלתות קו־אפס, חיפויי חזית ודלתות כניסה מעוצבות.",
+        content: "צפו ב־180 פרויקטים נבחרים של דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות.",
       },
       { property: "og:url", content: PAGE_URL },
     ],
@@ -44,7 +44,7 @@ const gallerySchema = {
       "@id": `${PAGE_URL}#page`,
       url: PAGE_URL,
       name: "גלריית עבודות — שי דלתות יוקרה",
-      description: `גלריה של ${GALLERY_IMAGES.length} פרויקטים אמיתיים של דלתות קו־אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ובתי כנסת.`,
+      description: `גלריה של ${GALLERY_IMAGES.length} פרויקטים אמיתיים של דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ובתי כנסת.`,
       inLanguage: "he-IL",
       isPartOf: { "@id": "https://shaydoors.co.il/#website" },
       about: { "@id": "https://shaydoors.co.il/#business" },
@@ -84,7 +84,7 @@ function GalleryPage() {
             <span className="text-brand-gradient-light">עבודות</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-            סננו לפי קטגוריה כדי לראות עבודות אמיתיות מהשטח — מדלתות קו־אפס ועד חיפויי חזית וכניסות מעוצבות. לחצו על כל תמונה להגדלה ושליחה ישירה בוואטסאפ.
+            סננו לפי קטגוריה כדי לראות עבודות אמיתיות מהשטח — מדלתות קו אפס ועד חיפויי חזית וכניסות מעוצבות. לחצו על כל תמונה להגדלה ושליחה ישירה בוואטסאפ.
           </p>
         </div>
       </div>

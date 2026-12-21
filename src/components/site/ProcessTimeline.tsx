@@ -15,7 +15,7 @@ const STEPS = [
   {
     num: "02",
     title: "מדידה מדויקת בשטח",
-    desc: "שי מגיע אישית למדידה עד המילימטר ותיאום קו־אפס.",
+    desc: "שי מגיע אישית למדידה עד המילימטר ותיאום קו אפס.",
     icon: Ruler,
   },
   {
@@ -35,7 +35,7 @@ const STEPS = [
 export function ProcessTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const inView = useInViewOnce(sectionRef, "0px 0px -70px 0px", 0.12);
+  const inView = useInViewOnce(sectionRef, "0px 0px -60px 0px", 0.12);
   const motionEnabled = useMotionEnabled();
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export function ProcessTimeline() {
     if (rail) {
       tl.add(rail, {
         scaleX: [0, 1],
-        duration: 900,
+        duration: 850,
         ease: "inOutQuad",
       });
     }
@@ -68,11 +68,11 @@ export function ProcessTimeline() {
       cards,
       {
         opacity: [0, 1],
-        translateY: [24, 0],
-        duration: 620,
-        delay: stagger(105),
+        translateY: [18, 0],
+        duration: 540,
+        delay: stagger(90),
       },
-      120,
+      100,
     );
 
     return () => {
@@ -84,28 +84,56 @@ export function ProcessTimeline() {
     <section
       id="process"
       ref={sectionRef}
-      className="ink-section relative scroll-mt-24 overflow-hidden py-12 text-white sm:py-16 lg:py-20"
+      className="ink-section relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-14 lg:py-16"
     >
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-5 h-[3px] w-12 rounded-full bg-[color:var(--brand-cyan)]" />
-          <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-5xl lg:text-[3.3rem]">
+          <div className="mx-auto mb-3.5 h-[3px] w-12 rounded-full bg-[color:var(--brand-cyan)]" />
+          <h2 className="font-display text-3xl leading-[1.08] font-bold sm:text-4xl lg:text-[2.9rem]">
             <BlurText text="איך זה עובד" />{" "}
             <span className="text-brand-gradient">בארבעה שלבים.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300/80 sm:text-lg">
-            תהליך ברור, מסודר ושקוף — מהשיחה הראשונה ועד הרגע שהדלת נסגרת בשקט מוחלט.
-          </p>
         </div>
 
-        {/* Connected horizontal timeline (desktop) / compact rows (mobile) */}
-        <div className="relative mt-9 sm:mt-12">
-          {/* Animated connecting rail on desktop */}
+        {/* Mobile: single compact divided card */}
+        <div className="mt-7 divide-y divide-white/10 rounded-2xl border border-white/10 bg-[color:var(--obsidian)]/65 backdrop-blur-md md:hidden">
+          {STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.num}
+                data-step-card
+                data-anim-reveal
+                className="flex items-center gap-3.5 px-4 py-3.5"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/30 bg-sky-500/15 text-[color:var(--brand-cyan)]">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-[0.98rem] font-bold text-white">
+                      {step.title}
+                    </h3>
+                    <span className="font-display text-xs font-semibold tabular-nums text-sky-300/60">
+                      {step.num}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs leading-5 text-slate-300/80">
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop & Tablet: connected 4-step horizontal timeline */}
+        <div className="relative mt-9 hidden md:block">
           <div
             aria-hidden
-            className="pointer-events-none absolute top-[2.6rem] right-10 left-10 hidden h-[2px] bg-white/10 lg:block"
+            className="pointer-events-none absolute top-[2.5rem] right-10 left-10 hidden h-[2px] bg-white/10 lg:block"
           >
             <div
               ref={railRef}
@@ -114,7 +142,7 @@ export function ProcessTimeline() {
             />
           </div>
 
-          <div className="grid gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => {
               const Icon = step.icon;
               return (
@@ -123,30 +151,26 @@ export function ProcessTimeline() {
                   variant="dark"
                   data-step-card
                   data-anim-reveal
-                  className="group relative rounded-2xl p-4 sm:rounded-3xl sm:p-6"
+                  className="group relative rounded-2xl p-5"
                 >
                   <span
                     aria-hidden
-                    className="pointer-events-none font-display text-4xl leading-none font-black text-sky-400/10 tabular-nums transition-colors group-hover:text-sky-400/20 sm:text-5xl"
-                    style={{ position: "absolute", top: "0.9rem", left: "1.1rem" }}
+                    className="pointer-events-none font-display text-4xl leading-none font-black text-sky-400/10 tabular-nums transition-colors group-hover:text-sky-400/20"
+                    style={{ position: "absolute", top: "0.9rem", left: "1rem" }}
                   >
                     {step.num}
                   </span>
 
-                  <div className="flex items-start gap-4 sm:block">
-                    <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-sky-400/30 bg-sky-500/15 text-[color:var(--brand-cyan)] shadow-[0_0_24px_-8px_rgba(56,189,248,0.6)] sm:h-12 sm:w-12">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                  <span className="relative z-10 grid h-11 w-11 place-items-center rounded-xl border border-sky-400/30 bg-sky-500/15 text-[color:var(--brand-cyan)]">
+                    <Icon className="h-5 w-5" />
+                  </span>
 
-                    <div className="min-w-0">
-                      <h3 className="font-display text-lg font-bold text-white sm:mt-5 sm:text-xl">
-                        {step.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-6 text-slate-300/80 sm:mt-2.5 sm:leading-7">
-                        {step.desc}
-                      </p>
-                    </div>
-                  </div>
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-300/80">
+                    {step.desc}
+                  </p>
                 </SpotlightCard>
               );
             })}

@@ -53,7 +53,7 @@ export const HERO_SHOWCASE_DOORS: {
 }[] = [
   {
     id: "aluminum",
-    title: "אלומיניום קו־אפס",
+    title: "אלומיניום קו אפס",
     spec: "פרופיל סמוי · עמידות מלאה לחוץ",
     category: "line-zero-aluminum",
     url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
@@ -82,9 +82,9 @@ export const HERO_SHOWCASE_DOORS: {
 ];
 
 export const CATEGORY_LABELS: Record<GalleryCategory, string> = {
-  "line-zero-aluminum": "קו־אפס · אלומיניום",
-  "line-zero-porcelain": "קו־אפס · פורצלן",
-  "line-zero-glass": "קו־אפס · זכוכית",
+  "line-zero-aluminum": "קו אפס · אלומיניום",
+  "line-zero-porcelain": "קו אפס · פורצלן",
+  "line-zero-glass": "קו אפס · זכוכית",
   "entrance-modern": "כניסה · מודרני",
   "entrance-provence": "כניסה · פרובנס",
   synagogue: "בתי כנסת",
@@ -95,7 +95,7 @@ export const CATEGORY_LABELS: Record<GalleryCategory, string> = {
 export const CATEGORY_META: CategoryMeta[] = [
   {
     key: "line-zero-aluminum",
-    label: "קו־אפס · אלומיניום",
+    label: "קו אפס · אלומיניום",
     shortLabel: "אלומיניום",
     tagline: "קווים נקיים ועמידות מלאה לחוץ",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
@@ -104,7 +104,7 @@ export const CATEGORY_META: CategoryMeta[] = [
   },
   {
     key: "line-zero-porcelain",
-    label: "קו־אפס · פורצלן",
+    label: "קו אפס · פורצלן",
     shortLabel: "פורצלן",
     tagline: "דלת אחידה שנבלעת בקיר הפורצלן",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534261/WhatsApp_Image_2025-08-06_at_21.49.39_gicemt.jpg",
@@ -113,7 +113,7 @@ export const CATEGORY_META: CategoryMeta[] = [
   },
   {
     key: "line-zero-glass",
-    label: "קו־אפס · זכוכית",
+    label: "קו אפס · זכוכית",
     shortLabel: "זכוכית",
     tagline: "זכוכית מחוסמת בעומק וברק מדויק",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg",

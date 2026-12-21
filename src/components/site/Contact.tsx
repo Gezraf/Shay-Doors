@@ -4,11 +4,20 @@ import { ArrowLeft, Check, Clock, Copy, Mail, Phone } from "lucide-react";
 import { BlurText } from "@/components/reactbits/BlurText";
 import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { useMotionEnabled } from "@/hooks/use-motion";
-import { SectionEyebrow } from "./Services";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
+function SectionEyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.06em] text-[color:var(--brand)]">
+      <span className="h-px w-8 bg-[color:var(--brand)]" />
+      {children}
+      <span className="h-px w-8 bg-[color:var(--brand)]" />
+    </div>
+  );
+}
+
 const PROJECT_TYPES = [
-  "דלת קו־אפס",
+  "דלת קו אפס",
   "חיפוי חזית",
   "דלת כניסה",
   "בית כנסת",
