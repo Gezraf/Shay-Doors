@@ -5,7 +5,8 @@ import { Gallery } from "@/components/site/Gallery";
 import { Nav } from "@/components/site/Nav";
 import { Words, order } from "@/components/site/Reveal";
 import { DOOR_PAGES } from "@/data/doorPages";
-import { CATEGORY_META, GALLERY_IMAGES, type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
+import { CATEGORY_META, type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
+import { GALLERY_IMAGES } from "@/data/galleryImages";
 import { SITE_URL, breadcrumbs, faqSchema, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/doors/$slug")({

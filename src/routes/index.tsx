@@ -9,7 +9,7 @@ import { Hero } from "@/components/site/Hero";
 import { MaterialsShowcase } from "@/components/site/MaterialsShowcase";
 import { Nav } from "@/components/site/Nav";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
-import { HERO_SHOWCASE_DOORS } from "@/data/gallery";
+import { HERO_SHOWCASE_DOORS, cloudinaryUrl } from "@/data/gallery";
 import { faqSchema, jsonLd, pageHead } from "@/lib/seo";
 
 const TICKER = [
@@ -25,14 +25,30 @@ const TICKER = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead({
+  head: () => {
+    const heroUrl = HERO_SHOWCASE_DOORS[0].url;
+    const base = pageHead({
       path: "/",
       title: "דלתות קו אפס ודלתות כניסה מעוצבות | שי דלתות יוקרה",
       description:
         "דלתות קו אפס, דלתות כניסה מעוצבות וחיפויי חזית מאלומיניום, פורצלן וזכוכית. מדידה, ייצור והתקנה אישית בכל הארץ, מעל 20 שנות ניסיון. קבלו הצעת מחיר.",
-      image: HERO_SHOWCASE_DOORS[0].url,
-    }),
+      image: heroUrl,
+    });
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        {
+          rel: "preload",
+          as: "image",
+          href: cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1000,h_1200,c_fill"),
+          imageSrcSet: `${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_640,h_768,c_fill")} 640w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1000,h_1200,c_fill")} 1000w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1400,h_1680,c_fill")} 1400w`,
+          imageSizes: "(min-width: 1024px) 50vw, 100vw",
+          fetchPriority: "high",
+        },
+      ],
+    };
+  },
   component: Index,
 });
 

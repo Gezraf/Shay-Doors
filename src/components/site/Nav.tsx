@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { animate, stagger } from "animejs";
 import { Menu, Phone, X } from "lucide-react";
 import { Magnet } from "@/components/reactbits/Magnet";
 import { useMotionEnabled } from "@/hooks/use-motion";
@@ -23,7 +22,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const motionEnabled = useMotionEnabled();
 
@@ -47,22 +45,6 @@ export function Nav() {
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    if (!open || !motionEnabled || !mobileMenuRef.current) return;
-    const items = mobileMenuRef.current.querySelectorAll<HTMLElement>("[data-nav-item]");
-    if (!items.length) return;
-    const anim = animate(items, {
-      opacity: [0, 1],
-      translateY: [10, 0],
-      duration: 320,
-      delay: stagger(40),
-      ease: "outCubic",
-    });
-    return () => {
-      anim.pause();
-    };
-  }, [open, motionEnabled]);
 
   const onHero = location.pathname === "/" && !scrolled;
 
@@ -219,10 +201,7 @@ export function Nav() {
         </div>
 
         {open && (
-          <div
-            ref={mobileMenuRef}
-            className="border-t border-[color:var(--border)] bg-white/98 backdrop-blur-xl lg:hidden"
-          >
+          <div className="border-t border-[color:var(--border)] bg-white/98 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden">
             <div className="px-5 py-4">
               <div className="space-y-1 rounded-3xl bg-[color:var(--surface)] p-3">
                 {NAV_LINKS.map((item) =>

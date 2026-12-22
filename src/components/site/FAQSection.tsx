@@ -1,5 +1,6 @@
+import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
-
+import { useMotionEnabled } from "@/hooks/use-motion";
 import { Words, order } from "./Reveal";
 
 type FAQ = { q: string; a: string };
@@ -35,28 +36,70 @@ export const FAQS: FAQ[] = [
   },
 ];
 
-/** Native disclosure: works without JS and keeps every answer in the served HTML */
+/** Smooth CSS-grid push accordion; keeps every answer in the served SSR HTML */
 export function FAQList({ items }: { items: FAQ[] }) {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const uid = useId();
+  const motionEnabled = useMotionEnabled();
+
   return (
     <div className="mt-4">
-      {items.map((item, i) => (
-        <details
-          key={item.q}
-          name="faq"
-          data-reveal="up"
-          style={order(i)}
-          className="group border-b border-slate-300"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 hover:text-[color:var(--brand)] [&::-webkit-details-marker]:hidden">
-            <h3 className="font-display text-lg font-medium">{item.q}</h3>
-            <ChevronDown
-              aria-hidden
-              className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <p className="max-w-[65ch] pb-6 leading-8 text-slate-600">{item.a}</p>
-        </details>
-      ))}
+      {items.map((item, i) => {
+        const isOpen = openIdx === i;
+        const btnId = `faq-btn-${uid}-${i}`;
+        const panelId = `faq-panel-${uid}-${i}`;
+
+        return (
+          <div
+            key={item.q}
+            data-reveal="up"
+            style={order(i)}
+            className="border-b border-slate-300"
+          >
+            <h3>
+              <button
+                id={btnId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenIdx(isOpen ? null : i)}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-right font-display text-lg font-medium text-[color:var(--ink)] transition-colors hover:text-[color:var(--brand)]"
+              >
+                <span>{item.q}</span>
+                <ChevronDown
+                  aria-hidden
+                  className={`h-5 w-5 shrink-0 text-slate-500 ${
+                    motionEnabled ? "transition-transform duration-300 ease-out" : ""
+                  } ${isOpen ? "rotate-180 text-[color:var(--brand)]" : ""}`}
+                />
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              aria-hidden={!isOpen}
+              className={`grid ${
+                motionEnabled
+                  ? "transition-[grid-template-rows] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : ""
+              } ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+            >
+              <div className="overflow-hidden">
+                <p
+                  className={`max-w-[65ch] pb-6 leading-8 text-slate-600 ${
+                    motionEnabled
+                      ? "transition-[opacity,transform] duration-300 ease-out"
+                      : ""
+                  } ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
+                >
+                  {item.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

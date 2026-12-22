@@ -5,11 +5,11 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import {
   CATEGORY_LABELS,
   CATEGORY_META,
-  GALLERY_IMAGES,
   type GalleryItem,
   type GalleryCategory,
   cloudinaryUrl,
 } from "@/data/gallery";
+import { GALLERY_IMAGES } from "@/data/galleryImages";
 import { DOOR_PAGES } from "@/data/doorPages";
 import { useMotionEnabled } from "@/hooks/use-motion";
 import { WhatsAppIcon } from "./WhatsAppIcon";

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { TiltedCard } from "@/components/reactbits/TiltedCard";
 import { DOOR_PAGES } from "@/data/doorPages";
-import { CATEGORY_META, GALLERY_IMAGES, type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
+import { CATEGORY_META, TOTAL_GALLERY_COUNT, type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
 import { Words, order } from "./Reveal";
 
 /** Cells that break the even grid. Eight tiles fill 4x3 on desktop and 2x5 on phones. */
@@ -24,7 +24,7 @@ export function FeaturedShowcase() {
             to="/gallery"
             className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-medium text-[color:var(--brand)]"
           >
-            לכל {GALLERY_IMAGES.length} התמונות
+            לכל {TOTAL_GALLERY_COUNT} התמונות
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           </Link>
         </div>

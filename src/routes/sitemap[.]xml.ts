@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DOOR_PAGES } from "@/data/doorPages";
-import { CATEGORY_META, GALLERY_IMAGES, cloudinaryUrl } from "@/data/gallery";
+import { CATEGORY_META, cloudinaryUrl } from "@/data/gallery";
+import { GALLERY_IMAGES } from "@/data/galleryImages";
 import { SITE_URL } from "@/lib/seo";
 
 const LAST_MODIFIED = "2026-12-22";

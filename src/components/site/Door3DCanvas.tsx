@@ -143,7 +143,12 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
     scene.environment = envRT.texture;
     room.dispose();
     pmrem.dispose();
-    const outdoorEnvRT = createOutdoorEnvMap(renderer);
+    // Created lazily only when a glass finish is selected (faster initial 3D startup)
+    let outdoorEnvRT: THREE.WebGLRenderTarget | null = null;
+    const getOutdoorEnv = () => {
+      if (!outdoorEnvRT) outdoorEnvRT = createOutdoorEnvMap(renderer);
+      return outdoorEnvRT.texture;
+    };
 
     const mats = createDoorMaterials();
     const facade = createFacade(scene, mats.wallPortal, lite);
@@ -179,7 +184,8 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
     const getFinish = (id: DoorFinishId): Finish => {
       const cached = finishes.get(id);
       if (cached) return cached;
-      const made = createFinishMaterials(id, outdoorEnvRT.texture);
+      const isGlassFinish = id === "smoked" || id === "milk" || id === "mirror";
+      const made = createFinishMaterials(id, isGlassFinish ? getOutdoorEnv() : undefined);
       const meshes = cladding[made.kind].map(({ mesh, role }) => {
         const copy = mesh.clone();
         copy.material =
@@ -473,7 +479,7 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       facade.dispose();
       mats.dispose();
       envRT.dispose();
-      outdoorEnvRT.dispose();
+      outdoorEnvRT?.dispose();
       renderer.dispose();
       canvas.remove();
     };

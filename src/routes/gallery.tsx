@@ -3,7 +3,8 @@ import { Footer } from "@/components/site/Footer";
 import { Gallery } from "@/components/site/Gallery";
 import { Nav } from "@/components/site/Nav";
 import { Words } from "@/components/site/Reveal";
-import { CATEGORY_META, GALLERY_IMAGES, VALID_CATEGORIES } from "@/data/gallery";
+import { CATEGORY_META, VALID_CATEGORIES } from "@/data/gallery";
+import { GALLERY_IMAGES } from "@/data/galleryImages";
 import { SITE_URL, breadcrumbs, jsonLd, pageHead } from "@/lib/seo";
 
 const DESCRIPTION = `${GALLERY_IMAGES.length} תמונות של דלתות קו אפס, דלתות כניסה מודרניות ופרובנס, דלתות לבתי כנסת וחיפויי חזית שהתקנו בכל הארץ.`;

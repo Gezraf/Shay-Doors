@@ -8,25 +8,37 @@ type ScrollVelocityProps = {
 };
 
 /**
- * React Bits–inspired kinetic ticker that gently accelerates with scroll velocity.
- * Uses an LTR track internally so horizontal translateX math stays rock-solid in RTL pages.
+ * Kinetic marquee that gently accelerates with scroll velocity.
+ * Caches scrollWidth via ResizeObserver (zero forced reflow per frame) and pauses when off-screen.
  */
 export function ScrollVelocity({
   items,
   className = "",
   baseSpeed = 0.55,
 }: ScrollVelocityProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const motionEnabled = useMotionEnabled();
 
   useEffect(() => {
+    const container = containerRef.current;
     const track = trackRef.current;
-    if (!track || !motionEnabled) return;
+    if (!container || !track || !motionEnabled) return;
 
     let raf = 0;
     let offset = 0;
+    let halfWidth = track.scrollWidth / 2;
     let lastScrollY = window.scrollY;
     let velocity = 0;
+    let inView = true;
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            halfWidth = track.scrollWidth / 2;
+          })
+        : null;
+    ro?.observe(track);
 
     const onScroll = () => {
       const y = window.scrollY;
@@ -36,7 +48,10 @@ export function ScrollVelocity({
     };
 
     const tick = () => {
-      const halfWidth = track.scrollWidth / 2;
+      if (!inView) {
+        raf = 0;
+        return;
+      }
       if (halfWidth > 0) {
         offset += baseSpeed + Math.abs(velocity);
         velocity *= 0.92;
@@ -46,12 +61,41 @@ export function ScrollVelocity({
       raf = requestAnimationFrame(tick);
     };
 
+    const start = () => {
+      if (!raf && inView) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+              if (inView) {
+                lastScrollY = window.scrollY;
+                start();
+              } else {
+                stop();
+              }
+            },
+            { rootMargin: "100px 0px" },
+          )
+        : null;
+    io?.observe(container);
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    raf = requestAnimationFrame(tick);
+    start();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      io?.disconnect();
+      stop();
     };
   }, [baseSpeed, motionEnabled]);
 
@@ -59,6 +103,7 @@ export function ScrollVelocity({
 
   return (
     <div
+      ref={containerRef}
       aria-hidden
       dir="ltr"
       className={`relative overflow-hidden border-y border-white/10 bg-[color:var(--ink)] py-3 select-none sm:py-4 ${className}`}
@@ -73,10 +118,7 @@ export function ScrollVelocity({
             className="inline-flex shrink-0 items-center gap-6 px-4 font-display text-sm font-semibold tracking-wide text-slate-300 sm:gap-10 sm:px-6 sm:text-base"
           >
             <span>{label}</span>
-            <span
-              aria-hidden
-              className="h-3.5 w-px rotate-12 bg-white/30"
-            />
+            <span aria-hidden className="h-3.5 w-px rotate-12 bg-white/30" />
           </span>
         ))}
       </div>

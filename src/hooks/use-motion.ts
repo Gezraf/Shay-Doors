@@ -94,14 +94,21 @@ export function useReveal(): void {
       },
       { rootMargin: "0px 0px -10% 0px" },
     );
-    const scan = () =>
+    let rafId = 0;
+    const scan = () => {
+      rafId = 0;
       document
         .querySelectorAll("[data-reveal]:not([data-in])")
         .forEach((el) => io.observe(el));
+    };
+    const scheduleScan = () => {
+      if (!rafId) rafId = requestAnimationFrame(scan);
+    };
     scan();
-    const added = new MutationObserver(scan);
+    const added = new MutationObserver(scheduleScan);
     added.observe(document.body, { childList: true, subtree: true });
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       added.disconnect();
     };

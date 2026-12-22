@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { animate } from "animejs";
 import { useMotionEnabled } from "@/hooks/use-motion";
 
 type RotatingTextProps = {
@@ -9,8 +8,8 @@ type RotatingTextProps = {
 };
 
 /**
- * React Bits–inspired RotatingText adapted for Hebrew RTL.
- * Cycles smoothly through short specialty phrases inside an overflow-hidden inline slot.
+ * Pure-CSS RotatingText adapted for Hebrew RTL.
+ * Zero animation-library overhead; automatically pauses when off-screen or tab is hidden.
  */
 export function RotatingText({
   texts,
@@ -18,39 +17,45 @@ export function RotatingText({
   className = "",
 }: RotatingTextProps) {
   const [index, setIndex] = useState(0);
-  const wordRef = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(true);
+  const containerRef = useRef<HTMLSpanElement>(null);
   const motionEnabled = useMotionEnabled();
 
   useEffect(() => {
-    if (!motionEnabled || texts.length <= 1) {
-      setIndex(0);
-      return;
-    }
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setVisible(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!motionEnabled || !visible || texts.length <= 1) return;
 
     const id = window.setInterval(() => {
+      if (document.hidden) return;
       setIndex((curr) => (curr + 1) % texts.length);
     }, intervalMs);
 
     return () => window.clearInterval(id);
-  }, [intervalMs, motionEnabled, texts.length]);
-
-  useEffect(() => {
-    const el = wordRef.current;
-    if (!el || !motionEnabled) return;
-    const anim = animate(el, {
-      opacity: [0, 1],
-      translateY: [14, 0],
-      duration: 420,
-      ease: "outExpo",
-    });
-    return () => {
-      anim.pause();
-    };
-  }, [index, motionEnabled]);
+  }, [intervalMs, motionEnabled, texts.length, visible]);
 
   return (
-    <span className={`inline-flex overflow-hidden align-bottom ${className}`}>
-      <span ref={wordRef} className="inline-block whitespace-nowrap will-change-transform">
+    <span
+      ref={containerRef}
+      className={`inline-flex overflow-hidden align-bottom ${className}`}
+    >
+      <span
+        key={index}
+        className={`inline-block whitespace-nowrap ${
+          motionEnabled ? "rotate-word-in" : ""
+        }`}
+      >
         {texts[index]}
       </span>
     </span>

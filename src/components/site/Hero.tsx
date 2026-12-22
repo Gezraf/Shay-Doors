@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ChevronDown, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import { CountUp } from "@/components/reactbits/CountUp";
 import { Magnet } from "@/components/reactbits/Magnet";
 import { RotatingText } from "@/components/reactbits/RotatingText";
@@ -51,15 +51,25 @@ export function Hero() {
   const [selected, setSelected] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
   const [cycle, setCycle] = useState(0);
+  const [preloadReady, setPreloadReady] = useState(false);
   const swapTimer = useRef(0);
   const motionEnabled = useMotionEnabled();
 
   const activeDoor = HERO_SHOWCASE_DOORS[activeIdx];
 
-  useEffect(() => () => window.clearTimeout(swapTimer.current), []);
+  // Fallback timer so inactive hero photos preload smoothly right after first paint
+  // even if the cached LCP image fired onLoad before React hydrated.
+  useEffect(() => {
+    const id = window.setTimeout(() => setPreloadReady(true), 450);
+    return () => {
+      window.clearTimeout(id);
+      window.clearTimeout(swapTimer.current);
+    };
+  }, []);
 
   // Close the door leaf, swap the photo behind it, swing smoothly open again
   const choose = (idx: number) => {
+    if (!preloadReady) setPreloadReady(true);
     if (idx === selected) return;
     setSelected(idx);
     window.clearTimeout(swapTimer.current);
@@ -83,227 +93,184 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="hero-backdrop relative isolate flex flex-col justify-center overflow-hidden pt-24 pb-10 text-white sm:pt-28 sm:pb-12 lg:min-h-[min(92svh,860px)] lg:pt-28 lg:pb-12"
+      className="relative grid bg-[color:var(--obsidian)] text-white lg:min-h-[min(100svh,880px)] lg:grid-cols-2"
     >
-      {/* Subtle darkened architectural backdrop (reuses hero asset, zero neon/grid) */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <img
-          src={cloudinaryUrl(HERO_SHOWCASE_DOORS[0].url, "f_auto,q_auto:eco,w_900")}
-          alt=""
-          aria-hidden
-          loading="eager"
-          decoding="async"
-          fetchPriority="low"
-          className="h-full w-full scale-105 object-cover object-center opacity-[0.18] saturate-50 blur-[1px]"
-        />
-        <div className="hero-backdrop-overlay absolute inset-0" />
+      {/* RIGHT COLUMN: Rich editorial copy, balanced CTAs & 3-cell graphite trust strip */}
+      <div className="hero-backdrop relative order-2 flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-14 lg:order-1 lg:pt-28 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-14">
+        <p
+          data-reveal="up"
+          style={order(0)}
+          className="mb-3 h-7 text-sm font-medium text-[color:var(--brand-soft)] sm:mb-4 sm:text-base"
+        >
+          <RotatingText texts={SPECIALTIES} />
+        </p>
+
+        <h1 className="font-display text-[2.45rem] leading-[1.03] font-semibold sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem]">
+          <Words text="דלתות קו אפס שנעלמות בתוך הקיר" />
+        </h1>
+
+        <p
+          data-reveal="up"
+          style={order(4)}
+          className="mt-5 max-w-[33rem] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8"
+        >
+          שי מודד, מייצר ומתקין בעצמו דלתות כניסה וחיפויי חזית מאלומיניום, גרניט פורצלן
+          וזכוכית. כל דלת נבנית במידה מדויקת לפתח שלכם, בכל הארץ.
+        </p>
+
+        <div
+          data-reveal="up"
+          style={order(5)}
+          className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4"
+        >
+          <Magnet strength={5} className="w-full sm:w-auto">
+            <Link
+              to="/contact"
+              className="press btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md px-7 text-base font-semibold sm:min-h-13 sm:w-auto sm:px-8"
+            >
+              לקבלת הצעת מחיר
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </Magnet>
+
+          <a
+            href="#studio-3d"
+            className="press group inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/20 bg-white/[0.04] px-7 text-base font-medium text-white transition hover:border-white/40 hover:bg-white/[0.09] sm:min-h-13"
+          >
+            הרכיבו דלת בהדמיה
+            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+          </a>
+        </div>
+
+        {/* Structured 3-cell graphite trust strip */}
+        <dl
+          data-reveal="up"
+          style={order(6)}
+          className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-lg border border-white/10 bg-[color:var(--ink)]/75 py-3.5 sm:mt-10 sm:py-4"
+        >
+          <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:items-start sm:px-4">
+            <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
+              שנות ניסיון
+            </dt>
+            <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap tabular-nums text-white sm:text-2xl">
+              מעל <CountUp target={20} />
+            </dd>
+          </div>
+          <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:items-start sm:px-4">
+            <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
+              פרויקטים בארץ
+            </dt>
+            <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap tabular-nums text-white sm:text-2xl">
+              מעל <CountUp target={5000} comma duration={1600} />
+            </dd>
+          </div>
+          <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:items-start sm:px-4">
+            <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
+              מדידה והתקנה
+            </dt>
+            <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap text-white sm:text-2xl">
+              אישי
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Copy & Trust Column */}
-          <div className="text-center lg:col-span-7 lg:text-right">
-            <p
-              data-reveal="up"
-              style={order(0)}
-              className="mb-3 h-7 text-sm font-medium text-[color:var(--brand-soft)] sm:mb-4 sm:text-base"
-            >
-              <RotatingText texts={SPECIALTIES} />
-            </p>
+      {/* LEFT COLUMN: Large full-bleed architectural door photo with smooth swing transition */}
+      <div className="relative order-1 h-[46svh] min-h-[310px] overflow-hidden bg-black [perspective:1800px] lg:order-2 lg:h-auto">
+        {HERO_SHOWCASE_DOORS.map((door, idx) => {
+          const shouldMountSrc = idx === 0 || preloadReady || idx === selected || idx === activeIdx;
+          return (
+            <img
+              key={door.id}
+              src={
+                shouldMountSrc
+                  ? cloudinaryUrl(door.url, "f_auto,q_auto,w_1000,h_1200,c_fill")
+                  : undefined
+              }
+              srcSet={
+                shouldMountSrc
+                  ? `${cloudinaryUrl(door.url, "f_auto,q_auto,w_640,h_768,c_fill")} 640w, ${cloudinaryUrl(door.url, "f_auto,q_auto,w_1000,h_1200,c_fill")} 1000w, ${cloudinaryUrl(door.url, "f_auto,q_auto,w_1400,h_1680,c_fill")} 1400w`
+                  : undefined
+              }
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              alt={door.alt}
+              aria-hidden={idx !== activeIdx}
+              loading="eager"
+              decoding={idx === 0 ? "sync" : "async"}
+              fetchPriority={idx === 0 ? "high" : "low"}
+              onLoad={idx === 0 ? () => setPreloadReady(true) : undefined}
+              className={`absolute inset-0 h-full w-full object-cover ${
+                idx === activeIdx ? "hero-photo" : "opacity-0"
+              }`}
+            />
+          );
+        })}
 
-            <h1 className="font-display text-[2.45rem] leading-[1.03] font-semibold sm:text-5xl lg:text-[3.75rem] xl:text-[4.45rem]">
-              <Words text="דלתות קו אפס שנעלמות בתוך הקיר" />
-            </h1>
+        {/* Realistic swinging door leaf (rotates cleanly past right jamb to -118deg) */}
+        <div
+          key={cycle}
+          aria-hidden
+          className={`hero-leaf pointer-events-none absolute inset-0 z-[2] shadow-[inset_0_0_120px_rgb(0_0_0/0.45)] ${
+            cycle ? "hero-leaf-cycle" : ""
+          }`}
+          style={{ background: LEAF[leafId] }}
+        >
+          {isGlass ? (
+            <>
+              <span className="absolute top-[67.2%] left-[8%] h-3 w-20 rounded-[2px] bg-[#12161c] shadow-[4px_6px_12px_rgb(0_0_0/0.45)]" />
+              <span className="absolute top-[69.8%] left-[8%] h-5 w-3 rounded-[2px] bg-[#12161c] shadow-[2px_4px_8px_rgb(0_0_0/0.35)]" />
+            </>
+          ) : isModern ? (
+            <span className="absolute top-[22%] left-[12%] h-[50%] w-2.5 rounded-sm bg-gradient-to-b from-[#e5e9ee] via-[#b8c0ca] to-[#dce1e8] shadow-[10px_8px_16px_rgb(0_0_0/0.55)]" />
+          ) : (
+            <span className="absolute top-[22%] left-[9%] h-[52%] w-2.5 rounded-sm bg-[#101215] shadow-[10px_8px_14px_rgb(0_0_0/0.45)]" />
+          )}
+        </div>
 
-            <p
-              data-reveal="up"
-              style={order(4)}
-              className="mx-auto mt-5 max-w-[33rem] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 lg:mx-0"
-            >
-              שי מודד, מייצר ומתקין בעצמו דלתות כניסה וחיפויי חזית מאלומיניום, גרניט פורצלן
-              וזכוכית. כל דלת נבנית במידה מדויקת לפתח שלכם, בכל הארץ.
-            </p>
-
-            <div
-              data-reveal="up"
-              style={order(5)}
-              className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:justify-start"
-            >
-              <Magnet strength={5} className="w-full sm:w-auto">
-                <Link
-                  to="/contact"
-                  className="press btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md px-7 text-base font-semibold sm:min-h-13 sm:w-auto sm:px-8"
-                >
-                  לקבלת הצעת מחיר
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-              </Magnet>
-
-              <a
-                href="#studio-3d"
-                className="press group inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/20 bg-white/[0.04] px-7 text-base font-medium text-white transition hover:border-white/40 hover:bg-white/[0.09] sm:min-h-13"
+        {/* Bottom sleek dark bar with door switcher tabs, category link & replay */}
+        <div className="absolute inset-x-0 bottom-0 z-[4] flex items-center justify-between gap-3 bg-[color:var(--obsidian)]/85 px-5 backdrop-blur-md sm:pr-8 sm:pl-20 lg:pr-10 lg:pl-24">
+          <div role="group" aria-label="בחירת דלת לתצוגה" className="flex gap-5 sm:gap-7">
+            {HERO_SHOWCASE_DOORS.map((door, idx) => (
+              <button
+                key={door.id}
+                type="button"
+                aria-pressed={idx === selected}
+                onClick={() => choose(idx)}
+                className={`min-h-12 border-t-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                  idx === selected
+                    ? "border-white text-white"
+                    : "border-transparent text-slate-300 hover:text-white"
+                }`}
               >
-                הרכיבו דלת בהדמיה
-                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
-              </a>
-            </div>
-
-            {/* Structured 3-cell architectural trust strip (graphite-ink, matches #studio-3d) */}
-            <dl
-              data-reveal="up"
-              style={order(6)}
-              className="mx-auto mt-8 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-lg border border-white/10 bg-[color:var(--ink)]/75 py-3.5 backdrop-blur-sm sm:mt-10 sm:py-4 lg:mx-0"
-            >
-              <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:px-4 lg:items-start">
-                <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
-                  שנות ניסיון
-                </dt>
-                <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap tabular-nums text-white sm:text-2xl">
-                  מעל <CountUp target={20} />
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:px-4 lg:items-start">
-                <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
-                  פרויקטים בארץ
-                </dt>
-                <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap tabular-nums text-white sm:text-2xl">
-                  מעל <CountUp target={5000} comma duration={1600} />
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:px-4 lg:items-start">
-                <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
-                  מדידה והתקנה
-                </dt>
-                <dd className="font-display text-[1.05rem] font-medium whitespace-nowrap text-white sm:text-2xl">
-                  אישי
-                </dd>
-              </div>
-            </dl>
+                {door.title}
+              </button>
+            ))}
           </div>
 
-          {/* Sculpted Architectural Framed Door Showcase */}
-          <div
-            data-reveal="up"
-            style={order(3)}
-            className="mx-auto w-full max-w-[20.5rem] sm:max-w-[23.5rem] lg:col-span-5 lg:mr-auto lg:ml-0 lg:max-w-[24.5rem]"
-          >
-            <div className="rounded-xl border border-white/12 bg-[color:var(--ink)] p-2 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.85)]">
-              <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-lg bg-black [perspective:1800px] sm:aspect-[4/5]">
-                {HERO_SHOWCASE_DOORS.map((door, idx) => (
-                  <img
-                    key={door.id}
-                    src={cloudinaryUrl(door.url, "f_auto,q_auto,w_960,h_1200,c_fill")}
-                    srcSet={`${cloudinaryUrl(door.url, "f_auto,q_auto,w_640,h_800,c_fill")} 640w, ${cloudinaryUrl(door.url, "f_auto,q_auto,w_960,h_1200,c_fill")} 960w`}
-                    sizes="(min-width: 1024px) 392px, (min-width: 640px) 376px, 328px"
-                    alt={door.alt}
-                    aria-hidden={idx !== activeIdx}
-                    loading="eager"
-                    decoding={idx === 0 ? "sync" : "async"}
-                    fetchPriority={idx === 0 ? "high" : "low"}
-                    className={`absolute inset-0 h-full w-full object-cover ${
-                      idx === activeIdx ? "hero-photo" : "opacity-0"
-                    }`}
-                  />
-                ))}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/doors/$slug"
+              params={{ slug: activeDoor.category }}
+              className="group hidden items-center gap-1.5 text-xs font-medium whitespace-nowrap text-slate-300 transition hover:text-white sm:inline-flex"
+            >
+              לעבודות {activeDoor.title}
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            </Link>
 
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0d1014]/85 via-transparent to-transparent"
-                />
-
-                {/* Clickable category model card linked to its SEO door page */}
-                <Link
-                  to="/doors/$slug"
-                  params={{ slug: activeDoor.category }}
-                  className="group absolute inset-x-3 bottom-3 z-[2] flex items-center justify-between gap-3 rounded-md border border-white/12 bg-[color:var(--obsidian)]/80 px-3.5 py-2.5 text-right backdrop-blur-md transition hover:border-white/35"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate font-display text-sm font-semibold text-white sm:text-base">
-                      {activeDoor.label}
-                    </div>
-                    <div className="mt-0.5 truncate text-[11px] text-slate-300/85 sm:text-xs">
-                      {activeDoor.spec}
-                    </div>
-                  </div>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/10 text-white transition-transform group-hover:-translate-x-0.5">
-                    <ArrowLeft className="h-4 w-4" />
-                  </span>
-                </Link>
-
-                {/* Realistic swinging door leaf (rotates cleanly past right jamb to -118deg) */}
-                <div
-                  key={cycle}
-                  aria-hidden
-                  className={`hero-leaf pointer-events-none absolute inset-0 z-[3] shadow-[inset_0_0_120px_rgb(0_0_0/0.45)] ${
-                    cycle ? "hero-leaf-cycle" : ""
-                  }`}
-                  style={{ background: LEAF[leafId] }}
-                >
-                  {isGlass ? (
-                    <>
-                      <span className="absolute top-[67.2%] left-[8%] h-3 w-20 rounded-[2px] bg-[#12161c] shadow-[4px_6px_12px_rgb(0_0_0/0.45)]" />
-                      <span className="absolute top-[69.8%] left-[8%] h-5 w-3 rounded-[2px] bg-[#12161c] shadow-[2px_4px_8px_rgb(0_0_0/0.35)]" />
-                    </>
-                  ) : isModern ? (
-                    <span className="absolute top-[22%] left-[12%] h-[50%] w-2.5 rounded-sm bg-gradient-to-b from-[#e5e9ee] via-[#b8c0ca] to-[#dce1e8] shadow-[10px_8px_16px_rgb(0_0_0/0.55)]" />
-                  ) : (
-                    <span className="absolute top-[22%] left-[9%] h-[52%] w-2.5 rounded-sm bg-[#101215] shadow-[10px_8px_14px_rgb(0_0_0/0.45)]" />
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Clean sharp-cornered selector strip + replay button */}
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <div
-                role="group"
-                aria-label="בחירת דלת לתצוגה"
-                className="flex flex-1 flex-wrap items-center gap-1.5"
+            {motionEnabled && (
+              <button
+                type="button"
+                onClick={handleReplay}
+                title="הפעלה מחדש של פתיחת הדלת"
+                aria-label="הפעלה מחדש של פתיחת הדלת"
+                className="press grid h-8 w-8 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.06] text-slate-200 transition hover:border-white/35 hover:text-white"
               >
-                {HERO_SHOWCASE_DOORS.map((door, idx) => {
-                  const isSelected = idx === selected;
-                  return (
-                    <button
-                      key={door.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => choose(idx)}
-                      className={`press min-h-9 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                        isSelected
-                          ? "border-white/60 bg-white font-semibold text-[color:var(--ink)]"
-                          : "border-white/12 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white"
-                      }`}
-                    >
-                      {door.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {motionEnabled && (
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  title="הפעלה מחדש של פתיחת הדלת"
-                  aria-label="הפעלה מחדש של פתיחת הדלת"
-                  className="press grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/12 bg-white/[0.04] text-slate-300 transition hover:border-white/30 hover:text-white"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
       </div>
-
-      {/* Subtle desktop scroll cue */}
-      <a
-        href="#collections"
-        aria-label="גללו למטה לעבודות"
-        className="absolute bottom-3.5 left-1/2 hidden -translate-x-1/2 text-slate-400/70 transition hover:text-white lg:flex"
-      >
-        <ChevronDown className="h-5 w-5" />
-      </a>
     </section>
   );
 }
