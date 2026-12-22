@@ -70,12 +70,12 @@ export function ScrollVelocity({
           <span
             key={`${label}-${idx}`}
             dir="rtl"
-            className="inline-flex shrink-0 items-center gap-6 px-4 font-display text-sm font-semibold tracking-wide text-slate-300/85 sm:gap-10 sm:px-6 sm:text-base"
+            className="inline-flex shrink-0 items-center gap-6 px-4 font-display text-sm font-semibold tracking-wide text-slate-300 sm:gap-10 sm:px-6 sm:text-base"
           >
             <span>{label}</span>
             <span
               aria-hidden
-              className="h-3.5 w-px rotate-12 bg-sky-400/35"
+              className="h-3.5 w-px rotate-12 bg-white/30"
             />
           </span>
         ))}

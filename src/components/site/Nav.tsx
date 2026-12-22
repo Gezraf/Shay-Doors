@@ -12,8 +12,8 @@ type NavLinkItem =
 
 const NAV_LINKS: NavLinkItem[] = [
   { kind: "route", to: "/", label: "דף הבית" },
-  { kind: "hash", hash: "#collections", label: "קולקציות" },
-  { kind: "hash", hash: "#studio-3d", label: "תלת ממד" },
+  { kind: "hash", hash: "#collections", label: "סוגי דלתות" },
+  { kind: "hash", hash: "#studio-3d", label: "הדמיה" },
   { kind: "hash", hash: "#materials", label: "חומרים" },
   { kind: "route", to: "/gallery", label: "גלריה" },
   { kind: "route", to: "/contact", label: "צרו קשר" },
@@ -85,7 +85,7 @@ export function Nav() {
         className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[2px] bg-transparent"
       >
         <div
-          className="h-full w-full origin-right bg-gradient-to-l from-[#3b82f6] via-[#38bdf8] to-[#bae6fd] transition-transform duration-75"
+          className="h-full w-full origin-right bg-[color:var(--brand)]"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -93,7 +93,7 @@ export function Nav() {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
           onHero
-            ? "border-white/5 bg-[color:var(--obsidian)]/40 backdrop-blur-md"
+            ? "border-transparent bg-[color:var(--obsidian)]/80 backdrop-blur-md"
             : scrolled
               ? "border-[color:var(--border)] bg-white/95 shadow-sm backdrop-blur-xl"
               : "border-[color:var(--border)] bg-white/95 backdrop-blur-xl"
@@ -102,7 +102,7 @@ export function Nav() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-3">
             <img
-              src="/logo.svg"
+              src="/logo-96.webp"
               alt=""
               width={40}
               height={40}

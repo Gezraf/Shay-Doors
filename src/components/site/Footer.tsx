@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Facebook, Mail, Phone } from "lucide-react";
-import { LightRays } from "@/components/reactbits/LightRays";
+import { CATEGORY_META } from "@/data/gallery";
 import { Magnet } from "@/components/reactbits/Magnet";
+import { Words } from "./Reveal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type FooterProps = {
@@ -12,19 +13,17 @@ export function Footer({ hideCta = false }: FooterProps) {
   return (
     <>
       <footer className="obsidian-section relative overflow-hidden border-t border-white/[0.08] text-white">
-        {!hideCta && <LightRays intensity={0.55} />}
-
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           {/* Unified compact CTA band */}
           {!hideCta && (
             <>
-              <div className="flex flex-col items-center justify-between gap-5 py-10 text-center sm:py-12 lg:flex-row lg:text-right">
+              <div className="flex flex-col items-center justify-between gap-5 py-14 text-center sm:py-20 lg:flex-row lg:text-right">
                 <div>
-                  <h2 className="font-display text-2xl leading-[1.12] font-bold text-white sm:text-4xl">
-                    מוכנים לפתוח <span className="text-sky-300">דלת חדשה?</span>
+                  <h2 className="font-display text-3xl leading-[1.08] text-white sm:text-5xl">
+                    <Words text="ספרו לנו על הדלת שלכם" />
                   </h2>
                   <p className="mt-2 text-sm text-slate-300/80 sm:text-base">
-                    השאירו פרטים ונחזור אליכם עם הצעת מחיר מותאמת לבית שלכם.
+                    שלחו תמונה של הפתח וקבלו הצעת מחיר.
                   </p>
                 </div>
 
@@ -40,7 +39,7 @@ export function Footer({ hideCta = false }: FooterProps) {
                   </Magnet>
                   <a
                     href="tel:+972525085086"
-                    className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-sky-400/50 hover:bg-white/10 sm:text-base"
+                    className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10 sm:text-base"
                   >
                     <Phone className="h-4 w-4 text-[color:var(--brand-cyan)]" />
                     <span dir="ltr">052-508-5086</span>
@@ -53,11 +52,11 @@ export function Footer({ hideCta = false }: FooterProps) {
 
           {/* Compact 3-column footer */}
           <div className="pt-8 pb-20 sm:pt-10 sm:pb-12">
-            <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 md:gap-10">
               <div>
                 <Link to="/" className="inline-flex items-center gap-3">
                   <img
-                    src="/logo.svg"
+                    src="/logo-96.webp"
                     alt="לוגו שי דלתות יוקרה"
                     width={38}
                     height={38}
@@ -71,6 +70,23 @@ export function Footer({ hideCta = false }: FooterProps) {
                   ייצור והתקנה אישית של דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות בכל הארץ.
                 </p>
               </div>
+
+              <nav aria-label="סוגי דלתות">
+                <h2 className="text-sm font-semibold text-[color:var(--brand-soft)]">סוגי דלתות</h2>
+                <ul className="mt-3 space-y-2 text-sm text-slate-300/85">
+                  {CATEGORY_META.map((c) => (
+                    <li key={c.key}>
+                      <Link
+                        to="/doors/$slug"
+                        params={{ slug: c.key }}
+                        className="transition hover:text-[color:var(--brand-soft)]"
+                      >
+                        {c.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
               <div className="flex gap-10 md:block">
                 <div>
@@ -138,7 +154,7 @@ export function Footer({ hideCta = false }: FooterProps) {
             </div>
 
             <div className="mt-8 hairline" />
-            <div className="mt-5 flex flex-col items-center justify-between gap-1.5 text-center text-xs text-slate-500 sm:flex-row">
+            <div className="mt-5 flex flex-col items-center justify-between gap-1.5 text-center text-xs text-slate-400 sm:flex-row">
               <p>© {new Date().getFullYear()} שי דלתות יוקרה. כל הזכויות שמורות.</p>
               <p>פותחים דלת לאיכות</p>
             </div>
@@ -175,7 +191,7 @@ function Social({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-slate-300 transition-all hover:scale-105 hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white active:scale-95"
+      className="grid h-10 w-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-slate-300 transition-all hover:scale-105 hover:bg-white/15 hover:text-white active:scale-95"
     >
       {children}
     </a>

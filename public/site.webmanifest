@@ -5,14 +5,14 @@
   "dir": "rtl",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060a12",
-  "theme_color": "#060a12",
+  "background_color": "#0d1014",
+  "theme_color": "#0d1014",
   "description": "דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות בייצור והתקנה אישית.",
   "icons": [
     {
-      "src": "/logo.svg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

@@ -1,20 +1,10 @@
 import { useRef, useState } from "react";
 import { animate } from "animejs";
 import { ArrowLeft, Check, Clock, Copy, Mail, Phone } from "lucide-react";
-import { BlurText } from "@/components/reactbits/BlurText";
-import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 import { useMotionEnabled } from "@/hooks/use-motion";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
+import { Words } from "./Reveal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.06em] text-[color:var(--brand)]">
-      <span className="h-px w-8 bg-[color:var(--brand)]" />
-      {children}
-      <span className="h-px w-8 bg-[color:var(--brand)]" />
-    </div>
-  );
-}
 
 const PROJECT_TYPES = [
   "דלת קו אפס",
@@ -93,32 +83,22 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[color:var(--surface)] pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative overflow-hidden bg-[color:var(--surface)] pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* Subtle oversized architectural watermark statement */}
-      <div
-        aria-hidden
-        className="pointer-events-none select-none overflow-hidden text-center font-display text-[3.2rem] leading-none font-black tracking-tight text-[color:var(--brand)]/[0.035] sm:text-[6rem] lg:text-[8rem]"
-      >
-        שי דלתות יוקרה
-      </div>
-
-      <div className="relative mx-auto -mt-6 max-w-7xl px-5 sm:-mt-10 sm:px-8">
-        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-          <SectionEyebrow>נדבר?</SectionEyebrow>
-          <h1 className="mt-4 font-display text-4xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-5xl lg:text-6xl">
-            <BlurText text="בואו נתחיל את" immediate />{" "}
-            <span className="text-brand-gradient-light">הפרויקט שלכם.</span>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mb-10 max-w-3xl sm:mb-14">
+          <h1 className="font-display text-4xl leading-[1.05] text-[color:var(--ink)] sm:text-6xl">
+            <Words text="הצעת מחיר לדלת שלכם" />
           </h1>
-          <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-            השאירו פרטים ונחזור אליכם בוואטסאפ או בטלפון עם הצעת מחיר מסודרת.
+          <p className="mt-5 text-lg leading-8 text-slate-600">
+            ספרו לנו על הפתח ועל הסגנון. הפנייה נשלחת ישירות לשי בוואטסאפ.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Contact info cards (RTL right) */}
           <aside className="space-y-4 lg:col-span-5">
-            <SpotlightCard variant="light" className="rounded-[1.5rem] p-5">
+            <SpotlightCard className="rounded-lg border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-3">
                 <a
                   href="tel:+972525085086"
@@ -173,7 +153,7 @@ export function Contact() {
               ltr
             />
 
-            <SpotlightCard variant="light" className="rounded-[1.5rem] p-6">
+            <SpotlightCard className="rounded-lg border border-slate-200 bg-white p-6">
               <div className="flex items-center gap-2 text-sm font-bold text-[color:var(--brand)]">
                 <Clock className="h-4 w-4" /> שעות פעילות
               </div>
@@ -195,7 +175,7 @@ export function Contact() {
             ref={formRef}
             onSubmit={onSubmit}
             noValidate
-            className="grid gap-6 self-start rounded-[1.8rem] border border-slate-200/90 bg-white p-6 shadow-soft sm:p-8 lg:col-span-7"
+            className="grid gap-6 self-start rounded-lg border border-slate-200/90 bg-white p-6 sm:p-8 lg:col-span-7"
           >
             {/* Quick Project Type Chips */}
             <div>
@@ -296,7 +276,7 @@ export function Contact() {
 
             <button
               type="submit"
-              className="press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-7 py-4 text-base font-bold text-white shadow-[0_12px_28px_-10px_rgba(37,211,102,0.75)] transition hover:-translate-y-0.5 hover:brightness-105"
+              className="press inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-7 py-4 text-base font-bold text-white hover:brightness-105"
             >
               <WhatsAppIcon className="h-5 w-5" />
               שליחה בוואטסאפ
@@ -309,7 +289,7 @@ export function Contact() {
                 className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
               >
                 <p className="font-semibold">
-                  הפנייה מוכנה ונפתחה בחלון וואטסאפ!
+                  הפנייה מוכנה ונפתחה בוואטסאפ.
                 </p>
                 <a
                   href={whatsappUrl}
@@ -396,7 +376,7 @@ function ContactRow({
   ltr?: boolean;
 }) {
   return (
-    <SpotlightCard variant="light" className="rounded-[1.5rem]">
+    <SpotlightCard className="rounded-lg border border-slate-200 bg-white">
       <a
         href={href}
         target={external ? "_blank" : undefined}

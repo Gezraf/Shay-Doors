@@ -9,65 +9,40 @@ import { Hero } from "@/components/site/Hero";
 import { MaterialsShowcase } from "@/components/site/MaterialsShowcase";
 import { Nav } from "@/components/site/Nav";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
+import { HERO_SHOWCASE_DOORS } from "@/data/gallery";
+import { faqSchema, jsonLd, pageHead } from "@/lib/seo";
 
-const PAGE_URL = "https://shaydoors.co.il/";
-
-const TICKER_ITEMS = [
+const TICKER = [
   "דלתות קו אפס",
   "חיפוי אלומיניום",
   "גרניט פורצלן",
-  "זכוכית אדריכלית",
+  "זכוכית",
   "דלתות כניסה מעוצבות",
+  "דלתות פרובנס",
   "בתי כנסת",
   "צירים נסתרים",
-  "התקנה אישית",
-  "אחריות מלאה",
+  "משקוף סמוי",
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "שי דלתות יוקרה — דלתות קו אפס בעיצוב אישי" },
-      {
-        name: "description",
-        content:
-          "שי דלתות יוקרה מתמחה בייצור והתקנה של דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות. פותחים דלת לאיכות.",
-      },
-      { property: "og:title", content: "שי דלתות יוקרה — פותחים דלת לאיכות" },
-      {
-        property: "og:description",
-        content: "דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית בייצור והתקנה אישית.",
-      },
-      { property: "og:url", content: PAGE_URL },
-    ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "דלתות קו אפס ודלתות כניסה מעוצבות | שי דלתות יוקרה",
+      description:
+        "דלתות קו אפס, דלתות כניסה מעוצבות וחיפויי חזית מאלומיניום, פורצלן וזכוכית. מדידה, ייצור והתקנה אישית בכל הארץ, מעל 20 שנות ניסיון. קבלו הצעת מחיר.",
+      image: HERO_SHOWCASE_DOORS[0].url,
+    }),
   component: Index,
 });
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a,
-    },
-  })),
-};
 
 function Index() {
   return (
     <main id="main" className="min-h-[100dvh] bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <script {...jsonLd([faqSchema(FAQS)])} />
       <Nav />
       <Hero />
-      <ScrollVelocity items={TICKER_ITEMS} />
+      <ScrollVelocity items={TICKER} />
       <FeaturedShowcase />
       <Door3DShowcase />
       <About />

@@ -20,7 +20,6 @@ export type CategoryMeta = {
   shortLabel: string;
   tagline: string;
   coverUrl: string;
-  previewUrls: string[];
   count: number;
 };
 
@@ -34,108 +33,86 @@ export function cloudinaryUrl(url: string, transforms: string): string {
   return `${prefix}/upload/${transforms}/${tail}`;
 }
 
-export const HERO_AMBIENT_URL = cloudinaryUrl(
-  "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1778512392/27_idzzop.png",
-  "f_auto,q_auto,w_1920",
-);
-
-export const ABOUT_FEATURE_URL = cloudinaryUrl(
-  "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg",
-  "f_auto,q_auto,w_1100",
-);
-
 export const HERO_SHOWCASE_DOORS: {
   id: string;
   title: string;
-  spec: string;
+  alt: string;
   category: GalleryCategory;
   url: string;
 }[] = [
   {
     id: "aluminum",
-    title: "אלומיניום קו אפס",
-    spec: "פרופיל סמוי · עמידות מלאה לחוץ",
+    title: "אלומיניום",
+    alt: "דלת קו אפס וקיר בחיפוי אלומיניום דמוי עץ",
     category: "line-zero-aluminum",
-    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540865/21_e25fjn.jpg",
   },
   {
     id: "porcelain",
-    title: "פורצלן מונוליטי",
-    spec: "גרניט פורצלן · עמיד לשמש ולשריטות",
+    title: "פורצלן",
+    alt: "דלת קו אפס בקיר פורצלן כהה",
     category: "line-zero-porcelain",
     url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg",
   },
   {
     id: "glass",
-    title: "זכוכית אדריכלית",
-    spec: "זכוכית מחוסמת · קו נקי ועמוק",
+    title: "זכוכית",
+    alt: "דלת קו אפס בחיפוי זכוכית כהה",
     category: "line-zero-glass",
-    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg",
-  },
-  {
-    id: "modern",
-    title: "דלת כניסה מודרנית",
-    spec: "תפירה אישית · צירים נסתרים",
-    category: "entrance-modern",
-    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg",
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534590/WhatsApp_Image_2025-08-06_at_22.12.31_wrhewm.jpg",
   },
 ];
 
 export const CATEGORY_LABELS: Record<GalleryCategory, string> = {
-  "line-zero-aluminum": "קו אפס · אלומיניום",
-  "line-zero-porcelain": "קו אפס · פורצלן",
-  "line-zero-glass": "קו אפס · זכוכית",
-  "entrance-modern": "כניסה · מודרני",
-  "entrance-provence": "כניסה · פרובנס",
+  "line-zero-aluminum": "קו אפס אלומיניום",
+  "line-zero-porcelain": "קו אפס פורצלן",
+  "line-zero-glass": "קו אפס זכוכית",
+  "entrance-modern": "דלתות כניסה מודרניות",
+  "entrance-provence": "דלתות פרובנס",
   synagogue: "בתי כנסת",
-  "front-views": "מבטי חזית",
+  "front-views": "חזיתות וחיפוי קיר",
   special: "עבודות מיוחדות",
 };
 
 export const CATEGORY_META: CategoryMeta[] = [
   {
     key: "line-zero-aluminum",
-    label: "קו אפס · אלומיניום",
+    label: "קו אפס אלומיניום",
     shortLabel: "אלומיניום",
     tagline: "קווים נקיים ועמידות מלאה לחוץ",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540878/30_b8entx.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540872/31_irt65u.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540865/21_e25fjn.jpg"],
     count: 49,
   },
   {
     key: "line-zero-porcelain",
-    label: "קו אפס · פורצלן",
+    label: "קו אפס פורצלן",
     shortLabel: "פורצלן",
     tagline: "דלת אחידה שנבלעת בקיר הפורצלן",
-    coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534261/WhatsApp_Image_2025-08-06_at_21.49.39_gicemt.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534261/WhatsApp_Image_2025-08-06_at_21.49.39_gicemt.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534255/WhatsApp_Image_2025-08-06_at_21.49.36_hw9mir.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534251/WhatsApp_Image_2025-08-06_at_21.49.34_jgblmf.jpg"],
+    coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534251/WhatsApp_Image_2025-08-06_at_21.49.34_jgblmf.jpg",
     count: 25,
   },
   {
     key: "line-zero-glass",
-    label: "קו אפס · זכוכית",
+    label: "קו אפס זכוכית",
     shortLabel: "זכוכית",
     tagline: "זכוכית מחוסמת בעומק וברק מדויק",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534603/WhatsApp_Image_2025-08-06_at_22.12.34_2_ta9pmc.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534606/WhatsApp_Image_2025-08-06_at_22.12.34_wygoiy.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534602/WhatsApp_Image_2025-08-06_at_22.12.34_1_vpswga.jpg"],
     count: 19,
   },
   {
     key: "entrance-modern",
-    label: "כניסה · מודרני",
+    label: "דלתות כניסה מודרניות",
     shortLabel: "כניסה מודרנית",
     tagline: "כניסות מרשימות בתפירה אישית",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533667/WhatsApp_Image_2025-08-06_at_22.35.21_2_dcawco.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533670/WhatsApp_Image_2025-08-06_at_22.35.22_2_s2v5at.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533667/WhatsApp_Image_2025-08-06_at_22.35.21_onmxy6.jpg"],
     count: 28,
   },
   {
     key: "entrance-provence",
-    label: "כניסה · פרובנס",
+    label: "דלתות פרובנס",
     shortLabel: "כניסה פרובנס",
     tagline: "חמימות קלאסית עם ביצוע מודרני",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754541836/17_bn4n6u.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754541836/17_bn4n6u.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754541908/22_iilpcf.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754541831/21_f4oggx.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754541825/20_ib4t2q.jpg"],
     count: 18,
   },
   {
@@ -144,16 +121,14 @@ export const CATEGORY_META: CategoryMeta[] = [
     shortLabel: "בתי כנסת",
     tagline: "דלתות גדולות בעבודת אומנות",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534572/WhatsApp_Image_2025-08-06_at_22.39.03_1_v5e80c.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534572/WhatsApp_Image_2025-08-06_at_22.39.03_1_v5e80c.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534573/WhatsApp_Image_2025-08-06_at_22.39.03_tagjlv.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534571/WhatsApp_Image_2025-08-06_at_22.39.03_2_durk4o.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534570/WhatsApp_Image_2025-08-06_at_22.39.02_2_qoghbn.jpg"],
     count: 11,
   },
   {
     key: "front-views",
-    label: "מבטי חזית",
-    shortLabel: "מבטי חזית",
+    label: "חזיתות וחיפוי קיר",
+    shortLabel: "חזיתות וחיפוי קיר",
     tagline: "חיפוי קיר ודלת בקו אחיד אחד",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535074/WhatsApp_Image_2025-08-06_at_22.53.08_mnsirb.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535074/WhatsApp_Image_2025-08-06_at_22.53.08_mnsirb.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535078/WhatsApp_Image_2025-08-06_at_22.53.09_1_y212ic.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535073/WhatsApp_Image_2025-08-06_at_22.53.11_hhq0r9.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535071/WhatsApp_Image_2025-08-06_at_22.53.11_1_mwsdok.jpg"],
     count: 11,
   },
   {
@@ -162,7 +137,6 @@ export const CATEGORY_META: CategoryMeta[] = [
     shortLabel: "מיוחדות",
     tagline: "פתרונות מותאמים לפתחים מורכבים",
     coverUrl: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535056/WhatsApp_Image_2025-08-06_at_22.49.24_tvzl5v.jpg",
-    previewUrls: ["https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535056/WhatsApp_Image_2025-08-06_at_22.49.24_tvzl5v.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535057/WhatsApp_Image_2025-08-06_at_22.49.25_1_yw73uw.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535049/WhatsApp_Image_2025-08-06_at_22.49.03_c3je3s.jpg","https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754535046/WhatsApp_Image_2025-08-06_at_22.49.03_1_kdcqih.jpg"],
     count: 19,
   },
 ];

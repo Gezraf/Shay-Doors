@@ -1,69 +1,75 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { BlurText } from "@/components/reactbits/BlurText";
+import { ChevronDown } from "lucide-react";
 
-export const FAQS = [
+import { Words, order } from "./Reveal";
+
+type FAQ = { q: string; a: string };
+
+export const FAQS: FAQ[] = [
   {
-    q: "מתי כדאי לפנות אליכם כשבונים בית חדש?",
-    a: "עוד לפני שלב הטיח וחיפוי החזית, כדי שנוכל לתאם מראש את המשקוף הסמוי ולקבל קו אפס מדויק בלי תיקונים מאוחרים.",
+    q: "מה זה דלת קו אפס?",
+    a: "דלת שנמצאת באותו מישור עם הקיר, בלי משקוף בולט ובלי הלבשות. המשקוף סמוי בתוך הקיר, הצירים נסתרים בעובי הדלת, והחיפוי ממשיך מהקיר אל הדלת.",
+  },
+  {
+    q: "כמה עולה דלת קו אפס?",
+    a: "המחיר תלוי בגודל הפתח, בסוג החיפוי, בשטח הקיר שמחפים סביב הדלת ובפרזול. שולחים לנו תמונה ומידות משוערות בוואטסאפ, ומקבלים הצעת מחיר מסודרת אחרי מדידה.",
+  },
+  {
+    q: "מתי כדאי לפנות כשבונים בית חדש?",
+    a: "לפני שלב הטיח וחיפוי החזית. כך מתאמים מראש את המשקוף הסמוי ומקבלים קו אפס מדויק בלי תיקונים מאוחרים.",
+  },
+  {
+    q: "אפשר להתקין דלת קו אפס בבית קיים?",
+    a: "אנחנו עובדים גם בשיפוצים ובהחלפת דלת קיימת. קו אפס דורש התאמה של הקיר והמשקוף, ולכן קודם מגיעים למדוד ובודקים מה אפשר בפתח שלכם.",
   },
   {
     q: "מה ההבדל בין אלומיניום, פורצלן וזכוכית?",
-    a: "אלומיניום חזק ועמיד במיוחד לתנאי חוץ, פורצלן נבלע בקיר למראה אחיד, וזכוכית מוסיפה עומק ואור. במדידה נמליץ על השילוב המתאים לבית שלכם.",
+    a: "אלומיניום עמיד במיוחד בתנאי חוץ, פורצלן נבלע בקיר ונותן מראה אחיד, וזכוכית מוסיפה עומק ואור. במדידה נמליץ על מה שמתאים לבית.",
   },
   {
-    q: "האם אתם מגיעים לכל הארץ ועובדים עם אדריכלים?",
-    a: "כן. מדידה, אספקה והתקנה בכל רחבי הארץ ישירות על ידי שי, כולל ליווי מלא לאדריכלים, מעצבים ומפקחים עד המסירה.",
+    q: "אתם מגיעים לכל הארץ?",
+    a: "כן. שי מגיע אישית למדידה ולהתקנה בכל הארץ, ועובד גם מול אדריכלים, מעצבי פנים ומפקחים.",
   },
   {
-    q: "מה כוללת האחריות ואיך מקבלים הצעת מחיר?",
-    a: "אחריות מלאה על הדלת וההתקנה ישירות מול שי. שולחים לנו בוואטסאפ או בטופס סוג דלת ותמונה של הפתח אם יש, וחוזרים מהר עם הצעה מסודרת.",
+    q: "מה כוללת האחריות?",
+    a: "אחריות מלאה על הדלת ועל ההתקנה, ישירות מול שי.",
   },
 ];
 
+/** Native disclosure: works without JS and keeps every answer in the served HTML */
+export function FAQList({ items }: { items: FAQ[] }) {
+  return (
+    <div className="mt-4">
+      {items.map((item, i) => (
+        <details
+          key={item.q}
+          name="faq"
+          data-reveal="up"
+          style={order(i)}
+          className="group border-b border-slate-300"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 hover:text-[color:var(--brand)] [&::-webkit-details-marker]:hidden">
+            <h3 className="font-display text-lg font-medium">{item.q}</h3>
+            <ChevronDown
+              aria-hidden
+              className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <p className="max-w-[65ch] pb-6 leading-8 text-slate-600">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export function FAQSection() {
   return (
-    <section
-      id="faq"
-      className="relative scroll-mt-24 bg-[color:var(--surface)] py-10 sm:py-14 lg:py-16"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Asymmetric editorial title column */}
-          <div className="lg:col-span-4">
-            <p className="text-xs font-semibold tracking-wide text-[color:var(--brand)] sm:text-sm">
-              לפני שמתחילים
-            </p>
-            <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-4xl">
-              <BlurText text="שאלות נפוצות" />
-            </h2>
-            <p className="mt-2.5 max-w-xs text-sm leading-7 text-slate-600">
-              כמה תשובות קצרות על השאלות שעולות כמעט בכל פרויקט.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8">
-            <Accordion type="single" collapsible className="space-y-2.5">
-              {FAQS.map((item, idx) => (
-                <AccordionItem
-                  key={item.q}
-                  value={`faq-${idx}`}
-                  className="rounded-2xl border border-slate-200/90 bg-white px-5 transition-colors data-[state=open]:border-[color:var(--brand)]/45"
-                >
-                  <AccordionTrigger className="py-3.5 text-sm font-bold text-[color:var(--ink)] hover:no-underline sm:py-4 sm:text-[0.98rem]">
-                    {item.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-7 text-slate-600">
-                    {item.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+    <section id="faq" className="scroll-mt-20 bg-white py-16 sm:py-24">
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+        <h2 className="font-display text-3xl leading-tight text-[color:var(--ink)] sm:text-5xl lg:col-span-4">
+          <Words text="שאלות נפוצות על דלתות קו אפס" />
+        </h2>
+        <div className="lg:col-span-8">
+          <FAQList items={FAQS} />
         </div>
       </div>
     </section>

@@ -1,92 +1,61 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { BlurText } from "@/components/reactbits/BlurText";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { Gallery } from "@/components/site/Gallery";
 import { Nav } from "@/components/site/Nav";
+import { Words } from "@/components/site/Reveal";
 import { CATEGORY_META, GALLERY_IMAGES, VALID_CATEGORIES } from "@/data/gallery";
+import { SITE_URL, breadcrumbs, jsonLd, pageHead } from "@/lib/seo";
 
-const PAGE_URL = "https://shaydoors.co.il/gallery";
-
-type GallerySearch = {
-  cat?: string;
-};
+const DESCRIPTION = `${GALLERY_IMAGES.length} תמונות של דלתות קו אפס, דלתות כניסה מודרניות ופרובנס, דלתות לבתי כנסת וחיפויי חזית שהתקנו בכל הארץ.`;
 
 export const Route = createFileRoute("/gallery")({
-  validateSearch: (search: Record<string, unknown>): GallerySearch => {
-    const raw = typeof search.cat === "string" ? search.cat : undefined;
-    return raw && VALID_CATEGORIES.has(raw) ? { cat: raw } : {};
+  validateSearch: (search: Record<string, unknown>): { cat?: string } =>
+    typeof search.cat === "string" && VALID_CATEGORIES.has(search.cat) ? { cat: search.cat } : {},
+  // Old ?cat= links now have a page of their own
+  beforeLoad: ({ search }) => {
+    if (search.cat) {
+      throw redirect({ to: "/doors/$slug", params: { slug: search.cat }, statusCode: 301 });
+    }
   },
-  head: () => ({
-    meta: [
-      { title: "גלריית עבודות — שי דלתות יוקרה" },
-      {
-        name: "description",
-        content:
-          "גלריית פרויקטים של שי דלתות יוקרה: דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ועבודות מיוחדות.",
-      },
-      { property: "og:title", content: "גלריית עבודות — שי דלתות יוקרה" },
-      {
-        property: "og:description",
-        content: "צפו ב־180 פרויקטים נבחרים של דלתות קו אפס, חיפויי חזית ודלתות כניסה מעוצבות.",
-      },
-      { property: "og:url", content: PAGE_URL },
-    ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
-  }),
+  head: () =>
+    pageHead({
+      path: "/gallery",
+      title: "גלריית דלתות כניסה וקו אפס | שי דלתות יוקרה",
+      description: DESCRIPTION,
+      image: CATEGORY_META[0].coverUrl,
+    }),
   component: GalleryPage,
 });
 
-const gallerySchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": `${PAGE_URL}#page`,
-      url: PAGE_URL,
-      name: "גלריית עבודות — שי דלתות יוקרה",
-      description: `גלריה של ${GALLERY_IMAGES.length} פרויקטים אמיתיים של דלתות קו אפס, חיפויי אלומיניום, פורצלן וזכוכית, דלתות כניסה ובתי כנסת.`,
-      inLanguage: "he-IL",
-      isPartOf: { "@id": "https://shaydoors.co.il/#website" },
-      about: { "@id": "https://shaydoors.co.il/#business" },
-      hasPart: CATEGORY_META.map((cat) => ({
-        "@type": "Collection",
-        name: cat.label,
-        description: cat.tagline,
-        url: `${PAGE_URL}?cat=${cat.key}`,
-        numberOfItems: cat.count,
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://shaydoors.co.il/" },
-        { "@type": "ListItem", position: 2, name: "גלריית עבודות", item: PAGE_URL },
-      ],
-    },
-  ],
-};
+const schema = jsonLd([
+  {
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}/gallery#page`,
+    url: `${SITE_URL}/gallery`,
+    name: "גלריית עבודות",
+    description: DESCRIPTION,
+    inLanguage: "he-IL",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#business` },
+    hasPart: CATEGORY_META.map((c) => ({ "@id": `${SITE_URL}/doors/${c.key}#page` })),
+  },
+  breadcrumbs({ name: "גלריית עבודות", path: "/gallery" }),
+]);
 
 function GalleryPage() {
-  const { cat } = Route.useSearch();
-
   return (
-    <main id="main" className="min-h-[100dvh] bg-[color:var(--surface)] text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
-      />
+    <main id="main" className="min-h-[100dvh] bg-white text-foreground">
+      <script {...schema} />
       <Nav />
-      <div className="bg-white pt-24 pb-6 sm:pt-28 sm:pb-8">
-        <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
-          <h1 className="font-display text-4xl leading-[1.08] font-bold text-[color:var(--ink)] sm:text-5xl lg:text-6xl">
-            <BlurText text="גלריית עבודות" immediate />
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-            סננו לפי קטגוריה כדי לראות עבודות אמיתיות מהשטח. לחצו על כל תמונה להגדלה ושליחה ישירה בוואטסאפ.
-          </p>
-        </div>
-      </div>
-      <Gallery initialCategory={cat} />
+      <header className="mx-auto max-w-7xl px-5 pt-28 pb-8 sm:px-8 sm:pt-36 sm:pb-12">
+        <h1 className="font-display text-4xl leading-[1.05] text-[color:var(--ink)] sm:text-6xl">
+          <Words text="גלריית דלתות וחיפויים" />
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          דלתות שהתקנו בבתים, בדירות ובבתי כנסת. לחצו על תמונה כדי להגדיל אותה ולשלוח לשי.
+        </p>
+      </header>
+      <Gallery />
       <Footer />
     </main>
   );

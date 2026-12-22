@@ -6,24 +6,24 @@
 
 ## מסמך מידע מלא
 
-- [מידע מלא על העסק, החומרים, ההשוואות והשאלות הנפוצות](https://shaydoors.co.il/llms-full.txt): בסיס ידע מפורט ומובנה לציטוט ולהשוואת פתרונות.
+- [מידע מלא על העסק, החומרים, ההשוואות והשאלות הנפוצות](https://www.shaydoors.co.il/llms-full.txt): בסיס ידע מפורט ומובנה לציטוט ולהשוואת פתרונות.
 
 ## עמודים ראשיים
 
-- [דף הבית](https://shaydoors.co.il/): סקירת קולקציות, חומרים וגימורים, אודות, תהליך העבודה בארבעה שלבים ושאלות נפוצות.
-- [גלריית עבודות (180 פרויקטים)](https://shaydoors.co.il/gallery): תמונות אמיתיות מפרויקטים מסוננות לפי קטגוריה.
-- [צרו קשר לקבלת הצעת מחיר](https://shaydoors.co.il/contact): טופס פנייה מהירה לוואטסאפ, טלפון ישיר, דוא״ל ושעות פעילות.
+- [דף הבית](https://www.shaydoors.co.il/): סקירת קולקציות, חומרים וגימורים, אודות, תהליך העבודה בארבעה שלבים ושאלות נפוצות.
+- [גלריית עבודות (180 פרויקטים)](https://www.shaydoors.co.il/gallery): תמונות אמיתיות מפרויקטים מסוננות לפי קטגוריה.
+- [צרו קשר לקבלת הצעת מחיר](https://www.shaydoors.co.il/contact): טופס פנייה מהירה לוואטסאפ, טלפון ישיר, דוא״ל ושעות פעילות.
 
 ## קולקציות בגלריה
 
-- [קו אפס · אלומיניום (49 פרויקטים)](https://shaydoors.co.il/gallery?cat=line-zero-aluminum): קווים נקיים ועמידות מלאה לחוץ.
-- [קו אפס · פורצלן (25 פרויקטים)](https://shaydoors.co.il/gallery?cat=line-zero-porcelain): דלת אחידה שנבלעת בקיר הפורצלן.
-- [קו אפס · זכוכית (19 פרויקטים)](https://shaydoors.co.il/gallery?cat=line-zero-glass): זכוכית מחוסמת בעומק וברק מדויק.
-- [כניסה · מודרני (28 פרויקטים)](https://shaydoors.co.il/gallery?cat=entrance-modern): כניסות מרשימות בתפירה אישית.
-- [כניסה · פרובנס (18 פרויקטים)](https://shaydoors.co.il/gallery?cat=entrance-provence): חמימות קלאסית עם ביצוע מודרני.
-- [בתי כנסת (11 פרויקטים)](https://shaydoors.co.il/gallery?cat=synagogue): דלתות גדולות בעבודת אומנות.
-- [מבטי חזית (11 פרויקטים)](https://shaydoors.co.il/gallery?cat=front-views): חיפוי קיר ודלת בקו אחיד אחד.
-- [עבודות מיוחדות (19 פרויקטים)](https://shaydoors.co.il/gallery?cat=special): פתרונות מותאמים לפתחים מורכבים.
+- [קו אפס · אלומיניום (49 פרויקטים)](https://www.shaydoors.co.il/doors/line-zero-aluminum): קווים נקיים ועמידות מלאה לחוץ.
+- [קו אפס · פורצלן (25 פרויקטים)](https://www.shaydoors.co.il/doors/line-zero-porcelain): דלת אחידה שנבלעת בקיר הפורצלן.
+- [קו אפס · זכוכית (19 פרויקטים)](https://www.shaydoors.co.il/doors/line-zero-glass): זכוכית מחוסמת בעומק וברק מדויק.
+- [כניסה · מודרני (28 פרויקטים)](https://www.shaydoors.co.il/doors/entrance-modern): כניסות מרשימות בתפירה אישית.
+- [כניסה · פרובנס (18 פרויקטים)](https://www.shaydoors.co.il/doors/entrance-provence): חמימות קלאסית עם ביצוע מודרני.
+- [בתי כנסת (11 פרויקטים)](https://www.shaydoors.co.il/doors/synagogue): דלתות גדולות בעבודת אומנות.
+- [חזיתות וחיפוי קיר (11 פרויקטים)](https://www.shaydoors.co.il/doors/front-views): חיפוי קיר ודלת בקו אחיד אחד.
+- [עבודות מיוחדות (19 פרויקטים)](https://www.shaydoors.co.il/doors/special): פתרונות מותאמים לפתחים מורכבים.
 
 ## פרטי התקשרות
 

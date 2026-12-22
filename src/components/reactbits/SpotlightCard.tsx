@@ -2,16 +2,14 @@ import { useRef } from "react";
 import { useMotionEnabled } from "@/hooks/use-motion";
 
 type SpotlightCardProps = React.HTMLAttributes<HTMLDivElement> & {
-  variant?: "dark" | "light";
   children: React.ReactNode;
 };
 
 /**
  * React Bits–inspired SpotlightCard using CSS custom properties (zero React re-renders).
- * Illuminates a soft sapphire/ice-cyan beam and hairline border beneath the pointer.
+ * A soft blue light follows the pointer.
  */
 export function SpotlightCard({
-  variant = "dark",
   className = "",
   children,
   onMouseMove,
@@ -35,17 +33,12 @@ export function SpotlightCard({
     ref.current?.style.setProperty("--spot-opacity", "0");
   };
 
-  const baseClass =
-    variant === "dark"
-      ? "spotlight-card spotlight-card-dark card-dark"
-      : "spotlight-card spotlight-card-light card-light";
-
   return (
     <div
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`${baseClass} ${className}`}
+      className={`spotlight-card ${className}`}
       {...rest}
     >
       {children}

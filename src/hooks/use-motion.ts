@@ -78,6 +78,36 @@ export function useInViewOnce(
   return inView;
 }
 
+/**
+ * Marks [data-reveal] elements with data-in as they enter the screen; CSS does the rest.
+ * Watches the DOM too, so elements added by navigation are picked up.
+ */
+export function useReveal(): void {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.in = "";
+          io.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    const scan = () =>
+      document
+        .querySelectorAll("[data-reveal]:not([data-in])")
+        .forEach((el) => io.observe(el));
+    scan();
+    const added = new MutationObserver(scan);
+    added.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      added.disconnect();
+    };
+  }, []);
+}
+
 function isInsideScrollableContainer(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
   let el: Element | null = target;

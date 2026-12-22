@@ -1,344 +1,338 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  DoorClosed,
-  DoorOpen,
-  RotateCcw,
-  SunMedium,
-} from "lucide-react";
-import { BlurText } from "@/components/reactbits/BlurText";
-import { type GalleryCategory, cloudinaryUrl } from "@/data/gallery";
+import { DoorClosed, DoorOpen, Moon, Pause, Play, Sun } from "lucide-react";
+import { cloudinaryUrl } from "@/data/gallery";
 import { useMotionEnabled } from "@/hooks/use-motion";
-import type { DoorFinishId } from "./door3dMaterials";
+import { type DoorFinishId, DOOR_MATERIALS, DOOR_VIEWS, type DoorView } from "./door3dFinishes";
+import { Words } from "./Reveal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const Door3DCanvas = lazy(() => import("./Door3DCanvas"));
 
-type FinishOption = {
-  id: DoorFinishId;
-  label: string;
-  subtitle: string;
-  swatch: string;
-  category: GalleryCategory;
-  fallbackUrl: string;
-};
+type TourStop = { finish: DoorFinishId; view: DoorView; open: boolean; time: number };
 
-const FINISH_OPTIONS: FinishOption[] = [
-  {
-    id: "wood-slat",
-    label: "אלומיניום דמוי עץ",
-    subtitle: "שלבים אופקיים בגוון אגוז כהה",
-    swatch: "linear-gradient(135deg, #6a3d28 0%, #3a1f14 100%)",
-    category: "line-zero-aluminum",
-    fallbackUrl:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540882/32_rrdodm.jpg",
-  },
-  {
-    id: "matte-black",
-    label: "אלומיניום שחור מט",
-    subtitle: "צביעה בתנור בגימור אדריכלי",
-    swatch: "linear-gradient(135deg, #2b3342 0%, #0f141d 100%)",
-    category: "line-zero-aluminum",
-    fallbackUrl:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540878/30_b8entx.jpg",
-  },
-  {
-    id: "porcelain",
-    label: "גרניט פורצלן",
-    subtitle: "לוחות אבן בגוון בזלת כהה",
-    swatch: "linear-gradient(135deg, #3c434e 0%, #1c2026 100%)",
-    category: "line-zero-porcelain",
-    fallbackUrl:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg",
-  },
-  {
-    id: "glass",
-    label: "זכוכית מעושנת",
-    subtitle: "לוחות מחוסמים עם פרופיל כסף",
-    swatch: "linear-gradient(135deg, #284b73 0%, #0b1626 100%)",
-    category: "line-zero-glass",
-    fallbackUrl:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534605/WhatsApp_Image_2025-08-06_at_22.12.35_lqvlmp.jpg",
-  },
+/** The guided tour: one stop every few seconds, looping until the visitor takes over */
+const TOUR: TourStop[] = [
+  { finish: "oak", view: "front", open: false, time: 0.1 },
+  { finish: "oak", view: "front", open: true, time: 0.5 },
+  { finish: "oak", view: "hinge", open: true, time: 0.5 },
+  { finish: "marble", view: "front", open: false, time: 0.4 },
+  { finish: "marble", view: "layers", open: false, time: 0.4 },
+  { finish: "basalt", view: "flush", open: false, time: 0.55 },
+  { finish: "smoked", view: "front", open: false, time: 0.9 },
+  { finish: "walnut", view: "front", open: true, time: 1 },
 ];
+const TOUR_STEP_MS = 4200;
 
-function detectWebGLSupport(): boolean {
-  if (typeof window === "undefined") return false;
+function supportsWebGL2(): boolean {
   try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      canvas.getContext("webgl2") || canvas.getContext("webgl"),
-    );
+    return Boolean(document.createElement("canvas").getContext("webgl2"));
   } catch {
     return false;
   }
 }
 
-function getLightDirectionLabel(angle: number): string {
-  if (angle < -12) return "שמאל";
-  if (angle > 12) return "ימין";
-  return "מרכז";
+function timeLabel(time: number): string {
+  if (time < 0.25) return "צהריים";
+  if (time < 0.7) return "שקיעה";
+  return "לילה";
 }
 
 export function Door3DShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [canWebGL, setCanWebGL] = useState(false);
-  const [canvasFailed, setCanvasFailed] = useState(false);
-  const [canvasReady, setCanvasReady] = useState(false);
-
-  const [finish, setFinish] = useState<DoorFinishId>("wood-slat");
+  const [canvasState, setCanvasState] = useState<"waiting" | "loading" | "ready" | "failed">(
+    "waiting",
+  );
+  const [finish, setFinish] = useState<DoorFinishId>("walnut");
+  const [view, setView] = useState<{ id: DoorView }>({ id: "front" });
   const [isOpen, setIsOpen] = useState(false);
-  const [lightAngle, setLightAngle] = useState(-32);
-  const [userRotated, setUserRotated] = useState(false);
-  const [resetSignal, setResetSignal] = useState(0);
-
+  const [time, setTime] = useState(0.5);
+  const [tour, setTour] = useState<number | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
   const motionEnabled = useMotionEnabled();
-  const activeFinish =
-    FINISH_OPTIONS.find((opt) => opt.id === finish) ?? FINISH_OPTIONS[0];
 
-  // Trigger lazy Three.js load only when approaching viewport
+  const material = DOOR_MATERIALS.find((m) => m.shades.some((s) => s.id === finish))!;
+  const shade = material.shades.find((s) => s.id === finish)!;
+  const viewInfo = DOOR_VIEWS.find((v) => v.id === view.id)!;
+
+  // three.js loads only when the section gets close to the screen
   useEffect(() => {
-    setCanWebGL(detectWebGLSupport());
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
-      return;
-    }
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          io.disconnect();
-        }
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        setCanvasState(supportsWebGL2() ? "loading" : "failed");
       },
-      { rootMargin: "320px 0px" },
+      { rootMargin: "350px 0px" },
     );
-    io.observe(el);
+    io.observe(sectionRef.current!);
     return () => io.disconnect();
   }, []);
 
-  const showInteractiveCanvas =
-    shouldLoad && canWebGL && motionEnabled && !canvasFailed;
+  // The door opens by itself the first time the scene is on screen
+  useEffect(() => {
+    if (canvasState !== "ready" || !motionEnabled) return;
+    let timer = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        timer = window.setTimeout(() => {
+          if (!touched.current) setIsOpen(true);
+        }, 1400);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(stageRef.current!);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [canvasState, motionEnabled]);
 
-  const fallbackPhotos = (
-    <div className="relative h-full w-full overflow-hidden">
-      {FINISH_OPTIONS.map((opt) => {
-        const selected = opt.id === finish;
-        return (
-          <img
-            key={opt.id}
-            src={cloudinaryUrl(opt.fallbackUrl, "f_auto,q_auto,w_960,h_960,c_fill")}
-            alt={selected ? `דוגמה של ${opt.label}` : ""}
-            aria-hidden={!selected}
-            loading="eager"
-            decoding="async"
-            fetchPriority="low"
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-              selected ? "opacity-100" : "pointer-events-none opacity-0"
-            }`}
-          />
-        );
-      })}
-    </div>
-  );
+  useEffect(() => {
+    if (tour === null) return;
+    const stop = TOUR[tour % TOUR.length];
+    setFinish(stop.finish);
+    setView({ id: stop.view });
+    setIsOpen(stop.open);
+    setTime(stop.time);
+    const timer = window.setTimeout(() => setTour(tour + 1), TOUR_STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [tour]);
+
+  // Pause the guided tour automatically when the section scrolls off screen
+  useEffect(() => {
+    if (tour === null || !sectionRef.current || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          setTour(null);
+        }
+      },
+      { threshold: 0.01 },
+    );
+    io.observe(sectionRef.current);
+    return () => io.disconnect();
+  }, [tour]);
+
+  // Any touch, click or key inside the section hands control back to the visitor
+  const takeOver = (event: React.SyntheticEvent) => {
+    touched.current = true;
+    if (!(event.target as Element).closest("[data-tour]")) setTour(null);
+  };
+
+  const selectView = (id: DoorView) => {
+    setView({ id });
+    if (id === "hinge") setIsOpen(true);
+    if (id === "flush" || id === "layers") setIsOpen(false);
+  };
+  const toggleOpen = () => {
+    if (view.id !== "front") setView({ id: "front" });
+    setIsOpen((open) => (view.id === "layers" ? true : !open));
+  };
+
+  const live = canvasState === "loading" || canvasState === "ready";
+  const whatsappUrl = `https://wa.me/972525085086?text=${encodeURIComponent(
+    `שלום שי, הרכבתי דלת קו אפס בהדמיה באתר: ${material.label}, גוון ${shade.label}. אשמח להצעת מחיר.`,
+  )}`;
 
   return (
     <section
       id="studio-3d"
       ref={sectionRef}
-      className="obsidian-section relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-14 lg:py-16"
+      onPointerDownCapture={takeOver}
+      onKeyDownCapture={takeOver}
+      className="scroll-mt-16 bg-[color:var(--obsidian)] pt-14 text-white sm:pt-20"
     >
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Asymmetric editorial header */}
-        <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-wide text-sky-300 sm:text-sm">
-              הדמיה אינטראקטיבית
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 pb-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          <Words text="הרכיבו את הדלת שלכם" />
+        </h2>
+        <p className="max-w-md leading-7 text-slate-300">
+          בחרו חיפוי וגוון, פתחו את הדלת וראו אותה בצהריים, בשקיעה ובלילה.
+        </p>
+      </div>
+
+      {/* On small screens the scene stays pinned while the controls scroll under it */}
+      <div className="z-10 max-lg:sticky max-lg:top-[72px] lg:relative">
+        <div
+          ref={stageRef}
+          className="relative h-[36svh] min-h-[245px] max-h-[320px] w-full overflow-hidden bg-[#8d94a3] lg:h-[72svh] lg:min-h-0 lg:max-h-[780px]"
+        >
+          {canvasState !== "ready" && (
+            <img
+              src={cloudinaryUrl(material.photo, "f_auto,q_auto,w_1400,h_900,c_fill")}
+              srcSet={`${cloudinaryUrl(material.photo, "f_auto,q_auto,w_720,h_540,c_fill")} 720w, ${cloudinaryUrl(material.photo, "f_auto,q_auto,w_1400,h_900,c_fill")} 1400w`}
+              sizes="100vw"
+              alt={`דלת קו אפס בחיפוי ${material.label}`}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          {live && (
+            <div
+              className={`absolute inset-0 transition-opacity duration-700 ${canvasState === "ready" ? "" : "opacity-0"}`}
+            >
+              <Suspense fallback={null}>
+                <Door3DCanvas
+                  finish={finish}
+                  view={view}
+                  isOpen={isOpen}
+                  time={time}
+                  animated={motionEnabled}
+                  onToggleOpen={toggleOpen}
+                  onSelectView={selectView}
+                  onLoaded={() => setCanvasState("ready")}
+                  onError={() => setCanvasState("failed")}
+                />
+              </Suspense>
+            </div>
+          )}
+          {canvasState === "loading" && (
+            <p
+              role="status"
+              className="absolute top-4 right-4 rounded bg-[color:var(--ink)] px-3 py-1.5 text-sm sm:top-8 sm:right-8"
+            >
+              טוען את ההדמיה
             </p>
-            <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-bold text-white sm:text-4xl lg:text-[2.8rem]">
-              <BlurText text="דלת קו אפס מקרוב" />
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-7 text-slate-300/80 sm:text-base">
-            פתחו את הדלת, בדקו את הצירים הנסתרים והחליפו בין החיפויים והתאורה בזמן אמת.
-          </p>
+          )}
         </div>
+        {canvasState === "ready" && (
+          <button
+            type="button"
+            data-tour
+            onClick={() => setTour(tour === null ? 0 : null)}
+            className="press absolute top-3 left-3 inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 text-sm font-semibold text-[color:var(--ink)] lg:top-8 lg:left-8"
+          >
+            {tour === null ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            {tour === null ? "סיור מודרך" : "עצירת הסיור"}
+          </button>
+        )}
+        {canvasState === "ready" && (
+          <div
+            aria-live={tour === null ? "polite" : "off"}
+            className="pointer-events-none bg-[color:var(--ink)] px-5 py-2.5 sm:px-8 lg:absolute lg:top-8 lg:right-8 lg:max-w-xs lg:rounded-md lg:p-4"
+          >
+            <p className="font-display text-xl max-lg:hidden">{viewInfo.title}</p>
+            <p className="text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6 lg:mt-1">
+              {viewInfo.text}
+            </p>
+          </div>
+        )}
+      </div>
 
-        <div className="mt-6 grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
-          {/* Interactive architectural viewport */}
-          <div className="flex flex-col lg:col-span-7">
-            <div className="relative aspect-[4/4.2] w-full flex-1 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[radial-gradient(ellipse_at_50%_18%,#182944_0%,#070c16_74%)] shadow-[0_28px_70px_-30px_rgba(0,0,0,0.9)] sm:aspect-[16/11] lg:min-h-[490px] lg:aspect-auto">
-              {/* Static fallback visible until WebGL frame is painted (zero layout shift) */}
-              {(!showInteractiveCanvas || !canvasReady) && (
-                <div className="absolute inset-0 z-0">{fallbackPhotos}</div>
-              )}
-
-              {showInteractiveCanvas && (
-                <div
-                  className={`absolute inset-0 z-[1] transition-opacity duration-500 ${
-                    canvasReady ? "opacity-100" : "opacity-0"
+      <div className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+        {canvasState !== "failed" && (
+          <div className="flex flex-col gap-4 border-b border-white/12 py-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="filters-scroll -mx-5 flex gap-1 overflow-x-auto px-5 lg:mx-0 lg:px-0">
+              {DOOR_VIEWS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={view.id === v.id}
+                  onClick={() => selectView(v.id)}
+                  className={`press min-h-11 shrink-0 rounded-md px-4 text-sm font-medium transition-colors ${
+                    view.id === v.id
+                      ? "bg-white text-[color:var(--ink)]"
+                      : "text-slate-300 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <Suspense fallback={null}>
-                    <Door3DCanvas
-                      finish={finish}
-                      isOpen={isOpen}
-                      lightAngle={lightAngle}
-                      resetSignal={resetSignal}
-                      onToggleOpen={() => setIsOpen((prev) => !prev)}
-                      onUserRotate={setUserRotated}
-                      onLoaded={() => setCanvasReady(true)}
-                      onError={() => setCanvasFailed(true)}
-                    />
-                  </Suspense>
-                </div>
-              )}
-
-              {/* Subtle reset angle button (only when rotated) */}
-              {showInteractiveCanvas && userRotated && (
-                <button
-                  type="button"
-                  onClick={() => setResetSignal((n) => n + 1)}
-                  aria-label="איפוס זווית תצוגה"
-                  title="איפוס זווית תצוגה"
-                  className="press absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#060a12]/72 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-sky-400/50 hover:text-white"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  איפוס תצוגה
+                  {v.label}
                 </button>
-              )}
+              ))}
             </div>
-
-            {/* Clean caption hint strictly BELOW the 3D viewport (never overlaps the model) */}
-            {showInteractiveCanvas && canvasReady && (
-              <p className="mt-2.5 text-center text-xs text-slate-400 lg:text-right">
-                גררו לצדדים לסיבוב · לחצו על הדלת לפתיחה וסגירה
-              </p>
-            )}
-          </div>
-
-          {/* Compact Studio Controls Panel */}
-          <div className="flex flex-col justify-between gap-5 rounded-[1.75rem] border border-white/10 bg-[color:var(--ink)]/70 p-5 backdrop-blur-xl sm:p-6 lg:col-span-5">
-            {/* 1. Open / Close control */}
-            <div>
-              <p className="text-xs font-semibold text-slate-400">מצב הדלת</p>
+            <div className="flex items-center gap-4">
+              <label htmlFor="door-time" className="w-14 shrink-0 text-sm font-medium">
+                <span className="sr-only">שעה ביום: </span>
+                {timeLabel(time)}
+              </label>
+              <Sun aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+              <input
+                id="door-time"
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={time}
+                aria-valuetext={timeLabel(time)}
+                onChange={(e) => setTime(Number(e.target.value))}
+                className="h-11 min-w-0 flex-1 cursor-pointer accent-white lg:w-52"
+              />
+              <Moon aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
               <button
                 type="button"
-                onClick={() => setIsOpen((prev) => !prev)}
-                className={`press mt-2.5 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold transition sm:text-[0.95rem] ${
-                  isOpen
-                    ? "border border-sky-400/45 bg-sky-500/20 text-white hover:bg-sky-500/30"
-                    : "btn-brand"
-                }`}
+                onClick={toggleOpen}
+                className="press inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border border-white/25 px-4 text-sm font-medium transition-colors hover:bg-white/10"
               >
-                {isOpen ? (
-                  <>
-                    <DoorClosed className="h-5 w-5 shrink-0" />
-                    <span>סגרו את הדלת · קו אפס</span>
-                  </>
-                ) : (
-                  <>
-                    <DoorOpen className="h-5 w-5 shrink-0" />
-                    <span>פתחו את הדלת · צירים נסתרים</span>
-                  </>
-                )}
+                {isOpen ? <DoorClosed className="h-4 w-4" /> : <DoorOpen className="h-4 w-4" />}
+                {isOpen ? "סגירה" : "פתיחה"}
               </button>
-              <p className="mt-2.5 text-xs leading-5 text-slate-300/80">
-                {isOpen
-                  ? "פתוחה פנימה על 3 צירים נסתרים ומשקוף אלומיניום סמוי."
-                  : "סגורה בקו אפס מוחלט עם הקיר · מרווח היקפי 4 מ״מ."}
-              </p>
             </div>
+          </div>
+        )}
 
-            {/* 2. Material Finish 2x2 selector */}
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-xs font-semibold text-slate-400">
-                בחירת חיפוי וגימור
-              </p>
-              <div
-                role="radiogroup"
-                aria-label="בחירת חיפוי וגימור לדלת"
-                className="mt-2.5 grid grid-cols-2 gap-2.5"
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
+          {DOOR_MATERIALS.map((m) => (
+            <fieldset key={m.id}>
+              <legend
+                className={`text-sm font-medium ${m === material ? "text-white" : "text-slate-400"}`}
               >
-                {FINISH_OPTIONS.map((opt) => {
-                  const selected = opt.id === finish;
+                {m.label}
+              </legend>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {m.shades.map((s) => {
+                  const selected = s.id === finish;
                   return (
                     <button
-                      key={opt.id}
+                      key={s.id}
                       type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => setFinish(opt.id)}
-                      className={`press flex flex-col items-start gap-2 rounded-xl border p-3 text-right transition ${
-                        selected
-                          ? "border-sky-400/60 bg-sky-500/15 text-white"
-                          : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.06]"
-                      }`}
+                      aria-pressed={selected}
+                      onClick={() => setFinish(s.id)}
+                      className="press group text-right text-xs"
                     >
                       <span
                         aria-hidden
-                        className="h-6 w-full rounded-lg border border-white/15"
-                        style={{ background: opt.swatch }}
+                        className={`block h-14 rounded-sm outline-2 outline-offset-2 transition-[outline-color] ${
+                          selected
+                            ? "outline-white"
+                            : "outline-transparent group-hover:outline-white/40"
+                        }`}
+                        style={{ background: s.swatch }}
                       />
-                      <span className="font-display text-xs font-bold sm:text-[0.82rem]">
-                        {opt.label}
+                      <span className={`mt-2 block ${selected ? "text-white" : "text-slate-400"}`}>
+                        {s.label}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2 text-xs text-slate-400">
-                {activeFinish.subtitle}
-              </p>
-            </div>
+            </fieldset>
+          ))}
+        </div>
 
-            {/* 3. Light angle slider */}
-            {showInteractiveCanvas && (
-              <div className="border-t border-white/10 pt-4">
-                <div className="flex items-center justify-between gap-2">
-                  <label
-                    htmlFor="door-light-angle"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300"
-                  >
-                    <SunMedium className="h-4 w-4 text-sky-300" />
-                    זווית תאורה
-                  </label>
-                  <span className="text-xs font-medium text-slate-400">
-                    {getLightDirectionLabel(lightAngle)}
-                  </span>
-                </div>
-                <input
-                  id="door-light-angle"
-                  type="range"
-                  min={-50}
-                  max={50}
-                  step={1}
-                  value={lightAngle}
-                  onChange={(e) => setLightAngle(Number(e.target.value))}
-                  className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#38bdf8]"
-                />
-              </div>
-            )}
-
-            {/* 4. CTA row */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
-              <Link
-                to="/contact"
-                className="press inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white transition hover:border-sky-400/50 hover:bg-white/[0.1]"
-              >
-                להצעת מחיר לדגם דומה
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/gallery"
-                search={{ cat: activeFinish.category }}
-                className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold text-slate-300 underline-offset-4 transition hover:text-white hover:underline sm:text-sm"
-              >
-                לעבודות אמיתיות
-              </Link>
-            </div>
-          </div>
+        <div className="flex flex-col gap-4 border-t border-white/12 pt-6 sm:flex-row sm:items-center">
+          <p className="flex-1 font-display text-xl">
+            {material.label}, {shade.label}
+          </p>
+          <Link
+            to="/doors/$slug"
+            params={{ slug: material.category }}
+            className="inline-flex min-h-11 items-center text-sm font-medium text-slate-300 underline underline-offset-4 hover:text-white"
+          >
+            עבודות אמיתיות בחומר הזה
+          </Link>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press btn-brand inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            שלחו לשי את הדלת הזאת
+          </a>
         </div>
       </div>
     </section>

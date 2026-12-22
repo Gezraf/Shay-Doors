@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { animate, stagger } from "animejs";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import {
@@ -7,20 +7,12 @@ import {
   CATEGORY_META,
   GALLERY_IMAGES,
   type GalleryItem,
-  VALID_CATEGORIES,
+  type GalleryCategory,
   cloudinaryUrl,
 } from "@/data/gallery";
+import { DOOR_PAGES } from "@/data/doorPages";
 import { useMotionEnabled } from "@/hooks/use-motion";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-
-const FILTERS = [
-  { key: "all", label: "הכל", count: GALLERY_IMAGES.length },
-  ...CATEGORY_META.map((c) => ({
-    key: c.key,
-    label: c.shortLabel,
-    count: c.count,
-  })),
-];
 
 // Subtle varied architectural aspect ratios for Masonry feel
 const ASPECT_CYCLE = [
@@ -32,18 +24,19 @@ const ASPECT_CYCLE = [
   "aspect-[3/4]",
 ];
 
+const pillClass = (selected: boolean) =>
+  `press inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-medium whitespace-nowrap ${
+    selected
+      ? "border-[color:var(--ink)] bg-[color:var(--ink)] text-white"
+      : "border-slate-300 bg-white text-slate-700 hover:border-[color:var(--ink)]"
+  }`;
+
 type GalleryProps = {
-  initialCategory?: string;
+  category?: GalleryCategory;
 };
 
-export function Gallery({ initialCategory }: GalleryProps) {
-  const navigate = useNavigate({ from: "/gallery" });
+export function Gallery({ category }: GalleryProps) {
   const motionEnabled = useMotionEnabled();
-
-  const normalizedCat =
-    initialCategory && VALID_CATEGORIES.has(initialCategory) ? initialCategory : "all";
-
-  const [filter, setFilter] = useState<string>(normalizedCat);
   const [visible, setVisible] = useState(16);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -51,25 +44,12 @@ export function Gallery({ initialCategory }: GalleryProps) {
   const lightboxImgRef = useRef<HTMLImageElement>(null);
   const touchStartX = useRef<number | null>(null);
 
-  // Sync local filter when URL search param changes externally (e.g. clicking FlowingMenu)
-  useEffect(() => {
-    setFilter(normalizedCat);
-  }, [normalizedCat]);
-
   const filtered = useMemo<GalleryItem[]>(
-    () =>
-      filter === "all"
-        ? GALLERY_IMAGES
-        : GALLERY_IMAGES.filter((image) => image.category === filter),
-    [filter],
+    () => (category ? GALLERY_IMAGES.filter((image) => image.category === category) : GALLERY_IMAGES),
+    [category],
   );
 
-  useEffect(() => {
-    setVisible(16);
-    setLightboxIdx(null);
-  }, [filter]);
-
-  // Animate grid items with anime.js when switching categories
+  // Animate the first grid items in
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -95,15 +75,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
     return () => {
       anim.pause();
     };
-  }, [filter, motionEnabled]);
-
-  const selectFilter = (key: string) => {
-    setFilter(key);
-    navigate({
-      search: key === "all" ? {} : { cat: key },
-      replace: true,
-    });
-  };
+  }, [motionEnabled]);
 
   // Infinite load-more observer
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -175,58 +147,30 @@ export function Gallery({ initialCategory }: GalleryProps) {
   return (
     <section
       id="gallery"
-      className="relative scroll-mt-24 bg-[color:var(--surface)] py-8 sm:py-12"
+      className="relative scroll-mt-24 bg-white pb-12"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Filter pills bar — filters-scroll applied directly on overflow-x-auto wrapper! */}
-        <div className="relative">
-          <div className="filters-scroll -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            <div className="flex min-w-max gap-2 pb-1 sm:flex-wrap sm:justify-center">
-              {FILTERS.map((item) => {
-                const selected = filter === item.key;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => selectFilter(item.key)}
-                    aria-pressed={selected}
-                    className={`press inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-all sm:px-5 ${
-                      selected
-                        ? "border-[color:var(--brand)] bg-gradient-to-l from-[#2563eb] to-[#0284c7] text-white shadow-brand"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-[color:var(--brand)]/50 hover:text-[color:var(--brand)]"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <span
-                      className={`text-xs tabular-nums ${
-                        selected ? "text-sky-100" : "text-slate-400"
-                      }`}
-                    >
-                      {item.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Active filter summary */}
-        <div className="mt-7 flex items-center justify-between text-xs font-medium text-slate-500 sm:text-sm">
-          <span>
-            מציג <strong className="tabular-nums text-[color:var(--ink)]">{Math.min(visible, filtered.length)}</strong> מתוך{" "}
-            <strong className="tabular-nums text-[color:var(--ink)]">{filtered.length}</strong> עבודות
-          </span>
-          {filter !== "all" && (
-            <button
-              type="button"
-              onClick={() => selectFilter("all")}
-              className="font-semibold text-[color:var(--brand)] underline-offset-4 hover:underline"
-            >
-              הצגת כל הקטגוריות
-            </button>
-          )}
-        </div>
+        <nav aria-label="סוגי דלתות" className="filters-scroll -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <ul className="flex min-w-max gap-2 pb-1 sm:min-w-0 sm:flex-wrap">
+            <li>
+              <Link to="/gallery" className={pillClass(!category)} aria-current={category ? undefined : "page"}>
+                הכל
+              </Link>
+            </li>
+            {CATEGORY_META.map((c) => (
+              <li key={c.key}>
+                <Link
+                  to="/doors/$slug"
+                  params={{ slug: c.key }}
+                  className={pillClass(c.key === category)}
+                  aria-current={c.key === category ? "page" : undefined}
+                >
+                  {c.shortLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Architectural Masonry grid */}
         <div
@@ -238,23 +182,26 @@ export function Gallery({ initialCategory }: GalleryProps) {
             const label = CATEGORY_LABELS[image.category];
             return (
               <button
-                key={`${filter}-${image.id}`}
+                key={image.id}
                 type="button"
                 data-gallery-card
                 onClick={() => setLightboxIdx(index)}
                 aria-label={`הגדלת תמונה: ${label} (${index + 1})`}
-                className="group relative mb-2.5 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[color:var(--surface-strong)] shadow-soft ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-luxe hover:ring-[color:var(--brand)]/45 sm:mb-4"
+                className="group relative mb-2.5 block w-full break-inside-avoid overflow-hidden bg-[color:var(--surface-strong)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-luxe sm:mb-4"
               >
                 <div className={`relative w-full overflow-hidden ${aspect}`}>
                   <img
                     src={cloudinaryUrl(image.url, "f_auto,q_auto,w_720,c_fill")}
-                    alt={`${label} — פרויקט מבית שי דלתות יוקרה`}
-                    loading={index < 8 ? "eager" : "lazy"}
+                    srcSet={`${cloudinaryUrl(image.url, "f_auto,q_auto,w_420,c_fill")} 420w, ${cloudinaryUrl(image.url, "f_auto,q_auto,w_720,c_fill")} 720w`}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                    alt={`${DOOR_PAGES[image.category].alt}, תמונה ${index + 1}`}
+                    loading={index < 4 ? "eager" : "lazy"}
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060a12]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1014]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100">
-                    <span className="truncate rounded-lg border border-white/15 bg-[#060a12]/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                    <span className="truncate rounded-lg border border-white/15 bg-[#0d1014]/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                       {label}
                     </span>
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/15 text-white backdrop-blur-md">
@@ -287,7 +234,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
           role="dialog"
           aria-modal="true"
           aria-label={`תצוגת תמונה: ${CATEGORY_LABELS[activeLightboxItem.category]}`}
-          className="fixed inset-0 z-[70] flex flex-col bg-[#060a12]/96 backdrop-blur-lg"
+          className="fixed inset-0 z-[70] flex flex-col bg-[#0d1014]/96 backdrop-blur-lg"
           onClick={closeLightbox}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
@@ -308,7 +255,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-sky-400/30 bg-sky-500/15 px-3.5 py-1 text-xs font-semibold text-sky-200 sm:text-sm">
+              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white sm:text-sm">
                 {CATEGORY_LABELS[activeLightboxItem.category]}
               </span>
               <span
@@ -324,7 +271,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
               autoFocus
               aria-label="סגירת תצוגה"
               onClick={closeLightbox}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:border-sky-400/50 hover:bg-white/20"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20"
             >
               <X className="h-5 w-5" />
             </button>
@@ -339,7 +286,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
                 e.stopPropagation();
                 goPrev();
               }}
-              className="press absolute right-2 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#0b1220]/80 text-white backdrop-blur transition hover:border-sky-400/60 hover:bg-sky-500/20 sm:right-5 sm:h-12 sm:w-12"
+              className="press absolute right-2 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#14181d]/80 text-white backdrop-blur transition hover:bg-white/20 sm:right-5 sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
@@ -348,7 +295,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
               ref={lightboxImgRef}
               key={activeLightboxItem.id}
               src={cloudinaryUrl(activeLightboxItem.url, "f_auto,q_auto,w_1600")}
-              alt={`${CATEGORY_LABELS[activeLightboxItem.category]} — פרויקט של שי דלתות יוקרה`}
+              alt={DOOR_PAGES[activeLightboxItem.category].alt}
               className="max-h-[72dvh] max-w-full rounded-2xl object-contain shadow-2xl ring-1 ring-white/10"
               onClick={(e) => e.stopPropagation()}
             />
@@ -360,7 +307,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
                 e.stopPropagation();
                 goNext();
               }}
-              className="press absolute left-2 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#0b1220]/80 text-white backdrop-blur transition hover:border-sky-400/60 hover:bg-sky-500/20 sm:left-5 sm:h-12 sm:w-12"
+              className="press absolute left-2 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#14181d]/80 text-white backdrop-blur transition hover:bg-white/20 sm:left-5 sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -378,7 +325,7 @@ export function Gallery({ initialCategory }: GalleryProps) {
               href={whatsappModelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="press inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(37,211,102,0.75)] transition hover:brightness-105"
+              className="press inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#25D366] px-6 py-2.5 text-sm font-bold text-white transition hover:brightness-105"
             >
               <WhatsAppIcon className="h-4 w-4" />
               בקשו הצעת מחיר על דגם זה בוואטסאפ
