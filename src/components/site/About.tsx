@@ -105,7 +105,7 @@ export function About() {
             ))}
           </dl>
           <p className="mt-6 leading-7 text-slate-700 sm:mt-8">
-            אדריכלים ומעצבי פנים? מתאמים איתכם את מפרט הקו אפס כבר בשלב השלד.
+            אדריכלים ומעצבי פנים? אני מתאם איתכם את מפרט הקו אפס כבר בשלב השלד.
           </p>
           <a
             href={ARCHITECT_URL}

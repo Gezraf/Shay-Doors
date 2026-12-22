@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CountUp } from "@/components/reactbits/CountUp";
 import { Magnet } from "@/components/reactbits/Magnet";
 import { RotatingText } from "@/components/reactbits/RotatingText";
@@ -21,18 +21,17 @@ const SPECIALTIES = [
 const SWING_CLEANUP_MS = 1100;
 
 function doorSrc(url: string) {
-  return cloudinaryUrl(url, "f_auto,q_auto,w_1000,h_1200,c_fill");
+  return cloudinaryUrl(url, "f_auto,q_auto,w_1200");
 }
 
 function doorSrcSet(url: string) {
-  return `${cloudinaryUrl(url, "f_auto,q_auto,w_640,h_768,c_fill")} 640w, ${cloudinaryUrl(url, "f_auto,q_auto,w_1000,h_1200,c_fill")} 1000w, ${cloudinaryUrl(url, "f_auto,q_auto,w_1400,h_1680,c_fill")} 1400w`;
+  return `${cloudinaryUrl(url, "f_auto,q_auto,w_640")} 640w, ${cloudinaryUrl(url, "f_auto,q_auto,w_1000")} 1000w, ${cloudinaryUrl(url, "f_auto,q_auto,w_1400")} 1400w`;
 }
 
 export function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [leavingIdx, setLeavingIdx] = useState<number | null>(null);
   const [swingKey, setSwingKey] = useState(0);
-  const [portalKey, setPortalKey] = useState(0);
   const [showPortal, setShowPortal] = useState(true);
   const [preloadReady, setPreloadReady] = useState(false);
   const leaveTimer = useRef(0);
@@ -67,14 +66,6 @@ export function Hero() {
     setShowPortal(false);
     setSwingKey((k) => k + 1);
     leaveTimer.current = window.setTimeout(() => setLeavingIdx(null), SWING_CLEANUP_MS);
-  };
-
-  const handleReplay = () => {
-    if (!motionEnabled) return;
-    window.clearTimeout(leaveTimer.current);
-    setLeavingIdx(null);
-    setShowPortal(true);
-    setPortalKey((k) => k + 1);
   };
 
   return (
@@ -171,47 +162,55 @@ export function Hero() {
             </div>
           </dl>
         </SpotlightCard>
-
-        {/* Subtle desktop architectural scroll cue */}
-        <a
-          href="#collections"
-          className="mt-9 hidden items-center gap-3 self-start text-xs font-medium tracking-wide text-slate-400 transition-colors hover:text-white lg:inline-flex"
-        >
-          <span
-            aria-hidden
-            className="h-5 w-px bg-gradient-to-b from-[color:var(--brand-soft)] to-transparent"
-          />
-          גללו לעבודות
-        </a>
       </div>
 
-      {/* LEFT COLUMN: Real door photograph visible from Frame 1 + smoked-glass portal & real-photo 3D swing */}
+      {/* LEFT COLUMN: Uncropped full door showcase + smoked-glass initial reveal & real-photo 3D swing */}
       <div className="relative order-1 h-[34svh] min-h-[245px] max-h-[330px] overflow-hidden bg-[color:var(--obsidian)] [perspective:1800px] [@media(max-width:639px)_and_(max-height:760px)]:h-[28svh] [@media(max-width:639px)_and_(max-height:760px)]:min-h-[205px] sm:h-[42svh] sm:max-h-[420px] lg:order-2 lg:h-auto lg:max-h-none lg:border-r lg:border-white/[0.08]">
-        {/* Mounted gallery photos (LCP-first loading preserved) */}
+        {/* Mounted gallery photos inside two-layer ambient + uncropped object-contain frame */}
         {HERO_SHOWCASE_DOORS.map((door, idx) => {
           const shouldMountSrc =
             idx === 0 || preloadReady || idx === activeIdx || idx === leavingIdx;
           const isActive = idx === activeIdx;
+          const src = shouldMountSrc ? doorSrc(door.url) : undefined;
+          const srcSet = shouldMountSrc ? doorSrcSet(door.url) : undefined;
           return (
-            <img
+            <div
               key={door.id}
-              src={shouldMountSrc ? doorSrc(door.url) : undefined}
-              srcSet={shouldMountSrc ? doorSrcSet(door.url) : undefined}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              alt={door.alt}
               aria-hidden={!isActive}
-              loading="eager"
-              decoding={idx === 0 ? "sync" : "async"}
-              fetchPriority={idx === 0 ? "high" : "low"}
-              onLoad={idx === 0 ? () => setPreloadReady(true) : undefined}
-              className={`absolute inset-0 h-full w-full object-cover ${
+              className={`absolute inset-0 overflow-hidden bg-[color:var(--obsidian)] ${
                 isActive
                   ? leavingIdx !== null
                     ? "z-[1] hero-photo-enter"
                     : "z-[1] hero-photo-reveal"
-                  : "z-0 opacity-0"
+                  : "z-0 opacity-0 pointer-events-none"
               }`}
-            />
+            >
+              {/* Ambient color-matched blur backdrop reusing cached photo */}
+              <img
+                src={src}
+                srcSet={srcSet}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt=""
+                aria-hidden
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl saturate-110"
+              />
+              {/* Uncropped full-door foreground */}
+              <div className="absolute inset-0 flex items-center justify-center px-2 pt-2 pb-12 sm:px-4 sm:pt-3 sm:pb-14 lg:px-6 lg:pt-[84px] lg:pb-16">
+                <img
+                  src={src}
+                  srcSet={srcSet}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={door.alt}
+                  loading="eager"
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  onLoad={idx === 0 ? () => setPreloadReady(true) : undefined}
+                  className="relative h-full w-full object-contain drop-shadow-[0_18px_42px_rgba(0,0,0,0.65)]"
+                />
+              </div>
+            </div>
           );
         })}
 
@@ -237,16 +236,25 @@ export function Hero() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               alt=""
               decoding="async"
-              className="h-full w-full object-cover"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl saturate-110"
             />
+            <div className="absolute inset-0 flex items-center justify-center px-2 pt-2 pb-12 sm:px-4 sm:pt-3 sm:pb-14 lg:px-6 lg:pt-[84px] lg:pb-16">
+              <img
+                src={doorSrc(leavingDoor.url)}
+                srcSet={doorSrcSet(leavingDoor.url)}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt=""
+                decoding="async"
+                className="relative h-full w-full object-contain drop-shadow-[0_18px_42px_rgba(0,0,0,0.65)]"
+              />
+            </div>
             <span className="hero-door-swing-shade absolute inset-0" />
           </div>
         )}
 
-        {/* Initial load & replay: translucent smoked-glass architectural portal veil */}
+        {/* Initial load: translucent smoked-glass architectural portal veil */}
         {showPortal && (
           <div
-            key={`portal-${portalKey}`}
             aria-hidden
             className="hero-portal-veil pointer-events-none absolute inset-0 z-[2]"
           />
@@ -259,37 +267,21 @@ export function Hero() {
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-36 bg-gradient-to-t from-[color:var(--obsidian)]/92 via-[color:var(--obsidian)]/38 to-transparent sm:h-44"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 bg-gradient-to-t from-[color:var(--obsidian)]/90 via-[color:var(--obsidian)]/30 to-transparent sm:h-28"
         />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-0 z-[3] hidden w-8 bg-gradient-to-l from-black/35 to-transparent lg:block"
         />
 
-        {/* Bottom overlay: live architectural spec caption + sleek switcher bar */}
-        <div className="absolute inset-x-0 bottom-0 z-[4]">
-          <div
-            key={activeDoor.id}
-            className="rotate-word-in flex items-end justify-between gap-4 px-4 pb-2 sm:pr-8 sm:pl-20 sm:pb-3 lg:pr-10 lg:pl-24 [@media(max-width:639px)_and_(max-height:760px)]:hidden"
-          >
-            <div className="min-w-0">
-              <p className="font-display text-sm font-medium text-white drop-shadow-sm sm:text-base">
-                {activeDoor.label}
-              </p>
-              <p className="truncate text-[11px] text-slate-300/90 sm:text-xs">
-                {activeDoor.spec}
-              </p>
-            </div>
-            <span
-              dir="ltr"
-              className="shrink-0 font-display text-xs font-medium tabular-nums text-slate-300/90"
+        {/* Sleek bottom switcher bar (clean tabs on mobile, tabs + counter/label on tablet/desktop) */}
+        <div className="absolute inset-x-0 bottom-0 z-[4] border-t border-white/10 bg-[color:var(--obsidian)]/78 px-4 backdrop-blur-md sm:pr-8 sm:pl-20 lg:pr-10 lg:pl-24">
+          <div className="flex items-center justify-between gap-4">
+            <div
+              role="group"
+              aria-label="בחירת דלת לתצוגה"
+              className="flex flex-1 justify-around gap-3 sm:flex-initial sm:justify-start sm:gap-7"
             >
-              0{activeIdx + 1} / 0{HERO_SHOWCASE_DOORS.length}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[color:var(--obsidian)]/75 px-4 backdrop-blur-md sm:pr-8 sm:pl-20 lg:pr-10 lg:pl-24">
-            <div role="group" aria-label="בחירת דלת לתצוגה" className="flex gap-4 sm:gap-7">
               {HERO_SHOWCASE_DOORS.map((door, idx) => (
                 <button
                   key={door.id}
@@ -307,27 +299,17 @@ export function Hero() {
               ))}
             </div>
 
-            <div className="flex items-center gap-3">
-              <Link
-                to="/doors/$slug"
-                params={{ slug: activeDoor.category }}
-                className="group hidden items-center gap-1.5 text-xs font-medium whitespace-nowrap text-slate-300 transition hover:text-white sm:inline-flex"
-              >
-                לעבודות {activeDoor.title}
-                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-              </Link>
-
-              {motionEnabled && (
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  title="הפעלה מחדש של פתיחת הדלת"
-                  aria-label="הפעלה מחדש של פתיחת הדלת"
-                  className="press grid h-8 w-8 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.06] text-slate-200 transition hover:border-white/35 hover:text-white"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                </button>
-              )}
+            <div
+              key={activeDoor.id}
+              className="rotate-word-in hidden items-center gap-2 text-xs text-slate-300 sm:inline-flex"
+            >
+              <span dir="ltr" className="font-display font-medium tabular-nums text-slate-400">
+                0{activeIdx + 1} / 0{HERO_SHOWCASE_DOORS.length}
+              </span>
+              <span aria-hidden className="text-slate-500">
+                ·
+              </span>
+              <span className="font-display font-medium text-white/95">{activeDoor.label}</span>
             </div>
           </div>
         </div>

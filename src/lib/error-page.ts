@@ -51,7 +51,7 @@ export function renderErrorPage(): string {
   <body>
     <div class="card">
       <h1>העמוד לא נטען</h1>
-      <p>משהו השתבש אצלנו. אפשר לנסות לרענן או לחזור לדף הבית.</p>
+      <p>משהו השתבש בטעינת העמוד. אפשר לנסות לרענן או לחזור לדף הבית.</p>
       <div class="actions">
         <button class="primary" onclick="location.reload()">נסו שוב</button>
         <a class="secondary" href="/">חזרה לדף הבית</a>

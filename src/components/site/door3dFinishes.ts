@@ -16,7 +16,7 @@ export type DoorFinishId =
   | "milk"
   | "mirror";
 
-export type DoorView = "front" | "flush" | "hinge" | "layers";
+export type DoorView = "front" | "flush" | "layers";
 
 export type DoorShade = { id: DoorFinishId; label: string; swatch: string };
 
@@ -87,7 +87,7 @@ export const DOOR_MATERIALS: DoorMaterial[] = [
     label: "זכוכית",
     category: "line-zero-glass",
     photo:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534590/WhatsApp_Image_2025-08-06_at_22.12.31_wrhewm.jpg",
+      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534579/WhatsApp_Image_2025-08-06_at_22.12.29_hnwmls.jpg",
     shades: [
       {
         id: "smoked",
@@ -117,12 +117,6 @@ export const DOOR_VIEWS: { id: DoorView; label: string; title: string; text: str
     label: "קו אפס",
     title: "מישור אחד",
     text: "פני הדלת ופני הקיר באותו מישור. אין הלבשות ואין משקוף בולט.",
-  },
-  {
-    id: "hinge",
-    label: "ציר נסתר",
-    title: "הצירים נעלמים",
-    text: "הצירים יושבים בתוך עובי הדלת. רואים אותם רק כשהיא פתוחה.",
   },
   {
     id: "layers",

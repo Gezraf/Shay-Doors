@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { DoorClosed, DoorOpen, Moon, Pause, Play, Sun } from "lucide-react";
+import { DoorClosed, DoorOpen, Moon, Pause, Play, Sun, ZoomIn, ZoomOut } from "lucide-react";
 import { cloudinaryUrl } from "@/data/gallery";
 import { useMotionEnabled } from "@/hooks/use-motion";
 import { type DoorFinishId, DOOR_MATERIALS, DOOR_VIEWS, type DoorView } from "./door3dFinishes";
@@ -15,7 +15,6 @@ type TourStop = { finish: DoorFinishId; view: DoorView; open: boolean; time: num
 const TOUR: TourStop[] = [
   { finish: "oak", view: "front", open: false, time: 0.1 },
   { finish: "oak", view: "front", open: true, time: 0.5 },
-  { finish: "oak", view: "hinge", open: true, time: 0.5 },
   { finish: "marble", view: "front", open: false, time: 0.4 },
   { finish: "marble", view: "layers", open: false, time: 0.4 },
   { finish: "basalt", view: "flush", open: false, time: 0.55 },
@@ -47,6 +46,7 @@ export function Door3DShowcase() {
   const [view, setView] = useState<{ id: DoorView }>({ id: "front" });
   const [isOpen, setIsOpen] = useState(false);
   const [time, setTime] = useState(0.5);
+  const [zoom, setZoom] = useState(1);
   const [tour, setTour] = useState<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
@@ -98,6 +98,7 @@ export function Door3DShowcase() {
     setView({ id: stop.view });
     setIsOpen(stop.open);
     setTime(stop.time);
+    setZoom(1);
     const timer = window.setTimeout(() => setTour(tour + 1), TOUR_STEP_MS);
     return () => window.clearTimeout(timer);
   }, [tour]);
@@ -125,7 +126,7 @@ export function Door3DShowcase() {
 
   const selectView = (id: DoorView) => {
     setView({ id });
-    if (id === "hinge") setIsOpen(true);
+    setZoom(1);
     if (id === "flush" || id === "layers") setIsOpen(false);
   };
   const toggleOpen = () => {
@@ -151,7 +152,7 @@ export function Door3DShowcase() {
           <Words text="הרכיבו את הדלת שלכם" />
         </h2>
         <p className="max-w-md leading-7 text-slate-300">
-          בחרו חיפוי וגוון, פתחו את הדלת וראו אותה בצהריים, בשקיעה ובלילה.
+          בחרו חיפוי וגוון, סובבו והתקרבו לדלת, וראו אותה בצהריים, בשקיעה ובלילה.
         </p>
       </div>
 
@@ -182,9 +183,11 @@ export function Door3DShowcase() {
                   view={view}
                   isOpen={isOpen}
                   time={time}
+                  zoom={zoom}
                   animated={motionEnabled}
                   onToggleOpen={toggleOpen}
                   onSelectView={selectView}
+                  onZoomChange={setZoom}
                   onLoaded={() => setCanvasState("ready")}
                   onError={() => setCanvasState("failed")}
                 />
@@ -262,6 +265,24 @@ export function Door3DShowcase() {
                 className="h-11 min-w-0 flex-1 cursor-pointer accent-white lg:w-52"
               />
               <Moon aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+              <div className="hidden items-center gap-2 border-r border-white/15 pr-4 lg:flex">
+                <label htmlFor="door-zoom" className="sr-only">
+                  זום בהדמיה
+                </label>
+                <ZoomOut aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+                <input
+                  id="door-zoom"
+                  type="range"
+                  min={0.75}
+                  max={2.4}
+                  step={0.05}
+                  value={zoom}
+                  aria-valuetext={`${Math.round(zoom * 100)}%`}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                  className="h-11 w-28 cursor-pointer accent-white"
+                />
+                <ZoomIn aria-hidden className="h-4 w-4 shrink-0 text-slate-400" />
+              </div>
               <button
                 type="button"
                 onClick={toggleOpen}

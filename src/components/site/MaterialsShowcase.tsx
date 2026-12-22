@@ -44,7 +44,7 @@ const MATERIALS: {
     category: "line-zero-glass",
     link: "דלתות קו אפס מזכוכית",
     photo:
-      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534590/WhatsApp_Image_2025-08-06_at_22.12.31_wrhewm.jpg",
+      "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534579/WhatsApp_Image_2025-08-06_at_22.12.29_hnwmls.jpg",
     values: {
       מראה: "כהה, מעושן, חלבי או מראה. משקף את האור שמסביב.",
       עמידות: "מחוסמת ובטיחותית. מנקים אותה במהירות.",

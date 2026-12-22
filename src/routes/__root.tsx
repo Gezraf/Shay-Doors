@@ -62,7 +62,6 @@ const structuredData = jsonLd([
         "דלתות פרובנס",
         "דלתות לבתי כנסת",
         "משקוף סמוי",
-        "צירים נסתרים",
         "Flush Zero-Line Doors",
       ],
       contactPoint: {
@@ -159,7 +158,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           העמוד לא נטען.
         </h1>
         <p className="mt-3 leading-8 text-slate-600">
-          משהו השתבש אצלנו. נסו לטעון שוב, או חזרו לדף הבית.
+          משהו השתבש בטעינת העמוד. נסו לטעון שוב, או חזרו לדף הבית.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <button

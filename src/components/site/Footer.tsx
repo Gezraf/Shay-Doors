@@ -20,7 +20,7 @@ export function Footer({ hideCta = false }: FooterProps) {
               <div className="flex flex-col items-center justify-between gap-5 py-10 text-center sm:py-20 lg:flex-row lg:text-right">
                 <div>
                   <h2 className="font-display text-3xl leading-[1.08] text-white sm:text-5xl">
-                    <Words text="ספרו לנו על הדלת שלכם" />
+                    <Words text="ספרו לשי על הדלת שלכם" />
                   </h2>
                   <p className="mt-2 text-sm text-slate-300/80 sm:text-base">
                     שלחו תמונה של הפתח וקבלו הצעת מחיר.

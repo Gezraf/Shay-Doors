@@ -18,9 +18,11 @@ export type Door3DCanvasProps = {
   isOpen: boolean;
   /** 0 = noon, 0.5 = sunset, 1 = night */
   time: number;
+  zoom: number;
   animated: boolean;
   onToggleOpen: () => void;
   onSelectView: (view: DoorView) => void;
+  onZoomChange?: (zoom: number) => void;
   onLoaded: () => void;
   onError: () => void;
 };
@@ -37,7 +39,6 @@ const SHOTS: Record<
 > = {
   front: { target: [0, 1.62, 0], az: -0.2, el: 0.02, fit: [2.9, 4.1] },
   flush: { target: [-0.42, 1.62, 0], az: -0.72, el: 0.05, fit: [1.3, 1.25] },
-  hinge: { target: [0.42, 1.86, -0.06], az: -0.5, el: 0.1, fit: [0.75, 0.75] },
   layers: { target: [0.1, 1.4, 0.72], az: -0.9, el: 0.12, fit: [3.4, 3.9] },
 };
 
@@ -48,12 +49,14 @@ const LAYER_OFFSETS: Record<string, number> = {
   RubberGasket: 0.62,
   DoorCore: 0.92,
   DoorEdge: 0.92,
-  HingeLeaf: 0.92,
   LockFaceplate: 0.92,
   PullHandle: 1.62,
   KeyEscutcheon: 1.62,
 };
 const CLADDING_OFFSET = 1.27;
+const HIDDEN_HINGE_PARTS = new Set(["HingeArm", "HingeJamb", "HingeLeaf"]);
+const MIN_ZOOM = 0.75;
+const MAX_ZOOM = 2.4;
 
 type Label = {
   text: string;
@@ -64,7 +67,6 @@ type Label = {
 
 const LABELS: Label[] = [
   { text: "קו אפס", pos: new THREE.Vector3(-0.52, 2.05, 0.01), view: "front", goTo: "flush" },
-  { text: "ציר נסתר", pos: new THREE.Vector3(0.52, 1.5, 0.01), view: "front", goTo: "hinge" },
   { text: "שכבות", pos: new THREE.Vector3(0.05, 0.75, 0.01), view: "front", goTo: "layers" },
   { text: "משקוף סמוי", pos: new THREE.Vector3(0.55, 2.8, 0), view: "layers" },
   { text: "פנים הדלת", pos: new THREE.Vector3(-0.3, 2.2, 0.3), view: "layers" },
@@ -107,11 +109,11 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
   const propsRef = useRef(props);
   propsRef.current = props;
   const syncRef = useRef<(() => void) | null>(null);
-  const { finish, view, isOpen, time, animated } = props;
+  const { finish, view, isOpen, time, zoom, animated } = props;
 
   useEffect(() => {
     syncRef.current?.();
-  }, [finish, view, isOpen, time, animated]);
+  }, [finish, view, isOpen, time, zoom, animated]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -133,7 +135,7 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
     renderer.shadowMap.autoUpdate = false;
     renderer.localClippingEnabled = true;
     const canvas = renderer.domElement;
-    canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab";
+    canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:none;cursor:grab";
     container.prepend(canvas);
 
     const scene = new THREE.Scene();
@@ -167,10 +169,10 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
     const springs = [door, explode, clock, az, el, dist, ...target];
     let drag = { az: 0, el: 0 };
     const hover = { az: 0, el: 0 };
+    let zoomVal = THREE.MathUtils.clamp(start.zoom, MIN_ZOOM, MAX_ZOOM);
 
     // Model parts
     let doorPivot: THREE.Object3D | null = null;
-    let hingeArm: THREE.Object3D | null = null;
     const layers: { obj: THREE.Object3D; z: number; offset: number }[] = [];
     const cladding: Record<FinishKind, { mesh: THREE.Mesh; role: "face" | "back" | "band" }[]> = {
       slats: [],
@@ -247,8 +249,8 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
     const aim = () => {
       const shot = SHOTS[currentView.id];
       az.to = shot.az + drag.az + hover.az;
-      el.to = THREE.MathUtils.clamp(shot.el + drag.el + hover.el, -0.08, 0.45);
-      dist.to = fitDistance(shot.fit);
+      el.to = THREE.MathUtils.clamp(shot.el + drag.el + hover.el, -0.1, 0.48);
+      dist.to = fitDistance(shot.fit) / zoomVal;
       target.forEach((s, i) => (s.to = shot.target[i]));
     };
 
@@ -288,7 +290,6 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       applyWipe();
 
       if (doorPivot) doorPivot.rotation.y = door.x;
-      if (hingeArm) hingeArm.visible = door.x < -0.025;
       layers.forEach(({ obj, z, offset }) => (obj.position.z = z + offset * explode.x));
       facade.setTime(clock.x, renderer, mats.downlightLens);
       if (castersMoved) renderer.shadowMap.needsUpdate = true;
@@ -320,6 +321,7 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       door.to = p.isOpen ? OPEN_ANGLE : 0;
       explode.to = p.view.id === "layers" ? 1 : 0;
       clock.to = p.time;
+      zoomVal = THREE.MathUtils.clamp(p.zoom, MIN_ZOOM, MAX_ZOOM);
       aim();
       if (doorPivot) showFinish(p.finish);
       renderer.shadowMap.needsUpdate = true;
@@ -375,7 +377,10 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
         };
         gltf.scene.traverse((obj) => {
           if (obj.name === "DoorPivot") doorPivot = obj;
-          if (obj.name === "HingeArm") hingeArm = obj;
+          if (HIDDEN_HINGE_PARTS.has(obj.name)) {
+            obj.visible = false;
+            return;
+          }
           if (!(obj instanceof THREE.Mesh)) return;
           gltfResources.push(obj.geometry, ...[obj.material].flat());
           obj.castShadow = !obj.name.startsWith("Downlight");
@@ -414,27 +419,61 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       },
     );
 
-    // Drag orbits, a tap opens the door, mouse hover adds slight parallax
-    let pointer: { id: number; x: number; y: number; moved: number } | null = null;
-    const onDown = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
-      canvas.setPointerCapture(e.pointerId);
-      canvas.style.cursor = "grabbing";
+    // Drag orbits (mouse + touch), pinch zooms (touch), tap opens the door, mouse hover adds slight parallax
+    const activePointers = new Map<number, { x: number; y: number }>();
+    let dragMoved = 0;
+    let wasPinch = false;
+    let pinchStartDist = 0;
+    let pinchStartZoom = zoomVal;
+
+    const getPinchDist = () => {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
     };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      canvas.setPointerCapture(e.pointerId);
+      if (activePointers.size === 1) {
+        dragMoved = 0;
+        wasPinch = false;
+        canvas.style.cursor = "grabbing";
+      } else if (activePointers.size === 2) {
+        pinchStartDist = getPinchDist();
+        pinchStartZoom = zoomVal;
+        wasPinch = true;
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
-      if (pointer?.id === e.pointerId) {
-        const dx = e.clientX - pointer.x;
-        const dy = e.clientY - pointer.y;
-        pointer = {
-          id: pointer.id,
-          x: e.clientX,
-          y: e.clientY,
-          moved: pointer.moved + Math.hypot(dx, dy),
-        };
-        drag.az = THREE.MathUtils.clamp(drag.az - dx * 0.0045, -0.55, 0.75);
-        if (e.pointerType === "mouse") {
-          drag.el = THREE.MathUtils.clamp(drag.el + dy * 0.0025, -0.1, 0.3);
+      if (activePointers.has(e.pointerId)) {
+        const prev = activePointers.get(e.pointerId)!;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size >= 2 && pinchStartDist > 0) {
+          const currDist = getPinchDist();
+          if (currDist > 0) {
+            const nextZoom = THREE.MathUtils.clamp(
+              pinchStartZoom * (currDist / pinchStartDist),
+              MIN_ZOOM,
+              MAX_ZOOM,
+            );
+            zoomVal = nextZoom;
+            propsRef.current.onZoomChange?.(nextZoom);
+            aim();
+            invalidate();
+          }
+          return;
+        }
+
+        if (activePointers.size === 1) {
+          const dx = e.clientX - prev.x;
+          const dy = e.clientY - prev.y;
+          dragMoved += Math.hypot(dx, dy);
+          drag.az = THREE.MathUtils.clamp(drag.az - dx * 0.005, -1.05, 1.15);
+          drag.el = THREE.MathUtils.clamp(drag.el + dy * 0.003, -0.1, 0.42);
         }
       } else if (e.pointerType === "mouse") {
         const r = canvas.getBoundingClientRect();
@@ -444,12 +483,22 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       aim();
       invalidate();
     };
+
     const onUp = (e: PointerEvent) => {
-      if (pointer?.id !== e.pointerId) return;
-      const tapped = pointer.moved < 8 && e.type === "pointerup";
-      pointer = null;
-      canvas.style.cursor = "grab";
-      if (tapped) propsRef.current.onToggleOpen();
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        // Reset pinch state so remaining finger orbits cleanly with zero jump
+        pinchStartDist = 0;
+        return;
+      }
+      if (activePointers.size === 0) {
+        canvas.style.cursor = "grab";
+        const tapped = dragMoved < 8 && !wasPinch && e.type === "pointerup";
+        pinchStartDist = 0;
+        wasPinch = false;
+        if (tapped) propsRef.current.onToggleOpen();
+      }
     };
     const onLost = (e: Event) => {
       e.preventDefault();
@@ -471,6 +520,10 @@ export default function Door3DCanvas(props: Door3DCanvasProps) {
       syncRef.current = null;
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
       canvas.removeEventListener("webglcontextlost", onLost);
       gltfResources.forEach((r) => r.dispose());
       finishes.forEach((f) => f.dispose());

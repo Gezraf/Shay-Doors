@@ -7,7 +7,7 @@ import { Words, order } from "./Reveal";
 
 /** Cells that break the even grid. Eight tiles fill 4x3 on desktop and 2x5 on phones. */
 const SPANS: Partial<Record<GalleryCategory, string>> = {
-  "line-zero-aluminum": "col-span-2 row-span-1 max-sm:h-[12.5rem] sm:row-span-2",
+  "line-zero-aluminum": "col-span-2 row-span-1 sm:row-span-2",
   "line-zero-porcelain": "lg:row-span-2",
   special: "max-lg:col-span-2",
 };
@@ -37,7 +37,7 @@ export function FeaturedShowcase() {
                 key={cat.key}
                 data-reveal="wipe"
                 style={order(i % 4)}
-                className={SPANS[cat.key] ?? (large ? "" : "max-sm:h-[8.5rem]")}
+                className={`${SPANS[cat.key] ?? ""} ${large ? "max-sm:h-[12.5rem]" : "max-sm:h-[8.5rem]"}`}
               >
                 <TiltedCard className="h-full" maxTilt={large ? 3 : 6}>
                   <Link

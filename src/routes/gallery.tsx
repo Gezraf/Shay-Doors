@@ -7,7 +7,7 @@ import { CATEGORY_META, VALID_CATEGORIES } from "@/data/gallery";
 import { GALLERY_IMAGES } from "@/data/galleryImages";
 import { SITE_URL, breadcrumbs, jsonLd, pageHead } from "@/lib/seo";
 
-const DESCRIPTION = `${GALLERY_IMAGES.length} תמונות של דלתות קו אפס, דלתות כניסה מודרניות ופרובנס, דלתות לבתי כנסת וחיפויי חזית שהתקנו בכל הארץ.`;
+const DESCRIPTION = `${GALLERY_IMAGES.length} תמונות של דלתות קו אפס, דלתות כניסה מודרניות ופרובנס, דלתות לבתי כנסת וחיפויי חזית ששי התקין בכל הארץ.`;
 
 export const Route = createFileRoute("/gallery")({
   validateSearch: (search: Record<string, unknown>): { cat?: string } =>
@@ -53,7 +53,7 @@ function GalleryPage() {
           <Words text="גלריית דלתות וחיפויים" />
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
-          דלתות שהתקנו בבתים, בדירות ובבתי כנסת. לחצו על תמונה כדי להגדיל אותה ולשלוח לשי.
+          דלתות ששי התקין בבתים, בדירות ובבתי כנסת. לחצו על תמונה כדי להגדיל אותה ולשלוח לשי.
         </p>
       </header>
       <Gallery />

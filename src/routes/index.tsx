@@ -20,7 +20,7 @@ const TICKER = [
   "דלתות כניסה מעוצבות",
   "דלתות פרובנס",
   "בתי כנסת",
-  "צירים נסתרים",
+  "אחריות מלאה",
   "משקוף סמוי",
 ];
 
@@ -41,8 +41,8 @@ export const Route = createFileRoute("/")({
         {
           rel: "preload",
           as: "image",
-          href: cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1000,h_1200,c_fill"),
-          imageSrcSet: `${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_640,h_768,c_fill")} 640w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1000,h_1200,c_fill")} 1000w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1400,h_1680,c_fill")} 1400w`,
+          href: cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1200"),
+          imageSrcSet: `${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_640")} 640w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1000")} 1000w, ${cloudinaryUrl(heroUrl, "f_auto,q_auto,w_1400")} 1400w`,
           imageSizes: "(min-width: 1024px) 50vw, 100vw",
           fetchPriority: "high",
         },
