@@ -138,7 +138,7 @@ function isInsideScrollableContainer(target: EventTarget | null): boolean {
  * Gently boosts discrete desktop mouse-wheel scroll intervals while leaving
  * trackpad micro-gestures, zoom, touch, modals, and inner scroll containers untouched.
  */
-export function useWheelScrollBoost(multiplier = 1.55): void {
+export function useWheelScrollBoost(multiplier = 1.8): void {
   const motionEnabled = useMotionEnabled();
 
   useEffect(() => {
@@ -179,7 +179,7 @@ export function useWheelScrollBoost(multiplier = 1.55): void {
         return;
       }
 
-      currentY += diff * 0.26;
+      currentY += diff * 0.29;
       window.scrollTo({ top: currentY, behavior: "auto" });
       raf = requestAnimationFrame(tick);
     };

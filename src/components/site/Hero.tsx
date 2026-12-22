@@ -96,7 +96,7 @@ export function Hero() {
       className="relative grid bg-[color:var(--obsidian)] text-white lg:min-h-[min(100svh,880px)] lg:grid-cols-2"
     >
       {/* RIGHT COLUMN: Rich editorial copy, balanced CTAs & 3-cell graphite trust strip */}
-      <div className="hero-backdrop relative order-2 flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-14 lg:order-1 lg:pt-28 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-14">
+      <div className="hero-backdrop relative order-2 flex flex-col justify-center px-5 pt-6 pb-20 sm:px-8 sm:py-14 lg:order-1 lg:pt-28 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-14">
         <p
           data-reveal="up"
           style={order(0)}
@@ -121,7 +121,7 @@ export function Hero() {
         <div
           data-reveal="up"
           style={order(5)}
-          className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4"
+          className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4"
         >
           <Magnet strength={5} className="w-full sm:w-auto">
             <Link
@@ -146,7 +146,7 @@ export function Hero() {
         <dl
           data-reveal="up"
           style={order(6)}
-          className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-lg border border-white/10 bg-[color:var(--ink)]/75 py-3.5 sm:mt-10 sm:py-4"
+          className="mt-6 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-lg border border-white/10 bg-[color:var(--ink)]/75 py-3.5 sm:mt-10 sm:py-4"
         >
           <div className="flex flex-col-reverse items-center justify-end px-1.5 sm:items-start sm:px-4">
             <dt className="mt-1 text-[11px] leading-tight text-slate-400 sm:text-sm">
@@ -176,7 +176,7 @@ export function Hero() {
       </div>
 
       {/* LEFT COLUMN: Large full-bleed architectural door photo with smooth swing transition */}
-      <div className="relative order-1 h-[46svh] min-h-[310px] overflow-hidden bg-black [perspective:1800px] lg:order-2 lg:h-auto">
+      <div className="relative order-1 h-[38svh] min-h-[250px] overflow-hidden bg-black [perspective:1800px] lg:order-2 lg:h-auto">
         {HERO_SHOWCASE_DOORS.map((door, idx) => {
           const shouldMountSrc = idx === 0 || preloadReady || idx === selected || idx === activeIdx;
           return (

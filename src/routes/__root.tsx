@@ -245,7 +245,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  useWheelScrollBoost(1.55);
+  useWheelScrollBoost(1.8);
   useReveal();
 
   return (

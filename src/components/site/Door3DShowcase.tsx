@@ -144,9 +144,9 @@ export function Door3DShowcase() {
       ref={sectionRef}
       onPointerDownCapture={takeOver}
       onKeyDownCapture={takeOver}
-      className="scroll-mt-16 bg-[color:var(--obsidian)] pt-14 text-white sm:pt-20"
+      className="scroll-mt-24 bg-[color:var(--obsidian)] pt-10 text-white sm:pt-16 lg:scroll-mt-20 lg:pt-20"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 pb-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-5 pb-5 sm:gap-3 sm:px-8 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
           <Words text="הרכיבו את הדלת שלכם" />
         </h2>
@@ -156,10 +156,10 @@ export function Door3DShowcase() {
       </div>
 
       {/* On small screens the scene stays pinned while the controls scroll under it */}
-      <div className="z-10 max-lg:sticky max-lg:top-[72px] lg:relative">
+      <div className="z-10 max-lg:sticky max-lg:top-[99px] lg:relative">
         <div
           ref={stageRef}
-          className="relative h-[36svh] min-h-[245px] max-h-[320px] w-full overflow-hidden bg-[#8d94a3] lg:h-[72svh] lg:min-h-0 lg:max-h-[780px]"
+          className="relative h-[33svh] min-h-[220px] max-h-[280px] w-full overflow-hidden bg-[#8d94a3] lg:h-[72svh] lg:min-h-0 lg:max-h-[780px]"
         >
           {canvasState !== "ready" && (
             <img
@@ -224,9 +224,9 @@ export function Door3DShowcase() {
         )}
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+      <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 sm:pb-16 lg:pb-20">
         {canvasState !== "failed" && (
-          <div className="flex flex-col gap-4 border-b border-white/12 py-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 border-b border-white/12 py-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-5">
             <div className="filters-scroll -mx-5 flex gap-1 overflow-x-auto px-5 lg:mx-0 lg:px-0">
               {DOOR_VIEWS.map((v) => (
                 <button
@@ -274,7 +274,74 @@ export function Door3DShowcase() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
+        {/* One-thumb mobile material tabs + 3-swatch row */}
+        <div className="py-5 sm:hidden">
+          <div
+            role="tablist"
+            aria-label="בחירת סוג חיפוי"
+            className="grid grid-cols-4 gap-1 rounded-lg bg-white/[0.06] p-1"
+          >
+            {DOOR_MATERIALS.map((m) => {
+              const active = m === material;
+              const shortLabel =
+                m.id === "wood-look"
+                  ? "דמוי עץ"
+                  : m.id === "aluminum"
+                    ? "צבוע"
+                    : m.id === "porcelain"
+                      ? "פורצלן"
+                      : "זכוכית";
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    if (!active) setFinish(m.shades[0].id);
+                  }}
+                  className={`press min-h-10 rounded-md px-1 text-center text-xs font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? "bg-white text-[color:var(--ink)]"
+                      : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {material.shades.map((s) => {
+              const selected = s.id === finish;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setFinish(s.id)}
+                  className="press group text-right text-xs"
+                >
+                  <span
+                    aria-hidden
+                    className={`block h-14 rounded-sm outline-2 outline-offset-2 transition-[outline-color] ${
+                      selected
+                        ? "outline-white"
+                        : "outline-transparent group-hover:outline-white/40"
+                    }`}
+                    style={{ background: s.swatch }}
+                  />
+                  <span className={`mt-1.5 block ${selected ? "text-white" : "text-slate-400"}`}>
+                    {s.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Full 4-column swatch grid on tablet/desktop */}
+        <div className="hidden gap-x-8 gap-y-6 py-7 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {DOOR_MATERIALS.map((m) => (
             <fieldset key={m.id}>
               <legend

@@ -9,18 +9,18 @@ const STEPS = [
 
 export function ProcessTimeline() {
   return (
-    <section id="process" className="scroll-mt-16 bg-[color:var(--surface)] py-16 sm:py-24">
+    <section id="process" className="scroll-mt-24 bg-[color:var(--surface)] py-10 sm:py-16 lg:scroll-mt-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <h2 className="font-display text-4xl leading-[1.05] text-[color:var(--ink)] sm:text-6xl">
           <Words text="מהמדידה ועד ההתקנה" />
         </h2>
-        <ol className="mt-10 grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
+        <ol className="mt-6 grid sm:mt-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li
               key={step.title}
               data-reveal="line"
               style={order(i)}
-              className="relative grid grid-cols-[3rem_1fr] border-t border-slate-400 py-6 sm:block sm:pb-10"
+              className="relative grid grid-cols-[3rem_1fr] border-t border-slate-400 py-4 sm:block sm:py-6 sm:pb-10"
             >
               <span
                 aria-hidden

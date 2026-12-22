@@ -63,7 +63,7 @@ export function FAQList({ items }: { items: FAQ[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIdx(isOpen ? null : i)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-right font-display text-lg font-medium text-[color:var(--ink)] transition-colors hover:text-[color:var(--brand)]"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-right font-display text-lg font-medium text-[color:var(--ink)] transition-colors hover:text-[color:var(--brand)] sm:py-5"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -87,7 +87,7 @@ export function FAQList({ items }: { items: FAQ[] }) {
             >
               <div className="overflow-hidden">
                 <p
-                  className={`max-w-[65ch] pb-6 leading-8 text-slate-600 ${
+                  className={`max-w-[65ch] pb-4 leading-8 text-slate-600 sm:pb-6 ${
                     motionEnabled
                       ? "transition-[opacity,transform] duration-300 ease-out"
                       : ""
@@ -106,7 +106,7 @@ export function FAQList({ items }: { items: FAQ[] }) {
 
 export function FAQSection() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-white py-16 sm:py-24">
+    <section id="faq" className="scroll-mt-24 bg-white py-10 sm:py-16 lg:scroll-mt-20 lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <h2 className="font-display text-3xl leading-tight text-[color:var(--ink)] sm:text-5xl lg:col-span-4">
           <Words text="שאלות נפוצות על דלתות קו אפס" />

@@ -7,14 +7,14 @@ import { Words, order } from "./Reveal";
 
 /** Cells that break the even grid. Eight tiles fill 4x3 on desktop and 2x5 on phones. */
 const SPANS: Partial<Record<GalleryCategory, string>> = {
-  "line-zero-aluminum": "col-span-2 row-span-2",
+  "line-zero-aluminum": "col-span-2 row-span-1 max-sm:h-[12.5rem] sm:row-span-2",
   "line-zero-porcelain": "lg:row-span-2",
   special: "max-lg:col-span-2",
 };
 
 export function FeaturedShowcase() {
   return (
-    <section id="collections" className="scroll-mt-16 bg-white py-16 sm:py-24">
+    <section id="collections" className="scroll-mt-24 bg-white py-10 sm:py-16 lg:scroll-mt-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="max-w-2xl font-display text-4xl leading-[1.05] text-[color:var(--ink)] sm:text-6xl">
@@ -29,11 +29,16 @@ export function FeaturedShowcase() {
           </Link>
         </div>
 
-        <ul className="mt-10 grid auto-rows-[11rem] grid-cols-2 gap-2 sm:auto-rows-[15rem] sm:gap-3 lg:auto-rows-[17rem] lg:grid-cols-4">
+        <ul className="mt-6 grid auto-rows-[minmax(8.5rem,auto)] grid-cols-2 gap-2 sm:mt-10 sm:auto-rows-[15rem] sm:gap-3 lg:auto-rows-[17rem] lg:grid-cols-4">
           {CATEGORY_META.map((cat, i) => {
             const large = cat.key === "line-zero-aluminum";
             return (
-              <li key={cat.key} data-reveal="wipe" style={order(i % 4)} className={SPANS[cat.key]}>
+              <li
+                key={cat.key}
+                data-reveal="wipe"
+                style={order(i % 4)}
+                className={SPANS[cat.key] ?? (large ? "" : "max-sm:h-[8.5rem]")}
+              >
                 <TiltedCard className="h-full" maxTilt={large ? 3 : 6}>
                   <Link
                     to="/doors/$slug"
