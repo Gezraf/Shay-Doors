@@ -275,6 +275,29 @@
   }
 }
 
+/* ===== ARCHITECTURAL HERO BACKDROP ===== */
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 65% 55% at 78% 18%, rgba(31, 79, 209, 0.14), transparent 68%),
+    var(--obsidian);
+}
+.hero-backdrop-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 16, 20, 0.78) 0%,
+      rgba(13, 16, 20, 0.68) 45%,
+      rgba(13, 16, 20, 0.94) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 16, 20, 0.78) 0%,
+      rgba(13, 16, 20, 0.16) 28%,
+      rgba(13, 16, 20, 0.22) 72%,
+      var(--obsidian) 100%
+    );
+}
+
 /* ===== DARK SECTION SURFACE ===== */
 .obsidian-section {
   background: var(--obsidian);

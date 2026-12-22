@@ -36,6 +36,8 @@ export function cloudinaryUrl(url: string, transforms: string): string {
 export const HERO_SHOWCASE_DOORS: {
   id: string;
   title: string;
+  label: string;
+  spec: string;
   alt: string;
   category: GalleryCategory;
   url: string;
@@ -43,6 +45,8 @@ export const HERO_SHOWCASE_DOORS: {
   {
     id: "aluminum",
     title: "אלומיניום",
+    label: "אלומיניום קו אפס",
+    spec: "שלבים דמויי עץ · עמידות מלאה לחוץ",
     alt: "דלת קו אפס וקיר בחיפוי אלומיניום דמוי עץ",
     category: "line-zero-aluminum",
     url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754540865/21_e25fjn.jpg",
@@ -50,6 +54,8 @@ export const HERO_SHOWCASE_DOORS: {
   {
     id: "porcelain",
     title: "פורצלן",
+    label: "פורצלן קו אפס",
+    spec: "לוחות אבן גדולים שממשיכים את הקיר",
     alt: "דלת קו אפס בקיר פורצלן כהה",
     category: "line-zero-porcelain",
     url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534259/WhatsApp_Image_2025-08-06_at_21.49.38_lrxcgv.jpg",
@@ -57,9 +63,20 @@ export const HERO_SHOWCASE_DOORS: {
   {
     id: "glass",
     title: "זכוכית",
+    label: "זכוכית קו אפס",
+    spec: "זכוכית מחוסמת כהה עם פרופיל כסף",
     alt: "דלת קו אפס בחיפוי זכוכית כהה",
     category: "line-zero-glass",
     url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754534590/WhatsApp_Image_2025-08-06_at_22.12.31_wrhewm.jpg",
+  },
+  {
+    id: "modern",
+    title: "כניסה",
+    label: "דלת כניסה מודרנית",
+    spec: "ייצור והתקנה אישית · צירים נסתרים",
+    alt: "דלת כניסה מודרנית כהה עם פסי נירוסטה וידית משיכה ארוכה",
+    category: "entrance-modern",
+    url: "https://res.cloudinary.com/dkgx2zv2g/image/upload/v1754533669/WhatsApp_Image_2025-08-06_at_22.35.22_1_wwkiqf.jpg",
   },
 ];
 
